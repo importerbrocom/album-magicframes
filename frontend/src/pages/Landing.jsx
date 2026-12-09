@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
 import Logo from '../components/Logo';
 
+// Black logo uploaded to the doc root; falls back to logo.png if missing.
+const LANDING_LOGO_SOURCES = ['/Magic%20frames%20logo%20black.png', '/logo.png', '/logo.svg'];
+
 /**
  * Marketing/entry landing for the app root. Guests reach albums via their
  * private links; this page just orients photographers and visitors.
@@ -15,7 +18,7 @@ export default function Landing() {
   return (
     <div data-theme="classic" className="min-h-screen bg-[var(--bg)]">
       <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-24 text-center">
-        <Logo className="h-28 w-auto sm:h-36" />
+        <Logo className="h-28 w-auto sm:h-36" sources={LANDING_LOGO_SOURCES} />
         <h1 className="font-heading mt-4 text-5xl leading-tight sm:text-6xl">
           Premium digital photo albums
         </h1>

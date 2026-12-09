@@ -17,8 +17,8 @@ const LOGO_VERSION = '5';
 const DEFAULT_SOURCES = ['/logo.png', '/logotrans.png', '/logo.jpg', '/logo.svg'];
 const TRANSPARENT_SOURCES = ['/logotrans.png', '/logo.png', '/logo.svg'];
 
-export default function Logo({ className = 'h-12 w-auto', rounded = false, transparent = false }) {
-  const sources = transparent ? TRANSPARENT_SOURCES : DEFAULT_SOURCES;
+export default function Logo({ className = 'h-12 w-auto', rounded = false, transparent = false, sources: customSources }) {
+  const sources = customSources || (transparent ? TRANSPARENT_SOURCES : DEFAULT_SOURCES);
   const [i, setI] = useState(0);
   const src = `${sources[i]}?v=${LOGO_VERSION}`;
 
