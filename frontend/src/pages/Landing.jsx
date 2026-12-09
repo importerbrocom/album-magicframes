@@ -15,7 +15,7 @@ export default function Landing() {
   return (
     <div data-theme="classic" className="min-h-screen bg-[var(--bg)]">
       <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-24 text-center">
-        <Logo transparent className="h-28 w-auto sm:h-36" style={{ filter: 'brightness(0)' }} />
+        <Logo className="h-28 w-auto sm:h-36" />
         <h1 className="font-heading mt-4 text-5xl leading-tight sm:text-6xl">
           Premium digital photo albums
         </h1>
