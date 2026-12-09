@@ -17,7 +17,7 @@ const LOGO_VERSION = '5';
 const DEFAULT_SOURCES = ['/logo.png', '/logotrans.png', '/logo.jpg', '/logo.svg'];
 const TRANSPARENT_SOURCES = ['/logotrans.png', '/logo.png', '/logo.svg'];
 
-export default function Logo({ className = 'h-12 w-auto', rounded = false, transparent = false }) {
+export default function Logo({ className = 'h-12 w-auto', rounded = false, transparent = false, style }) {
   const sources = transparent ? TRANSPARENT_SOURCES : DEFAULT_SOURCES;
   const [i, setI] = useState(0);
   const src = `${sources[i]}?v=${LOGO_VERSION}`;
@@ -27,6 +27,7 @@ export default function Logo({ className = 'h-12 w-auto', rounded = false, trans
       src={src}
       onError={() => setI((n) => (n < sources.length - 1 ? n + 1 : n))}
       alt="Magic Frames"
+      style={style}
       className={`${className} object-contain ${rounded ? 'rounded-full object-cover' : ''}`}
     />
   );
