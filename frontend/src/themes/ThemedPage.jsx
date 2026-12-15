@@ -10,7 +10,7 @@ function Loader() {
 }
 
 /**
- * Renders the album's themed version of `page` (Theme 2–6), or `fallback`
+ * Renders the album's themed version of `page` (Themes 3, 4, 5 and 7), or `fallback`
  * (the original page) for Theme 1. Extra props are passed through.
  */
 export default function ThemedPage({ layoutTheme, page, fallback: Fallback, ...props }) {

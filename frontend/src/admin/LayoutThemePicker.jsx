@@ -5,19 +5,6 @@ function Preview({ id }) {
   const gold = '#d9ad60';
   const box = 'relative h-full w-full overflow-hidden';
   switch (id) {
-    case 'theme2':
-      return (
-        <div className={`${box} flex bg-[#0b0c0b]`}>
-          <div className="relative w-[55%] bg-gradient-to-br from-[#777] to-[#2a2a2a]">
-            <span className="absolute inset-[12%] border" style={{ borderColor: `${gold}99` }} />
-          </div>
-          <div className="flex flex-1 flex-col justify-center gap-1.5 px-2">
-            <span className="h-1 w-3/4 rounded" style={{ background: '#f6f0e7' }} />
-            <span className="h-0.5 w-1/2 rounded bg-white/40" />
-            <span className="mt-1 h-2 w-1/2 border" style={{ borderColor: gold }} />
-          </div>
-        </div>
-      );
     case 'theme3':
       return (
         <div className={`${box} flex items-center bg-[#0b0c0b]`}>
@@ -53,16 +40,6 @@ function Preview({ id }) {
           ))}
           <span className="font-brand absolute bottom-[22%] left-[10%] text-lg" style={{ color: '#f1d391' }}>Forever</span>
           <span className="absolute bottom-[14%] left-[10%] h-0.5 w-1/4 bg-white/50" />
-        </div>
-      );
-    case 'theme6':
-      return (
-        <div className={`${box} flex bg-[#0b0c0b]`}>
-          <div className="w-1/2 bg-gradient-to-b from-[#888] to-[#222]" />
-          <div className="flex flex-1 flex-col justify-center px-2">
-            <span className="text-xl leading-none" style={{ color: gold, fontFamily: "'Playfair Display', serif" }}>Aa</span>
-            <span className="mt-1 h-3 w-0.5" style={{ background: gold }} />
-          </div>
         </div>
       );
     case 'theme7':

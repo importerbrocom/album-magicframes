@@ -50,10 +50,8 @@
 
 /* Tiles whose box is sized by the layout: the image fills the tile. */
 .lt-tile { overflow: hidden; }
-.t2-feature > .lt-tile > :first-child,
 .t3-mosaic > .lt-tile > :first-child,
-.t5-slide > :first-child,
-.t6-grid > .lt-tile > :first-child { position: absolute; inset: 0; height: auto; }
+.t5-slide > :first-child { position: absolute; inset: 0; height: auto; }
 
 /* Pager: "01 / 08" with round arrows */
 .lt-pager { display: flex; align-items: center; justify-content: center; gap: 1rem; }
@@ -79,66 +77,6 @@
   .lt-only-lg { display: flex !important; }
   .lt-hide-lg { display: none !important; }
 }
-
-/* =========================================================================
-   Theme 2 — Modern Minimal
-   ========================================================================= */
-.t2-split { position: relative; display: grid; grid-template-columns: 1fr; }
-.lt-login .t2-split { min-height: 100vh; min-height: 100svh; }
-.t2-media { position: relative; height: 58vh; min-height: 320px; overflow: hidden; background: #111; }
-.t2-media img { filter: grayscale(1) contrast(1.05) brightness(0.92); }
-.t2-vertical {
-  position: absolute; left: 14px; top: 50%; z-index: 2; transform: translateY(-50%) rotate(180deg);
-  writing-mode: vertical-rl; font-size: 0.68rem; letter-spacing: 0.6em; text-transform: uppercase;
-  color: var(--accent); white-space: nowrap; max-height: 80%; overflow: hidden;
-}
-.t2-frame {
-  position: absolute; inset: 7% 7% 7% 13%; z-index: 1; pointer-events: none;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-}
-.t2-copy {
-  position: relative; display: flex; flex-direction: column; justify-content: center;
-  padding: 3rem 1.5rem 3.5rem;
-  background: radial-gradient(600px 400px at 80% 20%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
-}
-.t2-title { font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.02; margin-top: 0.9rem; font-weight: 400; }
-.t2-sub { font-size: clamp(1.25rem, 2vw, 1.7rem); color: var(--muted); margin-top: 0.6rem; font-style: italic; }
-.t2-rule { width: 60px; height: 1px; background: var(--accent); margin: 1.4rem 0; }
-.t2-tagline { font-size: 0.9rem; color: var(--muted); max-width: 28rem; font-style: italic; }
-.t2-date { margin-top: 0.6rem; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
-.t2-login-logo { position: absolute; top: 18px; right: 20px; z-index: 3; }
-@media (min-width: 768px) {
-  .t2-split { grid-template-columns: 1.1fr 1fr; min-height: min(88vh, 820px); }
-  .t2-media { height: auto; min-height: 0; }
-  .t2-vertical { left: 26px; }
-  .t2-copy { padding: 4rem 9% 4rem 8%; }
-}
-
-.t2-card-img { position: relative; overflow: hidden; background: #111; }
-.t2-card-img img { filter: grayscale(0.85); transition: filter .7s ease, transform .9s cubic-bezier(.2,.7,.2,1) !important; }
-.t2-card:hover .t2-card-img img, .t2-card:focus-visible .t2-card-img img { filter: grayscale(0); }
-.t2-card-meta {
-  display: flex; align-items: flex-start; gap: 0.9rem; padding-top: 1rem; margin-top: 0.9rem;
-  border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-}
-.t2-num { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); padding-top: 0.45rem; }
-.t2-card h3 { font-size: 1.55rem; line-height: 1.1; }
-.t2-card-meta p { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
-.t2-arrow { color: var(--accent); padding-top: 0.3rem; transition: transform .3s ease; }
-.t2-card:hover .t2-arrow { transform: translateX(5px); }
-
-.t2-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.t2-feature > .lt-tile { position: relative; aspect-ratio: 1; }
-.t2-feature > .lt-tile:first-child { grid-column: span 2; aspect-ratio: 4 / 3; }
-@media (min-width: 768px) {
-  .t2-feature {
-    grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr));
-    height: min(76vh, 700px); gap: 12px;
-  }
-  .t2-feature > .lt-tile { aspect-ratio: auto; }
-  .t2-feature > .lt-tile:first-child { grid-column: auto; grid-row: span 2; aspect-ratio: auto; }
-}
-.lt-2 .lt-pager { justify-content: flex-end; }
 
 /* =========================================================================
    Theme 3 — Creative Masonry
@@ -421,72 +359,6 @@ html body.lt-body-4 {
   .t5-track > .t5-slide:nth-child(even) { transform: translateY(22px); }
   .t5-side { display: grid; }
 }
-
-/* =========================================================================
-   Theme 6 — Elegant Magazine
-   ========================================================================= */
-.t6-cover { position: relative; display: grid; grid-template-columns: 1fr; min-height: min(90vh, 860px); }
-.lt-login .t6-cover { min-height: 100vh; min-height: 100svh; }
-.t6-portrait { position: relative; min-height: 56vh; overflow: hidden; background: #111; }
-.t6-portrait img { filter: grayscale(1) contrast(1.08); }
-.t6-portrait::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(0deg, rgba(8, 10, 9, 0.9), transparent 45%);
-}
-.t6-issue {
-  position: absolute; left: 1.25rem; bottom: 1.25rem; z-index: 2; padding-left: 0.7rem;
-  border-left: 2px solid var(--accent); font-size: 0.6rem; letter-spacing: 0.35em;
-  text-transform: uppercase; color: #f6f0e7;
-}
-.t6-copy { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 3rem 1.5rem; }
-.t6-title {
-  display: flex; flex-direction: column; margin-top: 1rem; color: var(--accent);
-  font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: -0.01em;
-  font-size: clamp(3.2rem, 8vw, 7rem); line-height: 0.95; overflow-wrap: anywhere;
-}
-.t6-title span:nth-child(2n) { padding-left: 0.5em; font-style: italic; font-weight: 400; }
-.t6-bar { display: block; width: 3px; height: 54px; background: var(--accent); margin: 1.6rem 0; }
-.t6-sub { font-family: var(--heading-font); font-size: 1.6rem; line-height: 1.2; }
-.t6-tagline { margin-top: 0.6rem; font-style: italic; color: var(--muted); font-size: 0.9rem; max-width: 26rem; }
-.lt-login .t6-title { font-size: clamp(3rem, 6.2vw, 5.4rem); }
-.lt-login .t6-bar { height: 36px; margin: 1.1rem 0; }
-.t6-login-logo { position: absolute; top: 18px; right: 22px; z-index: 5; }
-@media (min-width: 768px) {
-  .t6-cover { grid-template-columns: 1fr 1fr; }
-  .t6-portrait { min-height: 0; }
-  .t6-portrait::after { background: linear-gradient(90deg, transparent 55%, rgba(8, 10, 9, 0.85)); }
-  .t6-copy { padding: 5rem 8% 4rem 6%; }
-}
-
-.t6-story { display: block; }
-.t6-story.is-feature { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; }
-.t6-story-img { background: #111; }
-.t6-story-img img { filter: grayscale(0.35); transition: filter .6s ease, transform .9s cubic-bezier(.2,.7,.2,1) !important; }
-.t6-story:hover .t6-story-img img { filter: grayscale(0); }
-.t6-story-copy { padding-top: 1rem; }
-.t6-no { font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--accent); }
-.t6-story h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.6rem; line-height: 1.15; margin-top: 0.4rem; }
-.t6-story.is-feature h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
-.t6-story p { font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; letter-spacing: 0.1em; }
-.t6-read {
-  display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.9rem; padding-bottom: 0.25rem;
-  font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-}
-.t6-read b { transition: transform .3s ease; }
-.t6-story:hover .t6-read b { transform: translateX(4px); }
-@media (min-width: 768px) {
-  .t6-story.is-feature { grid-template-columns: 1.4fr 1fr; gap: 3rem; }
-}
-
-.t6-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem;
-  grid-auto-flow: dense; gap: 8px;
-}
-.t6-grid > .lt-tile { position: relative; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); }
-.t6-tall { grid-row: span 2; }
-.t6-wide { grid-column: span 2; }
-@media (min-width: 768px) { .t6-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 14rem; gap: 12px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .t5-bokeh i { animation: none; }

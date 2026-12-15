@@ -23,17 +23,18 @@ fonts in components.
 
 ## Album viewing themes (layouts)
 
-- `albums.layout_theme` = `theme1`..`theme7`, picked per album by the admin
+- `albums.layout_theme` = `theme1`, `theme3`, `theme4`, `theme5` or `theme7`, picked per album by the admin
   (`admin/LayoutThemePicker.jsx`). It is separate from `theme` (colour tokens,
-  always `akhila`).
+  always `akhila`). Themes 2 and 6 were removed; albums still saved with
+  those values fall back to Theme 1.
 - **Theme 1 is the original design**: the pages in `pages/` render unchanged.
   Their default exports dispatch through `themes/ThemedPage.jsx`, which lazy
-  loads `themes/Theme2..7.jsx` only for those themes.
-- Themes 2–7 are built with `createThemePages()` in `themes/kit.jsx` (shared
+  loads `themes/Theme3/4/5/7.jsx` only for those themes.
+- Themes 3, 4, 5 and 7 are built with `createThemePages()` in `themes/kit.jsx` (shared
   data loading, PhotoViewer, downloads, favourites, comments, enquiry, review).
   Styles live in `themes/themes.css`, scoped to `.lt-N` / `body.lt-body-N`.
   Theme 4 (Storybook) sets its own light paper palette inside `.lt-4`.
-- Never change Theme 1 markup/CSS when working on Themes 2–7.
+- Never change Theme 1 markup/CSS when working on Themes 3, 4, 5 and 7.
 - Theme 7 (Photo Showcase) uses `themes/ShowcaseLogin.jsx` as its password
   page (auto-sliding, slowly zooming photo panel + staggered photo-only
   masonry) and the same light `#eeeae6` style inside the album (`.lt-7`).
