@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { albumService, getAlbumToken } from '../services/albumService';
 import ThemeScope from '../components/ThemeScope';
@@ -11,6 +11,8 @@ import { parseFilm } from '../components/parseFilm';
 import { heroEyebrow, formatEventDate } from '../components/albumCopy';
 import ThemedPage from '../themes/ThemedPage';
 import { themedPage } from '../themes';
+
+const ShowcaseLogin = lazy(() => import('../themes/ShowcaseLogin'));
 
 /**
  * Public album cover + password screen. Copy is driven by the album's own
@@ -81,6 +83,20 @@ export default function AlbumLogin() {
     );
   }
 
+  const login = { password, setPassword, error, submitting, onSubmit: submit };
+
+  // Admin-selected "Photo Showcase" password page (needs at least one photo).
+  const showcase = landing.showcase;
+  if (landing.login_layout === 'showcase' && (showcase?.slides?.length || showcase?.gallery?.length)) {
+    return (
+      <ThemeScope theme={landing.theme}>
+        <Suspense fallback={<div className="mx-auto max-w-md p-8 pt-24"><HeroSkeleton /></div>}>
+          <ShowcaseLogin landing={landing} login={login} />
+        </Suspense>
+      </ThemeScope>
+    );
+  }
+
   // Themes 2–6 have their own cover layout; Theme 1 keeps the original below.
   if (themedPage(landing.layout_theme, 'Login')) {
     return (
@@ -90,7 +106,7 @@ export default function AlbumLogin() {
           page="Login"
           fallback={() => null}
           landing={landing}
-          login={{ password, setPassword, error, submitting, onSubmit: submit }}
+          login={login}
         />
       </ThemeScope>
     );

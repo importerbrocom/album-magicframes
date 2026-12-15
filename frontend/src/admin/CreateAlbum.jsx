@@ -4,6 +4,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import SharePanel from './SharePanel';
 import { AMBIENT_EFFECTS, AMBIENT_SPEEDS } from '../components/ambientEffects';
 import LayoutThemePicker from './LayoutThemePicker';
+import { LOGIN_LAYOUTS } from '../themes/registry';
 
 /** Date 1 year from today as YYYY-MM-DD (default album expiry). */
 function oneYearFromToday() {
@@ -40,6 +41,7 @@ export default function CreateAlbum() {
     video_gallery_url: '',
     theme: 'akhila', // fixed theme — no picker
     layout_theme: 'theme1', // album viewing theme (Theme 1 = current design)
+    login_layout: 'default',
     ambient_effect: 'auto',
     ambient_speed: 'normal',
     ambient_count: '',
@@ -200,6 +202,15 @@ export default function CreateAlbum() {
           <LayoutThemePicker value={form.layout_theme} onChange={(v) => setForm((f) => ({ ...f, layout_theme: v }))} />
           <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
             How the client sees this album. Theme 1 is the current design.
+          </p>
+        </Field>
+
+        <Field label="Password Page Style" error={err('login_layout')}>
+          <select value={form.login_layout} onChange={set('login_layout')} className="inp">
+            {LOGIN_LAYOUTS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
+          </select>
+          <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
+            Photo Showcase shows a sliding set of album photos and an event photo gallery beside the password box. Those photos are visible before the password is entered.
           </p>
         </Field>
 

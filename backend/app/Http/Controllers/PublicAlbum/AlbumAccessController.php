@@ -10,6 +10,7 @@ use App\Services\AlbumTokenService;
 use App\Services\AnalyticsService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 
 /**
@@ -52,6 +53,9 @@ class AlbumAccessController extends Controller
             'film_src' => $album->filmSrc(),
             'theme' => $album->theme,
             'layout_theme' => $album->layoutTheme(),
+            'login_layout' => $album->loginLayout(),
+            // Only the admin-enabled showcase page exposes a photo sample before the password.
+            'showcase' => $album->loginLayout() === 'showcase' ? $this->showcase($album) : null,
             'ambient_effect' => $album->ambient_effect,
             'ambient_speed' => $album->ambient_speed,
             'ambient_count' => $album->ambient_count,
@@ -62,6 +66,69 @@ class AlbumAccessController extends Controller
             'social_links' => $album->socialLinks(),
             'requires_password' => true,
         ]);
+    }
+
+    /**
+     * Photo sample for the 'showcase' password page: a few photos for the
+     * left slider and an assortment spread across every event for the right
+     * masonry. Image URLs go through the existing image proxy. Cached until
+     * the album changes or is re-synced.
+     */
+    private function showcase(Album $album): array
+    {
+        $version = optional($album->last_synced_at)->timestamp . '-' . optional($album->updated_at)->timestamp;
+
+        return Cache::remember("album.showcase.{$album->id}.{$version}", now()->addHour(), function () use ($album) {
+            $isDemo = $album->drive_auth_mode === 'demo';
+            $photos = $album->photos()
+                ->where('is_available', true)
+                ->orderBy('sort_order')->orderBy('id')
+                ->get(['id', 'event_id', 'width', 'height', 'thumbnail_url', 'preview_url']);
+
+            $present = function ($p) use ($album, $isDemo) {
+                return [
+                    'id' => $p->id,
+                    'width' => $p->width,
+                    'height' => $p->height,
+                    'thumbnail_url' => $isDemo ? $p->thumbnail_url : route('public.photos.thumb', ['slug' => $album->slug, 'id' => $p->id], false),
+                    'preview_url' => $isDemo ? $p->preview_url : route('public.photos.preview', ['slug' => $album->slug, 'id' => $p->id], false),
+                ];
+            };
+
+            // Evenly spaced picks so the sample covers the whole collection.
+            $spread = function ($list, int $count) {
+                $list = $list->values();
+                $n = $list->count();
+                if ($n <= $count) {
+                    return $list;
+                }
+                $step = $n / $count;
+
+                return collect(range(0, $count - 1))->map(fn ($i) => $list[(int) floor($i * $step)]);
+            };
+
+            $slides = $spread($photos, 8);
+            $used = $slides->pluck('id')->flip();
+
+            // Up to 16 gallery photos, shared out across the events in sort order.
+            $eventOrder = $album->events()->orderBy('sort_order')->orderBy('id')->pluck('id');
+            $byEvent = $photos->reject(fn ($p) => $used->has($p->id))->groupBy('event_id');
+            $groups = $eventOrder->map(fn ($id) => $byEvent->get($id))->filter()->values();
+            $perEvent = $groups->count() ? max(1, (int) ceil(16 / $groups->count())) : 0;
+
+            $gallery = collect();
+            foreach ($groups as $group) {
+                $gallery = $gallery->merge($spread($group, $perEvent));
+            }
+            if ($gallery->isEmpty()) {
+                $gallery = $spread($photos->reject(fn ($p) => $used->has($p->id)), 16);
+            }
+
+            return [
+                'slides' => $slides->map($present)->values()->all(),
+                'gallery' => $gallery->take(16)->map($present)->values()->all(),
+            ];
+        });
     }
 
     /** Verify the album password; issues a 24h access token on success. */

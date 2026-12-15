@@ -4,6 +4,7 @@ import { adminService } from '../services/adminService';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AMBIENT_EFFECTS, AMBIENT_SPEEDS } from '../components/ambientEffects';
 import LayoutThemePicker from './LayoutThemePicker';
+import { LOGIN_LAYOUTS } from '../themes/registry';
 
 export default function EditAlbum() {
   const { id } = useParams();
@@ -43,6 +44,7 @@ export default function EditAlbum() {
         video_gallery_url: a.video_gallery_url || '',
         theme: 'akhila', // fixed theme — no picker
         layout_theme: a.layout_theme || 'theme1',
+        login_layout: a.login_layout || 'default',
         ambient_effect: a.ambient_effect || 'auto',
         ambient_speed: a.ambient_speed || 'normal',
         ambient_count: a.ambient_count ?? '',
@@ -262,6 +264,16 @@ export default function EditAlbum() {
             How the client sees this album. Theme 1 is the current design.
           </p>
           {errors.layout_theme && <p className="mt-1 text-xs text-red-600">{errors.layout_theme[0]}</p>}
+        </div>
+        <div>
+          <label className="mb-1 block text-sm font-medium">Password Page Style</label>
+          <select value={form.login_layout} onChange={set('login_layout')} className="inp">
+            {LOGIN_LAYOUTS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}
+          </select>
+          <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
+            Photo Showcase shows a sliding set of album photos and an event photo gallery beside the password box. Those photos are visible before the password is entered.
+          </p>
+          {errors.login_layout && <p className="mt-1 text-xs text-red-600">{errors.login_layout[0]}</p>}
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium">Ambient Effect</label>

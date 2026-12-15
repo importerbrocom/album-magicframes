@@ -121,6 +121,9 @@ class AlbumController extends Controller
         if (Album::hasLayoutThemeColumn()) {
             $album->layout_theme = $data['layout_theme'] ?? 'theme1';
         }
+        if (Album::hasLoginLayoutColumn()) {
+            $album->login_layout = $data['login_layout'] ?? 'default';
+        }
 
         // Keep an encrypted, admin-viewable copy of the password.
         $album->setPlainPassword($plainPassword);
@@ -193,6 +196,9 @@ class AlbumController extends Controller
         // Skip the viewing theme until its migration has run (avoids an unknown-column error).
         if (! Album::hasLayoutThemeColumn()) {
             unset($data['layout_theme']);
+        }
+        if (! Album::hasLoginLayoutColumn()) {
+            unset($data['login_layout']);
         }
 
         $album->fill($data)->save();

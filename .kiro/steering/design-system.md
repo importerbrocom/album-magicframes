@@ -34,6 +34,10 @@ fonts in components.
   Styles live in `themes/themes.css`, scoped to `.lt-N` / `body.lt-body-N`.
   Theme 4 (Storybook) sets its own light paper palette inside `.lt-4`.
 - Never change Theme 1 markup/CSS when working on Themes 2–6.
+- `albums.login_layout` = `default` | `showcase`. `showcase` replaces the
+  password page with `themes/ShowcaseLogin.jsx` (photo slider + event masonry).
+  The landing API then includes a `showcase` photo sample (8 slides, up to 16
+  gallery photos spread across events), so it is opt-in per album.
 
 ## Typography
 
