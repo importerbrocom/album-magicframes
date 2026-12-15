@@ -86,7 +86,7 @@ class Album extends Model
     }
 
     /** Album viewing themes (layouts). theme1 is the original design. */
-    public const LAYOUT_THEMES = ['theme1', 'theme2', 'theme3', 'theme4', 'theme5', 'theme6', 'theme7'];
+    public const LAYOUT_THEMES = ['theme1', 'theme3', 'theme4', 'theme5', 'theme7'];
 
     /** The album's viewing theme, falling back to theme1 for unknown/missing values. */
     public function layoutTheme(): string
