@@ -31,7 +31,6 @@ class CreateAlbumRequest extends FormRequest
             'video_links.*.youtube_url' => ['nullable', 'url', 'max:1000'],
             'theme' => ['nullable', Rule::in(['classic', 'modern', 'cinematic', 'minimal', 'luxury', 'traditional', 'akhila'])],
             'layout_theme' => ['nullable', Rule::in(\App\Models\Album::LAYOUT_THEMES)],
-            'login_layout' => ['nullable', Rule::in(\App\Models\Album::LOGIN_LAYOUTS)],
             'ambient_effect' => ['nullable', Rule::in(['none', 'auto', 'leaves', 'flowers', 'petals', 'snow', 'confetti', 'sprinkles', 'balloons', 'bubbles', 'hearts'])],
             'ambient_speed' => ['nullable', Rule::in(['slow', 'normal', 'fast'])],
             'ambient_count' => ['nullable', 'integer', 'min:0', 'max:60'],

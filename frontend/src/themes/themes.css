@@ -509,7 +509,7 @@ html body.lt-body-4 {
 .lt-4.lt-login .lt-pass-error { color: #8f1d14; font-weight: 500; }
 
 /* =========================================================================
-   Photo Showcase password page (login_layout = 'showcase')
+   Theme 7 — Photo Showcase (password page + shared slider/masonry styles)
    Left: sliding album photos with the form; right: assorted event masonry.
    ========================================================================= */
 html body.sc-body { background: #eeeae6; }
@@ -576,4 +576,54 @@ html body.sc-body { background: #eeeae6; }
 @media (prefers-reduced-motion: reduce) {
   .sc-slide img { animation: none; }
   .sc-track { transition: none; }
+}
+
+/* ---- Theme 7 inside the album: same light showcase palette ---- */
+.lt-7 {
+  --bg: #eeeae6; --surface: #f8f5f2; --text: #1d1a17; --muted: #5f574e;
+  --accent: #8a6a3c; --accent-contrast: #fffaf3;
+  --card-shadow: 0 14px 30px -20px rgba(40, 30, 20, 0.35);
+}
+html body.lt-body-7 { background: #eeeae6; color: #1d1a17; }
+[data-theme] .lt-7 header.sticky {
+  background: color-mix(in srgb, #eeeae6 92%, transparent) !important;
+  border-bottom: 1px solid rgba(60, 45, 30, 0.12);
+}
+.lt-7 header img, .lt-7 .lt-footer-logo { filter: brightness(0) opacity(0.85); }
+[data-theme] .lt-7 .themed-surface { background: var(--surface); border: 1px solid rgba(60, 45, 30, 0.12); }
+[data-theme] .lt-7 .border-black\/10,
+[data-theme] .lt-7 .border-black\/15 { border-color: rgba(60, 45, 30, 0.18) !important; }
+[data-theme] .lt-7 .skeleton {
+  background: linear-gradient(90deg, rgba(60, 45, 30, 0.06) 25%, rgba(60, 45, 30, 0.13) 37%, rgba(60, 45, 30, 0.06) 63%);
+  background-size: 1000px 100%;
+}
+.lt-7 .lt-head-title { font-family: 'Playfair Display', serif; font-weight: 400; }
+.lt-7 .lt-cover-empty { background: linear-gradient(135deg, #d9d2ca, #bfb5aa); }
+
+.t7-hero { padding: 1rem 1rem 0; }
+.t7-hero .sc-slider { height: 82vh; height: 82svh; min-height: 480px; }
+.t7-hero .lt-eyebrow { color: #f1dcb2; }
+.t7-hero-sub { margin-top: 0.4rem; font-size: 0.72rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
+.t7-hero .t7-hero-btn { color: #fff; border-color: rgba(255, 255, 255, 0.75); }
+.t7-hero .t7-hero-btn:hover { background: #fff; color: #1d1a17; }
+.t7-hero .lt-film-btn { color: #fff; }
+.t7-hero .lt-film-ic { border-color: rgba(255, 255, 255, 0.8); color: #fff; }
+@media (min-width: 1024px) { .t7-hero { padding: 1.75rem 1.75rem 0; } }
+
+.t7-masonry { columns: 2; column-gap: 0.9rem; }
+.t7-masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
+.t7-card img, .t7-photo img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .5s ease !important; }
+.t7-card:hover img { transform: scale(1.05); }
+.t7-card-meta { margin-top: 0.85rem; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.t7-card-name {
+  margin-top: 0.3rem; font-family: 'Playfair Display', serif; font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--text);
+}
+.t7-masonry.is-photos > * { margin-bottom: 0.9rem; }
+.t7-photo { background: #ddd6cf; }
+@media (min-width: 1024px) {
+  .t7-masonry { column-gap: 1.75rem; }
+  .t7-masonry > * { margin-bottom: 2rem; }
+  .t7-masonry.is-photos, .t7-masonry.is-folders { columns: 3; }
+  .t7-masonry.is-photos > * { margin-bottom: 1.5rem; }
 }

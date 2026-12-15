@@ -1,5 +1,5 @@
 /**
- * "Photo Showcase" password page (admin-selectable per album).
+ * Theme 7 (Photo Showcase) password page.
  * Left: continuously sliding album photos with the password form on top.
  * Right: an assorted masonry of photos drawn from the album's events.
  * Photos come from the landing payload's `showcase` sample (Google Drive
@@ -13,7 +13,7 @@ import { FilmButton, PasswordForm, useBodyClass } from './kit';
 
 const INTERVAL = 4500;
 
-function Slider({ slides, children }) {
+export function Slider({ slides, children }) {
   // Index runs 0..slides.length; the extra position is a clone of slide 0 so
   // the loop always moves forward instead of rewinding.
   const [i, setI] = useState(0);
@@ -82,7 +82,7 @@ const SHAPES = {
   wide: ['4 / 3', '3 / 2', '5 / 4'],
   square: ['1 / 1', '4 / 5', '5 / 4'],
 };
-function shapeFor(p, i) {
+export function shapeFor(p, i) {
   const r = p.width && p.height ? p.width / p.height : 1;
   const kind = r >= 1.2 ? 'wide' : r <= 0.85 ? 'tall' : 'square';
   return SHAPES[kind][i % 3];

@@ -53,9 +53,8 @@ class AlbumAccessController extends Controller
             'film_src' => $album->filmSrc(),
             'theme' => $album->theme,
             'layout_theme' => $album->layoutTheme(),
-            'login_layout' => $album->loginLayout(),
-            // Only the admin-enabled showcase page exposes a photo sample before the password.
-            'showcase' => $album->loginLayout() === 'showcase' ? $this->showcase($album) : null,
+            // Theme 7's password page shows a photo sample (slider + event gallery).
+            'showcase' => $album->layoutTheme() === 'theme7' ? $this->showcase($album) : null,
             'ambient_effect' => $album->ambient_effect,
             'ambient_speed' => $album->ambient_speed,
             'ambient_count' => $album->ambient_count,
@@ -69,7 +68,7 @@ class AlbumAccessController extends Controller
     }
 
     /**
-     * Photo sample for the 'showcase' password page: a few photos for the
+     * Photo sample for Theme 7's password page: a few photos for the
      * left slider and an assortment spread across every event for the right
      * masonry. Image URLs go through the existing image proxy. Cached until
      * the album changes or is re-synced.
