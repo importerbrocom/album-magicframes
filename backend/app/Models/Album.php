@@ -34,6 +34,7 @@ class Album extends Model
         'status',
         'theme',
         'layout_theme',
+        'login_layout',
         'ambient_effect',
         'ambient_speed',
         'ambient_count',
@@ -102,6 +103,24 @@ class Album extends Model
         static $has = null;
 
         return $has ??= \Illuminate\Support\Facades\Schema::hasColumn('albums', 'layout_theme');
+    }
+
+    /** Password page styles. 'default' keeps the viewing theme's own login page. */
+    public const LOGIN_LAYOUTS = ['default', 'showcase'];
+
+    public function loginLayout(): string
+    {
+        $value = $this->getAttributes()['login_layout'] ?? null;
+
+        return in_array($value, self::LOGIN_LAYOUTS, true) ? $value : 'default';
+    }
+
+    /** True once the login_layout migration has run (deploy-order safe). */
+    public static function hasLoginLayoutColumn(): bool
+    {
+        static $has = null;
+
+        return $has ??= \Illuminate\Support\Facades\Schema::hasColumn('albums', 'login_layout');
     }
 
     public static function hasEncryptedPasswordColumn(): bool

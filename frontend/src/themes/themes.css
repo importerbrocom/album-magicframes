@@ -492,3 +492,88 @@ html body.lt-body-4 {
   .t5-bokeh i { animation: none; }
   .t5-stage-img, .t5-band-img { transform: none; }
 }
+
+/* ---- Theme 4: darker, higher-contrast text on the password page ---- */
+.lt-4.lt-login {
+  --text: #22180e; --muted: #4a3a27; --accent: #7a5523; --accent-contrast: #fffaf0;
+}
+.lt-4.lt-login .t4-title { color: #22180e; }
+.lt-4.lt-login .t4-cover-photo p { color: #2e2216; }
+.lt-4.lt-login .lt-eyebrow { font-weight: 600; }
+.lt-4.lt-login .lt-pass-input { color: #22180e; background: rgba(255, 255, 255, 0.75); border-color: #7a5523; font-weight: 500; }
+.lt-4.lt-login .lt-pass-input::placeholder { color: #5a4630; opacity: 1; }
+.lt-4.lt-login .lt-pass .lt-btn { background: #5c3f17; border-color: #5c3f17; color: #fffaf0; font-weight: 600; }
+.lt-4.lt-login .lt-pass .lt-btn:hover:not(:disabled) { background: #3f2b0f; }
+.lt-4.lt-login .lt-pass .lt-btn:disabled { opacity: 0.75; }
+.lt-4.lt-login .lt-film-btn { color: #22180e; font-weight: 600; }
+.lt-4.lt-login .lt-pass-error { color: #8f1d14; font-weight: 500; }
+
+/* =========================================================================
+   Photo Showcase password page (login_layout = 'showcase')
+   Left: sliding album photos with the form; right: assorted event masonry.
+   ========================================================================= */
+html body.sc-body { background: #eeeae6; }
+.sc-page {
+  display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+  min-height: 100vh; min-height: 100svh; padding: 1rem; background: #eeeae6;
+}
+.sc-left { position: relative; }
+.sc-slider {
+  position: relative; overflow: hidden; height: 78vh; height: 78svh; min-height: 520px; background: #1a1612;
+}
+.sc-track { display: flex; height: 100%; transition: transform 1.1s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+.sc-slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
+.sc-slide img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: sc-drift 14s ease-in-out infinite alternate;
+}
+@keyframes sc-drift { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.12) translateX(-2%); } }
+.sc-shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.25));
+}
+.sc-arrow {
+  position: absolute; top: 42%; z-index: 3; width: 40px; height: 24px; color: rgba(255, 255, 255, 0.9);
+  transition: transform .25s ease, color .25s ease;
+}
+.sc-arrow svg { width: 100%; height: 100%; }
+.sc-arrow-l { left: 1.25rem; }
+.sc-arrow-r { right: 1.25rem; }
+.sc-arrow-l:hover { transform: translateX(-4px); color: #fff; }
+.sc-arrow-r:hover { transform: translateX(4px); color: #fff; }
+.sc-overlay {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.5rem 1.5rem 1.75rem; color: #fff;
+}
+.sc-logo { margin-bottom: 1rem; }
+.sc-name {
+  font-family: 'Playfair Display', serif; font-weight: 400; letter-spacing: 0;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.12; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+.sc-form .lt-pass-input { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.55); color: #fff; backdrop-filter: blur(6px); }
+.sc-form .lt-pass-input::placeholder { color: rgba(255, 255, 255, 0.8); }
+.sc-form .lt-pass-input:focus { border-color: #fff; }
+.sc-overlay .lt-film-btn { color: #fff; }
+
+.sc-masonry { columns: 2; column-gap: 0.9rem; }
+.sc-tile { break-inside: avoid; margin-bottom: 0.9rem; overflow: hidden; background: #ddd6cf; }
+.sc-tile img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .5s ease !important; }
+.sc-tile:hover img { transform: scale(1.05); }
+
+@media (min-width: 1024px) {
+  .sc-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; padding: 2rem 2.5rem 2rem 1.75rem; }
+  .sc-left { position: sticky; top: 2rem; align-self: start; }
+  .sc-slider { height: calc(100vh - 4rem); min-height: 560px; }
+  .sc-overlay { padding: 2.5rem 2.5rem 2.75rem; }
+  .sc-arrow-l { left: 1.75rem; }
+  .sc-arrow-r { right: 1.75rem; }
+  .sc-masonry { column-gap: 1.75rem; }
+  .sc-tile { margin-bottom: 1.75rem; }
+  /* Stagger the second column so rows never line up */
+  .sc-right { padding-top: 0.5rem; }
+}
+@media (min-width: 1536px) { .sc-masonry { columns: 3; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-slide img { animation: none; }
+  .sc-track { transition: none; }
+}

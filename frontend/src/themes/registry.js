@@ -20,3 +20,9 @@ export const DEFAULT_LAYOUT_THEME = 'theme1';
 export function normalizeLayoutTheme(value) {
   return LAYOUT_THEMES.some((t) => t.id === value) ? value : DEFAULT_LAYOUT_THEME;
 }
+
+/** Password page styles the admin can pick per album. */
+export const LOGIN_LAYOUTS = [
+  { id: 'default', label: 'Standard (the viewing theme’s own page)' },
+  { id: 'showcase', label: 'Photo Showcase (photo slider + event gallery)' },
+];
