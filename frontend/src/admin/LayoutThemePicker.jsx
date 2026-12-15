@@ -65,6 +65,24 @@ function Preview({ id }) {
           </div>
         </div>
       );
+    case 'theme7':
+      return (
+        <div className={`${box} flex gap-1.5 bg-[#eeeae6] p-1.5`}>
+          <div className="relative w-[48%] bg-gradient-to-b from-[#7d8f9a] to-[#2b2a28]">
+            <span className="absolute bottom-[14%] left-[12%] h-1 w-1/2 rounded bg-white/80" />
+          </div>
+          <div className="grid flex-1 grid-cols-2 gap-1">
+            <div className="flex flex-col gap-1">
+              <span className="h-[45%] bg-[#9a7f68]" />
+              <span className="flex-1 bg-[#5d6b5a]" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="h-[62%] bg-[#b8a89a]" />
+              <span className="flex-1 bg-[#6e5b4c]" />
+            </div>
+          </div>
+        </div>
+      );
     default:
       return (
         <div className={`${box} flex flex-col bg-[#080a09]`}>

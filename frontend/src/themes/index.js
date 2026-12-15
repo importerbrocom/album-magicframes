@@ -9,6 +9,7 @@ const loaders = {
   theme4: () => import('./Theme4'),
   theme5: () => import('./Theme5'),
   theme6: () => import('./Theme6'),
+  theme7: () => import('./Theme7'),
 };
 
 const cache = {};
