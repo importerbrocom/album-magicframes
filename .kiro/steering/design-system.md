@@ -21,6 +21,20 @@ fonts in components.
 - Default (`:root`/classic) accent is `#c8a96a`; do not assume `#d9ad60`
   outside the akhila theme - always use `var(--accent)`.
 
+## Album viewing themes (layouts)
+
+- `albums.layout_theme` = `theme1`..`theme6`, picked per album by the admin
+  (`admin/LayoutThemePicker.jsx`). It is separate from `theme` (colour tokens,
+  always `akhila`).
+- **Theme 1 is the original design**: the pages in `pages/` render unchanged.
+  Their default exports dispatch through `themes/ThemedPage.jsx`, which lazy
+  loads `themes/Theme2..6.jsx` only for those themes.
+- Themes 2–6 are built with `createThemePages()` in `themes/kit.jsx` (shared
+  data loading, PhotoViewer, downloads, favourites, comments, enquiry, review).
+  Styles live in `themes/themes.css`, scoped to `.lt-N` / `body.lt-body-N`.
+  Theme 4 (Storybook) sets its own light paper palette inside `.lt-4`.
+- Never change Theme 1 markup/CSS when working on Themes 2–6.
+
 ## Typography
 
 Loaded via one Google Fonts `@import` at the top of `index.css`:

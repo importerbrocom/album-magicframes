@@ -51,6 +51,7 @@ class AlbumAccessController extends Controller
             'film_url' => $album->film_url,
             'film_src' => $album->filmSrc(),
             'theme' => $album->theme,
+            'layout_theme' => $album->layoutTheme(),
             'ambient_effect' => $album->ambient_effect,
             'ambient_speed' => $album->ambient_speed,
             'ambient_count' => $album->ambient_count,

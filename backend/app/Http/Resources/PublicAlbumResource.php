@@ -27,6 +27,7 @@ class PublicAlbumResource extends JsonResource
             'has_video_gallery' => $this->hasVideoGallery(),
             'video_gallery_cover' => $this->hasVideoGallery() ? $this->videoGalleryCover() : null,
             'theme' => $this->theme,
+            'layout_theme' => $this->layoutTheme(),
             'ambient_effect' => $this->ambient_effect,
             'ambient_speed' => $this->ambient_speed,
             'ambient_count' => $this->ambient_count,

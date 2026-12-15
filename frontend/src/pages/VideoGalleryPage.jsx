@@ -5,13 +5,14 @@ import { albumService } from '../services/albumService';
 import AlbumHeader from '../components/AlbumHeader';
 import EmptyState from '../components/EmptyState';
 import FilmModal from '../components/FilmModal';
+import ThemedPage from '../themes/ThemedPage';
 
 /**
  * Dedicated Video Gallery page (opened from the "Videos" card in the gallery
  * grid). Lists all videos from the album's video-gallery Drive folder in a
  * grid, each with a play overlay; playback opens in a full-screen lightbox.
  */
-export default function VideoGalleryPage() {
+function ClassicVideoGalleryPage() {
   const { slug } = useParams();
   const { album } = useAlbum();
   const [videos, setVideos] = useState(null);
@@ -67,4 +68,11 @@ export default function VideoGalleryPage() {
       {openSrc && <FilmModal url={openSrc} onClose={() => setOpenSrc(null)} />}
     </div>
   );
+}
+
+/** Theme 1 renders the original page above; Themes 2–6 render their own layout. */
+export default function VideoGalleryPage() {
+  const { slug } = useParams();
+  const { album } = useAlbum();
+  return <ThemedPage layoutTheme={album?.layout_theme} page="Videos" fallback={ClassicVideoGalleryPage} album={album} slug={slug} />;
 }

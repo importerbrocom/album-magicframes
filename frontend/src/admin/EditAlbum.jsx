@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { adminService } from '../services/adminService';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AMBIENT_EFFECTS, AMBIENT_SPEEDS } from '../components/ambientEffects';
+import LayoutThemePicker from './LayoutThemePicker';
 
 export default function EditAlbum() {
   const { id } = useParams();
@@ -41,6 +42,7 @@ export default function EditAlbum() {
         film_url: a.film_url || '',
         video_gallery_url: a.video_gallery_url || '',
         theme: 'akhila', // fixed theme — no picker
+        layout_theme: a.layout_theme || 'theme1',
         ambient_effect: a.ambient_effect || 'auto',
         ambient_speed: a.ambient_speed || 'normal',
         ambient_count: a.ambient_count ?? '',
@@ -252,6 +254,14 @@ export default function EditAlbum() {
           <select value={form.status} onChange={set('status')} className="inp capitalize">
             {['active', 'disabled', 'draft'].map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
+        </div>
+        <div>
+          <label className="mb-1 block text-sm font-medium">Album Viewing Theme</label>
+          <LayoutThemePicker value={form.layout_theme} onChange={(v) => setForm((f) => ({ ...f, layout_theme: v }))} />
+          <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
+            How the client sees this album. Theme 1 is the current design.
+          </p>
+          {errors.layout_theme && <p className="mt-1 text-xs text-red-600">{errors.layout_theme[0]}</p>}
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium">Ambient Effect</label>
