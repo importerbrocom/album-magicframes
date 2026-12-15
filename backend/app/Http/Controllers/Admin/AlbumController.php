@@ -117,6 +117,11 @@ class AlbumController extends Controller
             'sync_status' => 'pending',
         ]);
 
+        // Album viewing theme (layout); only once its migration has run.
+        if (Album::hasLayoutThemeColumn()) {
+            $album->layout_theme = $data['layout_theme'] ?? 'theme1';
+        }
+
         // Keep an encrypted, admin-viewable copy of the password.
         $album->setPlainPassword($plainPassword);
         $album->save();
@@ -183,6 +188,11 @@ class AlbumController extends Controller
 
         if (array_key_exists('cover_image_url', $data)) {
             $data['cover_image_url'] = $this->sanitizeCover($data['cover_image_url']);
+        }
+
+        // Skip the viewing theme until its migration has run (avoids an unknown-column error).
+        if (! Album::hasLayoutThemeColumn()) {
+            unset($data['layout_theme']);
         }
 
         $album->fill($data)->save();

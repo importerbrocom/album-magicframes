@@ -3,6 +3,7 @@ import { adminService } from '../services/adminService';
 import { usePageMeta } from '../hooks/usePageMeta';
 import SharePanel from './SharePanel';
 import { AMBIENT_EFFECTS, AMBIENT_SPEEDS } from '../components/ambientEffects';
+import LayoutThemePicker from './LayoutThemePicker';
 
 /** Date 1 year from today as YYYY-MM-DD (default album expiry). */
 function oneYearFromToday() {
@@ -38,6 +39,7 @@ export default function CreateAlbum() {
     film_url: '',
     video_gallery_url: '',
     theme: 'akhila', // fixed theme — no picker
+    layout_theme: 'theme1', // album viewing theme (Theme 1 = current design)
     ambient_effect: 'auto',
     ambient_speed: 'normal',
     ambient_count: '',
@@ -192,6 +194,13 @@ export default function CreateAlbum() {
         </Field>
         <Field label="Cover Image URL (optional)" error={err('cover_image_url')}>
           <input value={form.cover_image_url} onChange={set('cover_image_url')} placeholder="https://…" className="inp" />
+        </Field>
+
+        <Field label="Album Viewing Theme" error={err('layout_theme')}>
+          <LayoutThemePicker value={form.layout_theme} onChange={(v) => setForm((f) => ({ ...f, layout_theme: v }))} />
+          <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
+            How the client sees this album. Theme 1 is the current design.
+          </p>
         </Field>
 
         <Field label="Ambient Effect">

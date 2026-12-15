@@ -36,6 +36,7 @@ class AdminAlbumResource extends JsonResource
             'tagline' => $this->tagline,
             'status' => $this->status,
             'theme' => $this->theme,
+            'layout_theme' => $this->layoutTheme(),
             'ambient_effect' => $this->ambient_effect,
             'ambient_speed' => $this->ambient_speed,
             'ambient_count' => $this->ambient_count,

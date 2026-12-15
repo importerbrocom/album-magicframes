@@ -5,12 +5,13 @@ import { albumService } from '../services/albumService';
 import AlbumHeader from '../components/AlbumHeader';
 import Gallery from '../components/Gallery';
 import EmptyState from '../components/EmptyState';
+import ThemedPage from '../themes/ThemedPage';
 
 /**
  * Folder photo gallery (spec section 15). Resolves the folder from the event
  * payload, then renders the infinite gallery scoped to that folder.
  */
-export default function FolderGalleryPage() {
+function ClassicFolderGalleryPage() {
   const { slug, eventSlug, folderSlug } = useParams();
   const { album } = useAlbum();
   const [event, setEvent] = useState(null);
@@ -52,5 +53,22 @@ export default function FolderGalleryPage() {
         {folder && <Gallery slug={slug} album={album} filters={{ folder_id: folder.id }} />}
       </main>
     </div>
+  );
+}
+
+/** Theme 1 renders the original page above; Themes 2–6 render their own layout. */
+export default function FolderGalleryPage() {
+  const { slug, eventSlug, folderSlug } = useParams();
+  const { album } = useAlbum();
+  return (
+    <ThemedPage
+      layoutTheme={album?.layout_theme}
+      page="Folder"
+      fallback={ClassicFolderGalleryPage}
+      album={album}
+      slug={slug}
+      eventSlug={eventSlug}
+      folderSlug={folderSlug}
+    />
   );
 }

@@ -33,6 +33,7 @@ class Album extends Model
         'tagline',
         'status',
         'theme',
+        'layout_theme',
         'ambient_effect',
         'ambient_speed',
         'ambient_count',
@@ -82,6 +83,25 @@ class Album extends Model
         } catch (\Throwable) {
             return null; // e.g. APP_KEY changed
         }
+    }
+
+    /** Album viewing themes (layouts). theme1 is the original design. */
+    public const LAYOUT_THEMES = ['theme1', 'theme2', 'theme3', 'theme4', 'theme5', 'theme6'];
+
+    /** The album's viewing theme, falling back to theme1 for unknown/missing values. */
+    public function layoutTheme(): string
+    {
+        $value = $this->getAttributes()['layout_theme'] ?? null;
+
+        return in_array($value, self::LAYOUT_THEMES, true) ? $value : 'theme1';
+    }
+
+    /** True once the layout_theme migration has run (deploy-order safe). */
+    public static function hasLayoutThemeColumn(): bool
+    {
+        static $has = null;
+
+        return $has ??= \Illuminate\Support\Facades\Schema::hasColumn('albums', 'layout_theme');
     }
 
     public static function hasEncryptedPasswordColumn(): bool

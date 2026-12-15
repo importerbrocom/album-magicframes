@@ -7,12 +7,13 @@ import FolderCard from '../components/FolderCard';
 import Gallery from '../components/Gallery';
 import { CardSkeleton } from '../components/LoadingSkeleton';
 import EmptyState from '../components/EmptyState';
+import ThemedPage from '../themes/ThemedPage';
 
 /**
  * Event page: shows folder cards and/or photos directly in the event
  * (spec section 14).
  */
-export default function EventPage() {
+function ClassicEventPage() {
   const { slug, eventSlug } = useParams();
   const { album } = useAlbum();
   const [data, setData] = useState(null);
@@ -85,4 +86,11 @@ export default function EventPage() {
       </main>
     </div>
   );
+}
+
+/** Theme 1 renders the original page above; Themes 2–6 render their own layout. */
+export default function EventPage() {
+  const { slug, eventSlug } = useParams();
+  const { album } = useAlbum();
+  return <ThemedPage layoutTheme={album?.layout_theme} page="Event" fallback={ClassicEventPage} album={album} slug={slug} eventSlug={eventSlug} />;
 }

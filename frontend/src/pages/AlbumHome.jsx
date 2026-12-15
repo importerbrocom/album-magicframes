@@ -13,12 +13,13 @@ import HeroFilm from '../components/HeroFilm';
 import { parseFilm } from '../components/parseFilm';
 import { heroEyebrow, galleryHeading, formatEventDate } from '../components/albumCopy';
 import VideosCard from '../components/VideosCard';
+import ThemedPage from '../themes/ThemedPage';
 
 /**
  * Album home: cinematic hero + gallery section cards. All copy is driven by the
  * album's own data (title, tagline, category, date). No event-type is assumed.
  */
-export default function AlbumHome() {
+function ClassicAlbumHome() {
   const { album, slug } = useAlbum();
   const [events, setEvents] = useState(null);
   const filmSrc = album.film_src || album.film_url;
@@ -128,4 +129,10 @@ export default function AlbumHome() {
 
     </div>
   );
+}
+
+/** Theme 1 renders the original page above; Themes 2–6 render their own layout. */
+export default function AlbumHome() {
+  const { album, slug } = useAlbum();
+  return <ThemedPage layoutTheme={album.layout_theme} page="Home" fallback={ClassicAlbumHome} album={album} slug={slug} />;
 }
