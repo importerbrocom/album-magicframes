@@ -38,7 +38,7 @@ export default function Gallery({ slug, filters, album }) {
   return (
     <div>
       {/* View switcher */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-3 px-4 sm:px-6">
         <p className="text-sm" style={{ color: 'var(--muted)' }}>{total} Photos</p>
         <div className="no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-black/10 p-1">
           {VIEWS.map((v) => (
