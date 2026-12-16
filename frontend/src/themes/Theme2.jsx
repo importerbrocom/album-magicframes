@@ -4,6 +4,7 @@
  * event cards with captions underneath, and an even photo grid.
  */
 import SocialLinks from '../components/SocialLinks';
+import SharedGallery from '../components/Gallery';
 import Logo from '../components/Logo';
 import {
   createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, scrollToId,
@@ -94,5 +95,6 @@ function renderPage({ items, tile }) {
 export const { Home, Event, Folder, Videos } = createThemePages({
   n: 2, Login, Hero, Collection, Folders, renderPage, pageSize: 12,
   collectionEyebrow: 'Explore the collection', skeletonAspect: '4 / 3',
+  SharedGallery,
 });
 export { Login };
