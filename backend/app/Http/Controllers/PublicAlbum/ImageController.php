@@ -89,6 +89,24 @@ class ImageController extends Controller
         return $this->imageResponse($body, $contentType, 60 * 60 * 24 * 3);
     }
 
+    /** Serve an admin-uploaded event cover (stored on the private disk). */
+    public function sectionUploadCover(Request $request, string $slug, string $event): \Symfony\Component\HttpFoundation\Response
+    {
+        $album = Album::where('slug', $slug)->first();
+        abort_if(! $album || ! $album->isAccessible(), 404);
+
+        $ev = \App\Models\Event::where('album_id', $album->id)->where('slug', $event)->first();
+        abort_if(! $ev || ! $ev->cover_upload_path, 404);
+
+        $disk = \Illuminate\Support\Facades\Storage::disk(\App\Services\EventCoverService::DISK);
+        abort_unless($disk->exists($ev->cover_upload_path), 404);
+
+        return $disk->response($ev->cover_upload_path, null, [
+            'Content-Type' => 'image/jpeg',
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+
     /**
      * Serve a Video Gallery item's poster when it's a Google Drive image link.
      * Keyed by the video's Drive file id (the poster map lives on the album).

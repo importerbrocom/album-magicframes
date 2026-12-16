@@ -7,15 +7,40 @@ import SocialLinks from '../components/SocialLinks';
 import SharedGallery from '../components/Gallery';
 import { Slider } from './ShowcaseLogin';
 import Logo from '../components/Logo';
+import { parseFilm } from '../components/parseFilm';
 import {
   createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, scrollToId,
-  heroEyebrow, formatEventDate,
+  heroEyebrow, formatEventDate, filmOf,
 } from './kit';
+
+// The album teaser as a muted, looping background behind the text. Only
+// uploaded or Drive video files qualify; YouTube/Vimeo players can't sit
+// behind text, so those albums keep the plain white panel.
+function teaserBackground(album) {
+  const { filmSrc } = filmOf(album);
+  const film = parseFilm(filmSrc);
+  return film?.kind === 'video' ? film.src : null;
+}
 
 function Copy({ album, children }) {
   const date = formatEventDate(album.event_date);
+  const bg = teaserBackground(album);
   return (
-    <div className="t2-copy">
+    <div className={`t2-copy ${bg ? 'has-bg' : ''}`}>
+      {bg && (
+        <div className="t2-copy-bg" aria-hidden="true">
+          <video
+            src={bg}
+            autoPlay
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            ref={(v) => { if (v) v.muted = true; }}
+          />
+          <span className="t2-copy-shade" />
+        </div>
+      )}
       <p className="lt-eyebrow">{heroEyebrow(album)}</p>
       <h1 className="t2-title">{album.client_name}</h1>
       <span className="t2-rule" aria-hidden="true" />
@@ -74,7 +99,7 @@ function Card({ item, index }) {
   return (
     <Link to={item.to} className="t2-card group block animate-fadeIn opacity-0" style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}>
       <div className="relative overflow-hidden">
-        <Cover src={item.cover} alt={item.name} aspectRatio="4 / 3" className="w-full" />
+        <Cover src={item.cover} alt={item.name} aspectRatio="4 / 3" className="w-full" objectPosition={item.focus} />
         {item.isVideo && <span className="card-play pointer-events-none" aria-hidden="true"><span>▶</span></span>}
       </div>
       <div className="t2-card-meta">

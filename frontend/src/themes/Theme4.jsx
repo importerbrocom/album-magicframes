@@ -92,7 +92,7 @@ function Polaroid({ item, index, aspect = '1 / 1' }) {
     >
       <span className="t4-tape" aria-hidden="true" />
       <div className="relative overflow-hidden">
-        <Cover src={item.cover} alt={item.name} aspectRatio={aspect} className="w-full" />
+        <Cover src={item.cover} alt={item.name} aspectRatio={aspect} className="w-full" objectPosition={item.focus} />
         {item.isVideo && <span className="card-play pointer-events-none" aria-hidden="true"><span>▶</span></span>}
       </div>
       <p className="font-script t4-card-name">{item.name}</p>

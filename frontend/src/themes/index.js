@@ -5,7 +5,6 @@ import { normalizeLayoutTheme } from './registry';
 // never download the other layouts.
 const loaders = {
   theme2: () => import('./Theme2'),
-  theme3: () => import('./Theme3'),
   theme4: () => import('./Theme4'),
   theme5: () => import('./Theme5'),
   theme7: () => import('./Theme7'),

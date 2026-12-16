@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
  * aspect ratio and shows the theme surface colour with a small spinner, not a
  * large dark block. If the image fails, the box stays neutral.
  */
-export default function LazyImage({ src, alt, className = '', aspectRatio, onClick, eager = false }) {
+export default function LazyImage({ src, alt, className = '', aspectRatio, onClick, eager = false, objectPosition }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(eager);
   const [loaded, setLoaded] = useState(false);
@@ -53,6 +53,7 @@ export default function LazyImage({ src, alt, className = '', aspectRatio, onCli
           decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
+          style={objectPosition ? { objectPosition } : undefined}
           className={`h-full w-full object-cover transition-opacity duration-500 ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}

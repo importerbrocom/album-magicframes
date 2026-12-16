@@ -1,0 +1,1 @@
+function e(e){if(e)return`${e.x}% ${e.y}%`}export{e as t};

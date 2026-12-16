@@ -79,13 +79,14 @@ export function Slider({ slides, children }) {
 // Assorted heights: pick a shape suited to the photo, varied by position.
 const SHAPES = {
   tall: ['3 / 4.4', '2 / 3', '3 / 4'],
-  wide: ['4 / 3', '3 / 2', '5 / 4'],
+  wide: ['4 / 3', '5 / 4'],
   square: ['1 / 1', '4 / 5', '5 / 4'],
 };
 export function shapeFor(p, i) {
   const r = p.width && p.height ? p.width / p.height : 1;
   const kind = r >= 1.2 ? 'wide' : r <= 0.85 ? 'tall' : 'square';
-  return SHAPES[kind][i % 3];
+  const options = SHAPES[kind];
+  return options[i % options.length];
 }
 
 function Masonry({ photos }) {
