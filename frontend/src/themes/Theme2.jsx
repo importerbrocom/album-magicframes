@@ -13,13 +13,26 @@ import {
   heroEyebrow, formatEventDate, filmOf,
 } from './kit';
 
-// Background behind the text: the album teaser as a muted, looping video when
-// it is an uploaded or Drive video file. YouTube/Vimeo players can't sit behind
-// text, so those albums use the album cover image instead.
+// Background behind the text. The album teaser plays silently and loops:
+//  - uploaded or Drive video files use a muted <video>;
+//  - YouTube and Vimeo use their background embed (muted, looping, no controls);
+//  - anything else falls back to the album cover image.
 function teaserBackground(album) {
   const { filmSrc } = filmOf(album);
   const film = parseFilm(filmSrc);
   if (film?.kind === 'video') return { type: 'video', src: film.src };
+  const yt = film?.src?.match(/youtube-nocookie\.com\/embed\/([\w-]{11})/);
+  if (yt) {
+    const id = yt[1];
+    return {
+      type: 'iframe',
+      src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`,
+    };
+  }
+  const vm = film?.src?.match(/player\.vimeo\.com\/video\/(\d+)/);
+  if (vm) {
+    return { type: 'iframe', src: `https://player.vimeo.com/video/${vm[1]}?background=1&autoplay=1&muted=1&loop=1` };
+  }
   if (album.cover_image_url) return { type: 'image', src: album.cover_image_url };
   return null;
 }
@@ -31,7 +44,16 @@ function Copy({ album, children }) {
     <div className={`t2-copy ${bg ? 'has-bg' : ''}`}>
       {bg && (
         <div className="t2-copy-bg" aria-hidden="true">
-          {bg.type === 'video' ? (
+          {bg.type === 'iframe' ? (
+            <iframe
+              src={bg.src}
+              title=""
+              tabIndex={-1}
+              aria-hidden="true"
+              allow="autoplay; encrypted-media"
+              frameBorder="0"
+            />
+          ) : bg.type === 'video' ? (
             <video
               src={bg.src}
               autoPlay
