@@ -558,3 +558,20 @@ html.t1w[data-theme='akhila'] .group.relative > :first-child { outline-color: rg
 html.t1w[data-theme='akhila'] .hero-stage,
 html.t1w[data-theme='akhila'] .event-card { background: #17130d; }
 html.t1w[data-theme='akhila'] .hero-stage .hero-title { color: #fff; }
+
+/* Theme 1 – White: event/gallery cards show the photo without the dark shades.
+   Text stays white with a soft shadow so it still reads on the photo. */
+html.t1w[data-theme='akhila'] .card-shade { background: none; }
+html.t1w[data-theme='akhila'] a.group.themed-surface .relative::after,
+html.t1w[data-theme='akhila'] a.group.themed-surface > .relative::after { display: none; }
+html.t1w[data-theme='akhila'] .event-card > .relative,
+html.t1w[data-theme='akhila'] .event-card .bg-black\/20 { background: transparent; }
+html.t1w[data-theme='akhila'] .event-card .card-copy { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.35); }
+html.t1w[data-theme='akhila'] .event-card .card-title { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6), 0 0 3px rgba(0, 0, 0, 0.4); }
+html.t1w[data-theme='akhila'] .event-card .card-caption { color: #fff; }
+html.t1w[data-theme='akhila'] .event-card .card-cat-icon,
+html.t1w[data-theme='akhila'] .event-card .card-view { color: #fff; }
+html.t1w[data-theme='akhila'] .card-arrow { background: rgba(255, 255, 255, 0.85); color: #5c3f17; border-color: #fff; backdrop-filter: none; }
+html.t1w[data-theme='akhila'] .group:hover .card-arrow { background: var(--accent); color: #fff; }
+html.t1w[data-theme='akhila'] .event-card .card-caption,
+html.t1w[data-theme='akhila'] .event-card .card-view { text-shadow: 0 0 3px rgba(0, 0, 0, 0.75), 0 1px 8px rgba(0, 0, 0, 0.6); font-weight: 600; }
