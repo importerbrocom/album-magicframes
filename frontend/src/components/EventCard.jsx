@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import LazyImage from './LazyImage';
 import categoryIcon, { sectionCaption, titleCase } from './categoryIcon';
+import { focusOf } from './coverFocus';
 
 export default function EventCard({ slug, event, index = 0, wide = false }) {
   return (
@@ -14,6 +15,7 @@ export default function EventCard({ slug, event, index = 0, wide = false }) {
           src={event.cover_image_url}
           alt={event.name}
           aspectRatio={wide ? '24 / 7' : '16 / 7'}
+          objectPosition={focusOf(event.cover_focus)}
           className="h-full w-full transition-transform duration-700 group-hover:scale-105"
         />
         {/* Left-weighted cinematic shade (reference style) */}

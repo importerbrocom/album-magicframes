@@ -74,7 +74,7 @@ function Card({ item, index }) {
   return (
     <Link to={item.to} className="t2-card group block animate-fadeIn opacity-0" style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}>
       <div className="relative overflow-hidden">
-        <Cover src={item.cover} alt={item.name} aspectRatio="4 / 3" className="w-full" />
+        <Cover src={item.cover} alt={item.name} aspectRatio="4 / 3" className="w-full" objectPosition={item.focus} />
         {item.isVideo && <span className="card-play pointer-events-none" aria-hidden="true"><span>▶</span></span>}
       </div>
       <div className="t2-card-meta">

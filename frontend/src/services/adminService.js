@@ -74,6 +74,19 @@ export const adminService = {
   sections: (id) => api.get(`/admin/albums/${id}/sections`).then((r) => r.data.data),
   updateSection: (id, eventId, payload) =>
     api.put(`/admin/albums/${id}/sections/${eventId}`, payload).then((r) => r.data.data),
+  uploadSectionCover: (id, eventId, file, focus) => {
+    const form = new FormData();
+    form.append('cover', file);
+    if (focus) {
+      form.append('cover_focus_x', String(focus.x));
+      form.append('cover_focus_y', String(focus.y));
+    }
+    return api
+      .post(`/admin/albums/${id}/sections/${eventId}/cover`, form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((r) => r.data.data);
+  },
+  deleteSectionCover: (id, eventId) =>
+    api.delete(`/admin/albums/${id}/sections/${eventId}/cover`).then((r) => r.data.data),
   updateSectionsOrder: (id, order) =>
     api.put(`/admin/albums/${id}/sections/order`, { order }).then((r) => r.data),
   galleryVideos: (id) => api.get(`/admin/albums/${id}/gallery-videos`).then((r) => r.data.data),

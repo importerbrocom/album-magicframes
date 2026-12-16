@@ -21,6 +21,9 @@ class Event extends Model
         'parent_id',
         'cover_image_url',
         'cover_override',
+        'cover_upload_path',
+        'cover_focus_x',
+        'cover_focus_y',
         'photo_count',
         'sort_order',
         'is_available',
@@ -33,6 +36,19 @@ class Event extends Model
      */
     public function effectiveCover(): ?string
     {
+        // An uploaded cover is the most deliberate choice, so it wins.
+        if ($this->cover_upload_path) {
+            $slug = optional($this->album)->slug;
+            if ($slug) {
+                return route('public.events.uploadcover', [
+                    'slug' => $slug,
+                    'event' => $this->slug,
+                    // Changes with every upload, so browsers never show a stale image.
+                    'v' => substr(md5($this->cover_upload_path), 0, 10),
+                ], false);
+            }
+        }
+
         if ($this->cover_override) {
             $slug = optional($this->album)->slug;
             if ($slug && str_contains($this->cover_override, 'drive.google.com')) {
@@ -43,6 +59,15 @@ class Event extends Model
         }
 
         return $this->cover_image_url;
+    }
+
+    /** Focal point for cropping the cover, as CSS percentages (0-100). */
+    public function coverFocus(): array
+    {
+        return [
+            'x' => (int) ($this->cover_focus_x ?? 50),
+            'y' => (int) ($this->cover_focus_y ?? 50),
+        ];
     }
 
     /**

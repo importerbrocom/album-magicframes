@@ -80,7 +80,7 @@ function Band({ item, index }) {
   return (
     <Link ref={ref} to={item.to} className="t5-band group block animate-fadeUp opacity-0" style={{ animationDelay: `${index * 60}ms` }}>
       <div className="t5-band-img">
-        <Cover src={item.cover} alt={item.name} className="h-full w-full" />
+        <Cover src={item.cover} alt={item.name} className="h-full w-full" objectPosition={item.focus} />
       </div>
       <div className="t5-band-shade" />
       {item.isVideo && <span className="card-play pointer-events-none" aria-hidden="true"><span>▶</span></span>}

@@ -112,7 +112,7 @@ function Tile({ item, index, aspect }) {
   return (
     <Link to={item.to} className="t3-tile group mb-4 block break-inside-avoid animate-fadeUp opacity-0" style={{ animationDelay: `${index * 60}ms` }}>
       <div className="relative overflow-hidden">
-        <Cover src={item.cover} alt={item.name} aspectRatio={aspect} className="w-full" />
+        <Cover src={item.cover} alt={item.name} aspectRatio={aspect} className="w-full" objectPosition={item.focus} />
         <div className="t3-tile-shade" />
         {item.isVideo && <span className="card-play pointer-events-none" aria-hidden="true"><span>▶</span></span>}
         <div className="t3-tile-copy">
