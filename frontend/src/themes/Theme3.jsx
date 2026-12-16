@@ -5,9 +5,10 @@
  */
 import SocialLinks from '../components/SocialLinks';
 import Logo from '../components/Logo';
+import HeroFilm from '../components/HeroFilm';
 import {
   createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, coverPool, scrollToId,
-  heroEyebrow, formatEventDate,
+  heroEyebrow, formatEventDate, filmOf,
 } from './kit';
 
 function Fan({ images }) {
@@ -67,17 +68,39 @@ function Login({ landing, login }) {
 }
 
 function Hero({ album, events }) {
+  const { filmSrc, hasFilm } = filmOf(album);
+  const browse = (
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      <button type="button" className="lt-btn" onClick={() => scrollToId('collection')}>
+        View Album <span aria-hidden="true">→</span>
+      </button>
+      <FilmButton album={album} />
+    </div>
+  );
+
+  // Album with a film: video on the left (autoplays), writing on the right
+  // with the photo collage underneath it.
+  if (hasFilm) {
+    return (
+      <section className="t3-hero t3-hero-film">
+        <div className="t3-video">
+          <HeroFilm url={filmSrc} poster={album.cover_image_url} />
+        </div>
+        <div className="t3-side">
+          <Copy album={album}>{browse}</Copy>
+          <div className="t3-under">
+            <Fan images={coverPool(album, events, 4)} />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // No film: the original layout (photo collage left, writing right).
   return (
     <section className="t3-hero">
       <Fan images={coverPool(album, events, 4)} />
-      <Copy album={album}>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <button type="button" className="lt-btn" onClick={() => scrollToId('collection')}>
-            View Album <span aria-hidden="true">→</span>
-          </button>
-          <FilmButton album={album} />
-        </div>
-      </Copy>
+      <Copy album={album}>{browse}</Copy>
     </section>
   );
 }
