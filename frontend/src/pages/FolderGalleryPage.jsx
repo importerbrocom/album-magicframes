@@ -42,7 +42,7 @@ function ClassicFolderGalleryPage() {
   return (
     <div className="min-h-screen pb-16">
       <AlbumHeader slug={slug} album={album} back={`/album/${slug}/event/${eventSlug}`} />
-      <main className="mx-auto max-w-6xl px-4 pt-6">
+      <main className="w-full pt-6">
         <div className="mf-reveal mb-6 text-center">
           <p className="text-[0.65rem] uppercase tracking-[0.35em]" style={{ color: 'var(--accent)' }}>
             {[album?.category, event?.name].filter(Boolean).join(' · ')}

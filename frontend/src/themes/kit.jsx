@@ -188,7 +188,7 @@ export function StudioFooter() {
 /** Comments, enquiry form and Google review: same rules as Theme 1. */
 export function Engagement({ slug, album }) {
   return (
-    <div className="lt-engage mx-auto mt-16 max-w-3xl space-y-6 px-4">
+    <div className="lt-engage mt-16 space-y-6 px-4 sm:px-6">
       {album.allow_comments !== false && <CommentBox slug={slug} />}
       {album.allow_enquiries !== false && <EnquiryForm slug={slug} />}
       <GoogleReviewButton slug={slug} url={album.google_review_url} />
@@ -491,7 +491,7 @@ export function NotFound({ n, slug, album, back, title }) {
 /** Section heading used on every themed page (styled per theme). */
 export function PageHead({ eyebrow, title, sub, children, className = '' }) {
   return (
-    <div className={`lt-head animate-fadeIn ${className}`}>
+    <div className={`lt-head lt-pad animate-fadeIn ${className}`}>
       {eyebrow && <p className="lt-eyebrow">{eyebrow}</p>}
       <h1 className="lt-head-title font-heading">{title}</h1>
       <span className="lt-head-rule" aria-hidden="true" />
@@ -544,7 +544,7 @@ export function createThemePages({ n, Login, Hero, Collection, Folders, renderPa
     return (
       <Shell n={n} slug={slug} album={album} footer>
         <Hero album={album} events={events} slug={slug} />
-        <main id="collection" className="lt-collection mx-auto max-w-6xl px-4 pt-16" style={{ scrollMarginTop: '5rem' }}>
+        <main id="collection" className="lt-collection w-full pt-16" style={{ scrollMarginTop: '5rem' }}>
           <PageHead eyebrow={collectionEyebrow} title={galleryHeading(album)} sub={album.description} className="mb-10" />
           <SyncNotice album={album} />
           {items === null ? (
@@ -568,7 +568,7 @@ export function createThemePages({ n, Login, Hero, Collection, Folders, renderPa
     const folders = folderLinks(slug, eventSlug, event?.folders);
     return (
       <Shell n={n} slug={slug} album={album} back={back}>
-        <main className="mx-auto max-w-6xl px-4 pt-10">
+        <main className="w-full pt-10">
           {!data ? (
             <>
               <div className="skeleton mx-auto mb-8 h-10 w-56" />
@@ -606,7 +606,7 @@ export function createThemePages({ n, Login, Hero, Collection, Folders, renderPa
     if (notFound) return <NotFound n={n} slug={slug} album={album} back={back} title="Folder not found" />;
     return (
       <Shell n={n} slug={slug} album={album} back={back}>
-        <main className="mx-auto max-w-6xl px-4 pt-10">
+        <main className="w-full pt-10">
           <PageHead
             eyebrow={[album?.category, event && titleCase(event.name)].filter(Boolean).join(' · ')}
             title={folder?.name || 'Photos'}
@@ -621,7 +621,7 @@ export function createThemePages({ n, Login, Hero, Collection, Folders, renderPa
   function Videos({ album, slug }) {
     return (
       <Shell n={n} slug={slug} album={album} back={`/album/${slug}`}>
-        <main className="mx-auto max-w-6xl px-4 pt-10">
+        <main className="w-full pt-10">
           <PageHead eyebrow="Watch" title="Videos" className="mb-10" />
           <VideoGrid slug={slug} />
         </main>

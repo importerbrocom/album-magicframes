@@ -7,6 +7,9 @@
    ========================================================================= */
 
 /* ---------- Shared ---------- */
+/* Text blocks keep a small gutter; photo grids run to the screen edges. */
+.lt-pad { padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 640px) { .lt-pad { padding-left: 1.5rem; padding-right: 1.5rem; } }
 .lt { position: relative; color: var(--text); overflow-x: clip; }
 .lt-eyebrow {
   font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
@@ -130,8 +133,6 @@
   .t3-under { max-width: none; margin-top: 1rem; }
   .t3-under .t3-fan { height: clamp(260px, 36vw, 420px); }
 }
-/* Theme 3: pages run edge to edge (no side margins) */
-.lt-3 .lt-collection, .lt-3 main.mx-auto { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
 
 .t3-tile { padding: 6px; background: #0f0e0b; border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
 .t3-tile-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), transparent 55%); }
