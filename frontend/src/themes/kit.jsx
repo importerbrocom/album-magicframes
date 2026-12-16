@@ -385,7 +385,7 @@ export function PagedPhotos({ slug, album, filters, pageSize, render, vertical =
 
   return (
     <div ref={topRef} className={`lt-paged ${vertical ? 'has-vertical-pager' : ''}`} style={{ scrollMarginTop: '8rem' }}>
-      <p className="lt-count mb-4 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>{total} Photos</p>
+      <p className="lt-count lt-pad mb-4 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>{total} Photos</p>
       <div className="lt-paged-body">
         {vertical && (
           <Pager vertical page={page} pages={pages} onPrev={() => go(page - 1)} onNext={() => go(page + 1)} className={`lt-only-lg ${pagerClass}`} />

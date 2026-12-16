@@ -506,9 +506,9 @@ html body.lt-body-7 { background: #eeeae6; color: #1d1a17; }
 .t7-masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
 .t7-card img, .t7-photo img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .5s ease !important; }
 .t7-card:hover img { transform: scale(1.05); }
-.t7-card-meta { margin-top: 0.85rem; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.t7-card-meta { padding-inline: 1rem; margin-top: 0.85rem; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .t7-card-name {
-  margin-top: 0.3rem; font-family: 'Playfair Display', serif; font-weight: 400;
+  margin-top: 0.3rem; padding-inline: 1rem; font-family: 'Playfair Display', serif; font-weight: 400;
   font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--text);
 }
 .t7-masonry.is-photos > * { margin-bottom: 0.9rem; }
@@ -569,7 +569,8 @@ html body.lt-body-2 { background: #fff; color: #1b1b1b; }
 @media (min-width: 1024px) { .t2-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .t2-card img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .5s ease !important; }
 .t2-card:hover img { transform: scale(1.04); }
-.t2-card-meta { padding-top: 0.8rem; text-align: left; }
+.t2-card-meta { padding: 0.8rem 1rem 0; text-align: left; }
+@media (min-width: 640px) { .t2-card-meta { padding-left: 1.5rem; padding-right: 1.5rem; } }
 .t2-card-meta h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; line-height: 1.15; color: #111; font-weight: 500; }
 .t2-card-meta p { margin-top: 0.25rem; font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: #4f4f4f; }
 .t2-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
