@@ -23,7 +23,7 @@ export default function VideosCard({ slug, album, index = 0, wide = false }) {
         <div className="card-shade pointer-events-none absolute inset-0" />
         <div className="card-copy absolute inset-y-0 left-0 flex flex-col justify-center p-6 text-white">
           <span className="card-cat-icon" aria-hidden="true">▷</span>
-          <h3 className="card-title font-heading leading-none">Videos</h3>
+          <h3 className="card-title font-heading leading-none">The Films</h3>
           <p className="card-caption">Films · Clips · Moments</p>
           <span className="card-view"><span>VIEW</span> <b>›</b></span>
         </div>

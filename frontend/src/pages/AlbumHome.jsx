@@ -92,21 +92,22 @@ function ClassicAlbumHome() {
           <EmptyState icon="📸" title="No photos available yet." message="Your album is being prepared. Please check back soon." />
         ) : (
           <div className="mf-reveal gallery-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {/* Videos card as the FIRST card in the grid, when the album has a
-                video gallery. It opens the dedicated Video Gallery page. */}
-            {album.has_video_gallery && (
-              <VideosCard slug={slug} album={album} index={0} wide />
-            )}
             {events.map((ev, i) => (
               <EventCard
                 key={ev.id}
                 slug={slug}
                 event={ev}
-                index={album.has_video_gallery ? i + 1 : i}
-                wide={!album.has_video_gallery && i === 0}
+                index={i}
+                wide={i === 0}
               />
             ))}
           </div>
+        )}
+        {/* The Films: separate from the gallery, opens the Films page. */}
+        {album.has_video_gallery && (
+          <section className="mt-12">
+            <VideosCard slug={slug} album={album} index={0} wide />
+          </section>
         )}
 
         {/* ---- Engagement: comments, enquiry, Google review ----
