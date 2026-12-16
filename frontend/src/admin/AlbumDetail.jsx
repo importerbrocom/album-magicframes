@@ -139,6 +139,11 @@ export default function AlbumDetail() {
               </button>
               <button onClick={remove} className="rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600">Delete</button>
             </div>
+
+            {/* Sections: cover upload, focal point, cover/video overrides */}
+            <div className="mt-8">
+              <SectionsPanel albumId={id} />
+            </div>
           </div>
         </div>
 
@@ -161,9 +166,6 @@ export default function AlbumDetail() {
               )}
             </div>
           )}
-
-          {/* Sections: cover upload, focal point, cover/video overrides */}
-          <SectionsPanel albumId={id} />
 
           {/* Enquiries from the album (forwarded to CRN) */}
           <div className="themed-surface p-5">
