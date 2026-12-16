@@ -6,7 +6,11 @@
  * on a light background.
  */
 import ShowcaseLogin, { Slider, shapeFor } from './ShowcaseLogin';
-import { createThemePages, Cover, FilmButton, Link, scrollToId, heroEyebrow } from './kit';
+import {
+  createThemePages, Cover, Engagement, EmptyState, FilmButton, Link, PageHead, Shell, SyncNotice,
+  collectionItems, scrollToId, heroEyebrow, useEvents,
+} from './kit';
+import { galleryHeading } from '../components/albumCopy';
 
 function Hero({ album, events }) {
   const slides = [album.cover_image_url, ...(events || []).map((e) => e.cover_image_url)]
@@ -70,8 +74,40 @@ function renderPage({ items, tile }) {
   );
 }
 
-export const { Home, Event, Folder, Videos } = createThemePages({
+const pages = createThemePages({
   n: 7, Login: ShowcaseLogin, Hero, Collection, Folders, renderPage, pageSize: 12,
   collectionEyebrow: 'Explore the collection', skeletonAspect: '3 / 4',
 });
+
+// Album home: sliding photos on the left, events gallery on the right with the
+// enquiry and message boxes below it. Stacks to one column on small screens.
+export function Home({ album, slug }) {
+  const events = useEvents(slug);
+  const items = events ? collectionItems(slug, album, events) : null;
+  return (
+    <Shell n={7} slug={slug} album={album} footer>
+      <div className="t7-split">
+        <div className="t7-split-left">
+          <Hero album={album} events={events} slug={slug} />
+        </div>
+        <div className="t7-split-right">
+          <main id="collection" className="lt-collection w-full" style={{ scrollMarginTop: '5rem' }}>
+            <PageHead eyebrow="Explore the collection" title={galleryHeading(album)} sub={album.description} className="mb-10" />
+            <SyncNotice album={album} />
+            {items === null ? (
+              <div className="skeleton h-[60vh] w-full" />
+            ) : items.length === 0 ? (
+              <EmptyState icon="📸" title="No photos available yet." message="Your album is being prepared. Please check back soon." />
+            ) : (
+              <Collection items={items} />
+            )}
+          </main>
+          <Engagement slug={slug} album={album} />
+        </div>
+      </div>
+    </Shell>
+  );
+}
+
+export const { Event, Folder, Videos } = pages;
 export const Login = ShowcaseLogin;
