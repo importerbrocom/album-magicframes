@@ -11,6 +11,18 @@ import { albumService } from '../services/albumService';
  * (visible on hover on desktop, always on touch) that downloads the original
  * through the authorized Laravel proxy.
  */
+/**
+ * Box shape for the auto (masonry) view. Uses the photo's own ratio but clamps
+ * it to 3:4 (portrait) .. 3:2 (landscape), so a wide photo gets a taller box
+ * and a very tall one does not stretch the column. object-fit: cover crops the
+ * photo to the box and never distorts it. Unknown dimensions use 4:5.
+ */
+function displayAspect(p) {
+  if (!p.width || !p.height) return '4 / 5';
+  const r = Math.min(1.5, Math.max(0.75, p.width / p.height));
+  return `${r.toFixed(4)} / 1`;
+}
+
 export default function PhotoGrid({
   photos,
   view,
@@ -75,15 +87,6 @@ export default function PhotoGrid({
     );
   };
 
-  // Classify orientation from stored dimensions (falls back to square).
-  const orientation = (p) => {
-    if (!p.width || !p.height) return 'square';
-    const r = p.width / p.height;
-    if (r >= 1.3) return 'wide';   // landscape / panorama
-    if (r <= 0.8) return 'tall';   // portrait
-    return 'square';
-  };
-
   return (
     <>
       {view === 'auto' && (
@@ -91,28 +94,20 @@ export default function PhotoGrid({
         // screens. Wide images span 2 columns, tall images span 2 rows, so each
         // photo displays in a shape suited to it. Uses the high-res preview
         // image (not the small thumbnail) so large cells stay sharp.
-        <div className="grid auto-rows-[14rem] grid-cols-2 gap-2 sm:auto-rows-[18rem] md:auto-rows-[22rem] md:grid-cols-3 lg:auto-rows-[24rem]">
-          {photos.map((p, i) => {
-            const o = orientation(p);
-            const span =
-              o === 'wide'
-                ? 'col-span-2 row-span-1'
-                : o === 'tall'
-                  ? 'col-span-1 row-span-2'
-                  : 'col-span-1 row-span-1';
-            return (
-              <div key={p.id} className={`group relative ${span}`}>
-                <LazyImage
-                  src={p.preview_url || p.thumbnail_url}
-                  alt={p.file_name}
-                  className="h-full w-full rounded-lg"
-                  onClick={() => onOpen(i)}
-                />
-                {favBadge(p)}
-                {downloadBtn(p)}
-              </div>
-            );
-          })}
+        <div className="columns-2 gap-2 sm:columns-3 lg:columns-4 [&>*]:mb-2">
+          {photos.map((p, i) => (
+            <div key={p.id} className="group relative break-inside-avoid">
+              <LazyImage
+                src={p.preview_url || p.thumbnail_url}
+                alt={p.file_name}
+                aspectRatio={displayAspect(p)}
+                className="w-full rounded-lg"
+                onClick={() => onOpen(i)}
+              />
+              {favBadge(p)}
+              {downloadBtn(p)}
+            </div>
+          ))}
         </div>
       )}
 

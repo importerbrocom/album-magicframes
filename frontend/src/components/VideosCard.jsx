@@ -13,7 +13,7 @@ export default function VideosCard({ slug, album, index = 0, wide = false }) {
       className={`event-card group themed-surface relative block overflow-hidden opacity-0 animate-fadeUp ${wide ? 'is-wide' : ''}`}
       style={{ animationDelay: `${index * 70}ms` }}
     >
-      <div className="relative h-full bg-black/20">
+      <div className="relative h-full" style={{ background: "var(--surface, #efebe6)" }}>
         <LazyImage
           src={album.video_gallery_cover || album.cover_image_url}
           alt="Videos"
