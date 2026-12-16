@@ -522,8 +522,10 @@ function GridSkeleton({ count = 6, aspect = '4 / 5' }) {
  *  - renderPage({ items, tile })         one page of photos
  *  - pageSize, verticalPager             pagination settings
  */
-export function createThemePages({ n, Login, Hero, Collection, Folders, renderPage, pageSize, verticalPager = false, collectionEyebrow = 'Explore the collection', skeletonAspect }) {
+export function createThemePages({ n, Login, Hero, Collection, Folders, renderPage, pageSize, verticalPager = false, collectionEyebrow = 'Explore the collection', skeletonAspect, SharedGallery }) {
   function Gallery({ slug, album, filters }) {
+    // Themes that opt in use the shared Gallery (view switcher: Auto, Masonry, Grid, Film, Story, Slides).
+    if (SharedGallery) return <SharedGallery key={JSON.stringify(filters)} slug={slug} album={album} filters={filters} />;
     return (
       <PagedPhotos
         key={JSON.stringify(filters)}
