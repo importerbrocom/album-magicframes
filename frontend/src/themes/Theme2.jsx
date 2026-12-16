@@ -5,6 +5,7 @@
  */
 import SocialLinks from '../components/SocialLinks';
 import SharedGallery from '../components/Gallery';
+import { Slider } from './ShowcaseLogin';
 import Logo from '../components/Logo';
 import {
   createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, scrollToId,
@@ -26,13 +27,12 @@ function Copy({ album, children }) {
   );
 }
 
-function Split({ album, children }) {
+// `media` is the right-hand panel; the login page passes none and shows text only.
+function Split({ album, children, media }) {
   return (
-    <div className="t2-split">
+    <div className={`t2-split ${media ? '' : 'is-text'}`}>
       <Copy album={album}>{children}</Copy>
-      <div className="t2-frame">
-        <Cover src={album.cover_image_url} className="h-full w-full" eager />
-      </div>
+      {media}
     </div>
   );
 }
@@ -50,10 +50,15 @@ function Login({ landing, login }) {
   );
 }
 
-function Hero({ album }) {
+function Hero({ album, events }) {
+  // One photo at a time, sliding through the album and event covers.
+  const slides = [album.cover_image_url, ...(events || []).map((e) => e.cover_image_url)]
+    .filter(Boolean)
+    .filter((src, i, all) => all.indexOf(src) === i)
+    .map((src, i) => ({ id: `s${i}`, preview_url: src }));
   return (
     <section className="t2-hero">
-      <Split album={album}>
+      <Split album={album} media={<div className="t2-frame"><Slider slides={slides} /></div>}>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <button type="button" className="lt-btn" onClick={() => scrollToId('collection')}>
             View Album <span aria-hidden="true">→</span>

@@ -548,6 +548,10 @@ html body.lt-body-2 { background: #fff; color: #1b1b1b; }
 .t2-hero, .lt-login .t2-split { background: #fff; }
 .t2-split { display: grid; grid-template-columns: 1fr; align-items: center; gap: 0; }
 .t2-frame { order: -1; height: 56vh; min-height: 320px; overflow: hidden; background: #eceff1; }
+.t2-split.is-text { grid-template-columns: 1fr; }
+.t2-split.is-text .t2-copy { align-items: center; text-align: center; }
+.lt-2 .t2-frame .sc-slider { height: 100%; min-height: 0; }
+.lt-2 .t2-frame .sc-shade, .lt-2 .t2-frame .sc-overlay { display: none; }
 .t2-copy { padding: 2.25rem 1.25rem 3rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .t2-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 1.02; color: #111; margin-top: 0.6rem; }
 .t2-rule { width: 54px; height: 1px; background: var(--accent); margin: 1.1rem 0; display: block; }
@@ -562,6 +566,7 @@ html body.lt-body-2 { background: #fff; color: #1b1b1b; }
   .t2-split { grid-template-columns: 1fr 1fr; min-height: min(86vh, 760px); }
   .lt-login .t2-split { min-height: 100vh; min-height: 100svh; }
   .t2-frame { order: 0; height: 100%; min-height: 0; }
+  .t2-split.is-text .t2-copy { align-items: center; text-align: center; padding: 6rem 3.5rem; }
   .t2-copy { padding: 4rem 3.5rem; align-items: flex-start; text-align: left; }
 }
 .t2-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem 1.25rem; }
