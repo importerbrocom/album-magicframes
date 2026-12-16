@@ -151,7 +151,7 @@
 .t3-mosaic > .lt-tile > :first-child { inset: 4px; }
 .t3-a { grid-column: span 2; grid-row: span 2; }
 .t3-b { grid-row: span 2; }
-.t3-w { grid-column: span 2; }
+.t3-w { grid-column: span 2; grid-row: span 2; }
 @media (min-width: 640px) { .t3-mosaic { grid-auto-rows: 12rem; } }
 @media (min-width: 1024px) { .t3-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 11.5rem; gap: 10px; } }
 
