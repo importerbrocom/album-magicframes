@@ -24,21 +24,6 @@ function Preview({ id }) {
           <div className="m-2 w-1/2 bg-gradient-to-b from-[#a9b0b5] to-[#6a6f73]" />
         </div>
       );
-    case 'theme3':
-      return (
-        <div className={`${box} flex items-center bg-[#0b0c0b]`}>
-          <div className="relative h-full w-[55%]">
-            {[-10, -2, 8].map((r, i) => (
-              <span
-                key={i}
-                className="absolute top-[18%] h-[62%] w-[38%] border-2 border-[#15120c] bg-gradient-to-br from-[#a05a4a] to-[#3b2a1d]"
-                style={{ left: `${8 + i * 20}%`, transform: `rotate(${r}deg)`, outline: `1px solid ${gold}77` }}
-              />
-            ))}
-          </div>
-          <span className="font-brand text-lg" style={{ color: gold }}>Love</span>
-        </div>
-      );
     case 'theme4':
       return (
         <div className={`${box} flex items-center justify-center gap-3 bg-[#ece0ca]`}>
