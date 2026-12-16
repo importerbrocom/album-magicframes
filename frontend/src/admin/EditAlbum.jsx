@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { adminService } from '../services/adminService';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { AMBIENT_EFFECTS, AMBIENT_SPEEDS } from '../components/ambientEffects';
 import LayoutThemePicker from './LayoutThemePicker';
 
 export default function EditAlbum() {
@@ -43,9 +42,6 @@ export default function EditAlbum() {
         video_gallery_url: a.video_gallery_url || '',
         theme: 'akhila', // fixed theme — no picker
         layout_theme: a.layout_theme || 'theme1',
-        ambient_effect: a.ambient_effect || 'auto',
-        ambient_speed: a.ambient_speed || 'normal',
-        ambient_count: a.ambient_count ?? '',
         status: a.status || 'active',
         expires_at: a.expires_at ? String(a.expires_at).slice(0, 10) : '',
         allow_download: !!a.allow_download,
@@ -262,28 +258,6 @@ export default function EditAlbum() {
             How the client sees this album. Theme 1 is the current design.
           </p>
           {errors.layout_theme && <p className="mt-1 text-xs text-red-600">{errors.layout_theme[0]}</p>}
-        </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium">Ambient Effect</label>
-          <select value={form.ambient_effect} onChange={set('ambient_effect')} className="inp">
-            {AMBIENT_EFFECTS.map((e) => <option key={e.key} value={e.key}>{e.label}</option>)}
-          </select>
-          <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-            Floating decorative motion on the album (e.g. petals, snow, balloons, confetti).
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="mb-1 block text-sm font-medium">Effect Speed</label>
-            <select value={form.ambient_speed} onChange={set('ambient_speed')} className="inp">
-              {AMBIENT_SPEEDS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium">Particle Count</label>
-            <input type="number" min="0" max="60" value={form.ambient_count} onChange={set('ambient_count')} className="inp" placeholder="Auto" />
-            {errors.ambient_count && <p className="mt-1 text-xs text-red-600">{errors.ambient_count[0]}</p>}
-          </div>
         </div>
         <div className="grid grid-cols-2 gap-3 border-t border-black/10 pt-4">
           <label className="flex items-center gap-2 text-sm">
