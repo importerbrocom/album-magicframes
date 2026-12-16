@@ -523,6 +523,20 @@ html body.lt-body-7 { background: #eeeae6; color: #1d1a17; }
   .t7-masonry.is-photos > * { margin-bottom: 1.5rem; }
 }
 
+/* Album home split: sliding photos left, events gallery + enquiry right.
+   Phones stack the slider above the gallery. */
+.t7-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+.t7-split-left .t7-hero { padding: 1rem 1rem 0; }
+.t7-split-right { padding: 0 1rem; }
+@media (min-width: 1024px) {
+  .t7-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; align-items: start; padding: 0 1.75rem; }
+  .t7-split-left { position: sticky; top: 5rem; align-self: start; }
+  .t7-split-left .t7-hero { padding: 0; }
+  .t7-split-left .t7-hero .sc-slider { height: calc(100vh - 6rem); min-height: 560px; }
+  .t7-split-right { padding: 0.5rem 0 0; }
+  .t7-split-right .lt-engage { margin-top: 3rem; padding: 0; }
+}
+
 /* =========================================================================
    Theme 2 — Pure White
    ========================================================================= */
