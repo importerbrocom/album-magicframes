@@ -29,7 +29,7 @@ function Stage({ album, children, tall = true, video = false }) {
     <section ref={ref} className={`t5-stage ${tall ? 'is-tall' : ''}`}>
       <div className="t5-stage-img">
         {useVideo ? (
-          <HeroFilm url={filmSrc} poster={album.cover_image_url} />
+          <HeroFilm url={filmSrc} />
         ) : (
           <Cover src={album.cover_image_url} className="h-full w-full" eager />
         )}
