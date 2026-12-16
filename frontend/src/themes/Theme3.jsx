@@ -6,6 +6,7 @@
 import SocialLinks from '../components/SocialLinks';
 import Logo from '../components/Logo';
 import HeroFilm from '../components/HeroFilm';
+import SharedGallery from '../components/Gallery';
 import {
   createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, coverPool, scrollToId,
   heroEyebrow, formatEventDate, filmOf,
@@ -87,10 +88,10 @@ function Hero({ album, events }) {
           <HeroFilm url={filmSrc} poster={album.cover_image_url} />
         </div>
         <div className="t3-side">
-          <Copy album={album}>{browse}</Copy>
           <div className="t3-under">
             <Fan images={coverPool(album, events, 4)} />
           </div>
+          <Copy album={album}>{browse}</Copy>
         </div>
       </section>
     );
@@ -148,6 +149,6 @@ function renderPage({ items, tile }) {
 
 export const { Home, Event, Folder, Videos } = createThemePages({
   n: 3, Login, Hero, Collection, Folders, renderPage, pageSize: 9, verticalPager: true,
-  collectionEyebrow: 'Our Special Moments', skeletonAspect: '3 / 4',
+  collectionEyebrow: 'Our Special Moments', skeletonAspect: '3 / 4', SharedGallery,
 });
 export { Login };

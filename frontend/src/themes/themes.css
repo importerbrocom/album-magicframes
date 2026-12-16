@@ -123,14 +123,16 @@
 .t3-video iframe { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; transform: none !important; }
 .t3-side { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2.5rem 1.25rem 3rem; }
 .t3-side .t3-copy { align-items: center; text-align: center; }
-.t3-under { width: 100%; max-width: 40rem; margin-top: 2.5rem; }
+.t3-under { width: 100%; max-width: 40rem; }
+.t3-side > .t3-copy { margin-top: 2.5rem; }
 .t3-under .t3-fan { height: clamp(260px, 60vw, 440px); }
 @media (min-width: 768px) {
   .t3-hero.t3-hero-film { grid-template-columns: 1fr 1fr; align-items: stretch; min-height: min(90vh, 860px); }
   .t3-video { height: auto; min-height: 480px; }
   .t3-side { padding: 3rem 3.5rem; justify-content: center; align-items: stretch; text-align: left; }
   .t3-side .t3-copy { align-items: flex-start; text-align: left; }
-  .t3-under { max-width: none; margin-top: 1rem; }
+  .t3-under { max-width: none; }
+  .t3-side > .t3-copy { margin-top: 1.5rem; }
   .t3-under .t3-fan { height: clamp(260px, 36vw, 420px); }
 }
 
