@@ -127,16 +127,6 @@ export const pad2 = (n) => String(n).padStart(2, '0');
  */
 export function collectionItems(slug, album, events) {
   const items = [];
-  if (album.has_video_gallery) {
-    items.push({
-      key: 'videos',
-      to: `/album/${slug}/videos`,
-      name: 'Videos',
-      cover: album.video_gallery_cover || album.cover_image_url,
-      meta: 'Films · Clips · Moments',
-      isVideo: true,
-    });
-  }
   (events || []).forEach((ev) =>
     items.push({
       key: ev.id,
@@ -424,6 +414,26 @@ export function PagedPhotos({ slug, album, filters, pageSize, render, vertical =
   );
 }
 
+/**
+ * "The Films" section on the album home, separate from the photo gallery.
+ * Links to the Films page, which lists uploaded Drive videos and YouTube links.
+ */
+export function FilmsSection({ slug, album }) {
+  if (!album?.has_video_gallery) return null;
+  return (
+    <section className="lt-films mx-auto mt-16 w-full max-w-6xl px-4 text-center sm:px-6" aria-labelledby="films-heading">
+      <p className="lt-eyebrow">Watch</p>
+      <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
+      <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
+      <div className="mt-8">
+        <Link to={`/album/${slug}/videos`} className="lt-btn">
+          Watch The Films <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 /** Shared video grid + player used by every theme's Videos page. */
 export function VideoGrid({ slug, tileClass = '' }) {
   const videos = useVideos(slug);
@@ -559,6 +569,7 @@ export function createThemePages({ n, Login, Hero, Collection, Folders, renderPa
             <Collection items={items} slug={slug} album={album} />
           )}
         </main>
+        <FilmsSection slug={slug} album={album} />
         <Engagement slug={slug} album={album} />
       </Shell>
     );
@@ -626,7 +637,7 @@ export function createThemePages({ n, Login, Hero, Collection, Folders, renderPa
     return (
       <Shell n={n} slug={slug} album={album} back={`/album/${slug}`}>
         <main className="w-full pt-10">
-          <PageHead eyebrow="Watch" title="Videos" className="mb-10" />
+          <PageHead eyebrow="Watch" title="The Films" className="mb-10" />
           <VideoGrid slug={slug} />
         </main>
       </Shell>

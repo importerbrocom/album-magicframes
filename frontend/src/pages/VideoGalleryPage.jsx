@@ -29,7 +29,7 @@ function ClassicVideoGalleryPage() {
       <main className="w-full pt-6">
         <div className="mf-reveal mb-7 px-4 text-center">
           <p className="text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Watch</p>
-          <h1 className="font-heading mt-1 text-4xl sm:text-5xl">Videos</h1>
+          <h1 className="font-heading mt-1 text-4xl sm:text-5xl">The Films</h1>
           <span className="section-rule" aria-hidden="true" />
         </div>
 

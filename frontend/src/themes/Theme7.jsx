@@ -7,7 +7,7 @@
  */
 import ShowcaseLogin, { Slider, shapeFor } from './ShowcaseLogin';
 import {
-  createThemePages, Cover, Engagement, EmptyState, FilmButton, Link, PageHead, Shell, SyncNotice,
+  createThemePages, Cover, Engagement, EmptyState, FilmButton, FilmsSection, Link, PageHead, Shell, SyncNotice,
   collectionItems, scrollToId, heroEyebrow, useEvents,
 } from './kit';
 import { galleryHeading } from '../components/albumCopy';
@@ -102,6 +102,7 @@ export function Home({ album, slug }) {
               <Collection items={items} />
             )}
           </main>
+          <FilmsSection slug={slug} album={album} />
           <Engagement slug={slug} album={album} />
         </div>
       </div>
