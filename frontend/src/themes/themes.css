@@ -53,7 +53,6 @@
 
 /* Tiles whose box is sized by the layout: the image fills the tile. */
 .lt-tile { overflow: hidden; }
-.t3-mosaic > .lt-tile > :first-child,
 .t5-slide > :first-child { position: absolute; inset: 0; height: auto; }
 
 /* Pager: "01 / 08" with round arrows */
@@ -80,80 +79,6 @@
   .lt-only-lg { display: flex !important; }
   .lt-hide-lg { display: none !important; }
 }
-
-/* =========================================================================
-   Theme 3 — Creative Masonry
-   ========================================================================= */
-.t3-hero {
-  position: relative; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center;
-  max-width: 72rem; margin: 0 auto; padding: 3rem 1.25rem 1rem; min-height: min(86vh, 800px);
-}
-.lt-login .t3-hero { min-height: 100vh; min-height: 100svh; padding-top: 6.5rem; padding-bottom: 3rem; }
-.t3-fan { position: relative; height: clamp(320px, 52vw, 560px); }
-.t3-fan-card {
-  position: absolute; width: 46%; aspect-ratio: 3 / 4.2; overflow: hidden; background: #15120c;
-  border: 6px solid #15120c; outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.9); transition: transform .7s cubic-bezier(.2,.7,.2,1);
-}
-.t3-fan-0 { left: 3%; top: 12%; transform: rotate(-9deg); z-index: 1; }
-.t3-fan-1 { left: 27%; top: 2%; transform: rotate(-2deg); z-index: 2; }
-.t3-fan-2 { left: 51%; top: 11%; transform: rotate(7deg); z-index: 3; }
-.t3-fan-3 { left: 30%; top: 40%; width: 38%; transform: rotate(3deg); z-index: 4; }
-.t3-fan:hover .t3-fan-0 { transform: rotate(-13deg) translateX(-12px); }
-.t3-fan:hover .t3-fan-2 { transform: rotate(11deg) translateX(12px); }
-.t3-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.t3-flourish { width: 60px; color: var(--accent); opacity: 0.75; margin-bottom: 0.8rem; }
-.t3-title {
-  font-size: clamp(3.2rem, 7vw, 5.6rem); line-height: 1.1; color: var(--accent); font-weight: 400;
-  margin-top: 0.5rem; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-}
-.t3-sub { letter-spacing: 0.45em; text-transform: uppercase; font-size: 0.72rem; margin-top: 0.9rem; }
-.t3-tagline { margin-top: 1rem; font-size: 0.9rem; font-style: italic; color: var(--muted); max-width: 26rem; }
-.t3-date { margin-top: 0.5rem; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
-.t3-login-logo { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); z-index: 3; }
-@media (min-width: 768px) {
-  .t3-hero { grid-template-columns: 1.1fr 1fr; padding: 4rem 2rem 2rem; gap: 3rem; }
-  .t3-copy { align-items: flex-start; text-align: left; }
-  .t3-login-logo { left: 32px; transform: none; }
-}
-
-/* Theme 3 with a film: video left, writing + photo collage right, edge to edge */
-.t3-hero.t3-hero-film { max-width: none; margin: 0; padding: 0; min-height: 0; gap: 0; grid-template-columns: 1fr; align-items: stretch; }
-.t3-video { position: relative; height: 56vh; min-height: 320px; overflow: hidden; background: #0b0a08; }
-.t3-video iframe { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; transform: none !important; }
-.t3-side { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2.5rem 1.25rem 3rem; }
-.t3-side .t3-copy { align-items: center; text-align: center; }
-.t3-under { width: 100%; max-width: 40rem; }
-.t3-side > .t3-copy { margin-top: 2.5rem; }
-.t3-under .t3-fan { height: clamp(260px, 60vw, 440px); }
-@media (min-width: 768px) {
-  .t3-hero.t3-hero-film { grid-template-columns: 1fr 1fr; align-items: stretch; min-height: min(90vh, 860px); }
-  .t3-video { height: auto; min-height: 480px; }
-  .t3-side { padding: 3rem 3.5rem; justify-content: center; align-items: stretch; text-align: left; }
-  .t3-side .t3-copy { align-items: flex-start; text-align: left; }
-  .t3-under { max-width: none; }
-  .t3-side > .t3-copy { margin-top: 1.5rem; }
-  .t3-under .t3-fan { height: clamp(260px, 36vw, 420px); }
-}
-
-.t3-tile { padding: 6px; background: #0f0e0b; border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
-.t3-tile-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), transparent 55%); }
-.t3-tile-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 1.1rem 1.25rem; color: #fff; }
-.t3-tile-copy h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.15; color: #f3dca8; font-weight: 400; }
-.t3-tile-copy p { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.8; margin-top: 0.15rem; }
-.t3-tile:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-
-.t3-mosaic {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9rem;
-  grid-auto-flow: dense; gap: 8px;
-}
-.t3-mosaic > .lt-tile { position: relative; padding: 4px; background: #0f0e0b; border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); }
-.t3-mosaic > .lt-tile > :first-child { inset: 4px; }
-.t3-a { grid-column: span 2; grid-row: span 2; }
-.t3-b { grid-row: span 2; }
-.t3-w { grid-column: span 2; grid-row: span 2; }
-@media (min-width: 640px) { .t3-mosaic { grid-auto-rows: 12rem; } }
-@media (min-width: 1024px) { .t3-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 11.5rem; gap: 10px; } }
 
 /* =========================================================================
    Theme 4 — Storybook (warm paper palette, local to this theme)
@@ -570,6 +495,13 @@ html body.lt-body-2 { background: #fff; color: #1b1b1b; }
 .lt-2 .t2-frame .sc-slider { height: 100%; min-height: 0; }
 .lt-2 .t2-frame .sc-shade, .lt-2 .t2-frame .sc-overlay { display: none; }
 .t2-copy { padding: 2.25rem 1.25rem 3rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+/* Teaser video behind the Theme 2 text: muted loop, with a light veil so dark text stays readable. */
+.t2-copy.has-bg { position: relative; isolation: isolate; overflow: hidden; }
+.t2-copy-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #fff; }
+.t2-copy-bg video { width: 100%; height: 100%; object-fit: cover; }
+.t2-copy-shade { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.8); }
+@media (max-width: 1023px) { .t2-copy-shade { background: rgba(255, 255, 255, 0.86); } }
+@media (prefers-reduced-motion: reduce) { .t2-copy-bg video { display: none; } }
 .t2-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 1.02; color: #111; margin-top: 0.6rem; }
 .t2-rule { width: 54px; height: 1px; background: var(--accent); margin: 1.1rem 0; display: block; }
 .t2-sub { font-size: 0.78rem; letter-spacing: 0.4em; text-transform: uppercase; color: #1b1b1b; }
