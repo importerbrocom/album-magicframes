@@ -86,7 +86,7 @@ export default function AlbumLogin() {
   // Themes 2–7 have their own cover layout; Theme 1 keeps the original below.
   if (themedPage(landing.layout_theme, 'Login')) {
     return (
-      <ThemeScope theme={landing.theme}>
+      <ThemeScope theme={landing.theme} layoutTheme={landing.layout_theme}>
         <ThemedPage
           layoutTheme={landing.layout_theme}
           page="Login"
@@ -99,7 +99,7 @@ export default function AlbumLogin() {
   }
 
   return (
-    <ThemeScope theme={landing.theme}>
+    <ThemeScope theme={landing.theme} layoutTheme={landing.layout_theme}>
       <div className="relative min-h-screen">
         {/* Hero cover */}
         <div className="absolute inset-0">

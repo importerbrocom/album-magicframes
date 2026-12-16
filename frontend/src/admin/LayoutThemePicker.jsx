@@ -5,6 +5,25 @@ function Preview({ id }) {
   const gold = '#d9ad60';
   const box = 'relative h-full w-full overflow-hidden';
   switch (id) {
+    case 'theme1w':
+      return (
+        <div className={`${box} bg-white`}>
+          <div className="absolute inset-x-[8%] top-[10%] h-[52%] bg-gradient-to-b from-[#9aa0a4] to-[#5b5f62]" />
+          <span className="absolute bottom-[22%] left-1/2 h-1.5 w-[44%] -translate-x-1/2 bg-[#222]" />
+          <span className="absolute bottom-[10%] left-1/2 h-0.5 w-[26%] -translate-x-1/2" style={{ background: gold }} />
+        </div>
+      );
+    case 'theme2':
+      return (
+        <div className={`${box} flex bg-white`}>
+          <div className="flex w-1/2 flex-col justify-center gap-1.5 pl-3">
+            <span className="h-2 w-3/4 bg-[#1b1b1b]" />
+            <span className="h-0.5 w-1/3" style={{ background: gold }} />
+            <span className="h-1 w-1/2 bg-[#bbb]" />
+          </div>
+          <div className="m-2 w-1/2 bg-gradient-to-b from-[#a9b0b5] to-[#6a6f73]" />
+        </div>
+      );
     case 'theme3':
       return (
         <div className={`${box} flex items-center bg-[#0b0c0b]`}>
