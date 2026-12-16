@@ -1,0 +1,98 @@
+/**
+ * Theme 2 — Pure White.
+ * Clean white pages with dark type. A split cover (title + image), a grid of
+ * event cards with captions underneath, and an even photo grid.
+ */
+import SocialLinks from '../components/SocialLinks';
+import Logo from '../components/Logo';
+import {
+  createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, scrollToId,
+  heroEyebrow, formatEventDate,
+} from './kit';
+
+function Copy({ album, children }) {
+  const date = formatEventDate(album.event_date);
+  return (
+    <div className="t2-copy">
+      <p className="lt-eyebrow">{heroEyebrow(album)}</p>
+      <h1 className="t2-title">{album.client_name}</h1>
+      <span className="t2-rule" aria-hidden="true" />
+      {album.title && <p className="t2-sub">{album.title}</p>}
+      {album.tagline && <p className="t2-tagline">“{album.tagline}”</p>}
+      {date && <p className="t2-date">{date}</p>}
+      {children}
+    </div>
+  );
+}
+
+function Split({ album, children }) {
+  return (
+    <div className="t2-split">
+      <Copy album={album}>{children}</Copy>
+      <div className="t2-frame">
+        <Cover src={album.cover_image_url} className="h-full w-full" eager />
+      </div>
+    </div>
+  );
+}
+
+function Login({ landing, login }) {
+  return (
+    <LoginShell n={2}>
+      <Logo className="t2-login-logo h-14 w-auto" transparent />
+      <Split album={landing}>
+        <PasswordForm login={login} className="mt-8" />
+        <FilmButton album={landing} className="mt-5" />
+        <SocialLinks links={landing.social_links} className="mt-7" />
+      </Split>
+    </LoginShell>
+  );
+}
+
+function Hero({ album }) {
+  return (
+    <section className="t2-hero">
+      <Split album={album}>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <button type="button" className="lt-btn" onClick={() => scrollToId('collection')}>
+            View Album <span aria-hidden="true">→</span>
+          </button>
+          <FilmButton album={album} />
+        </div>
+      </Split>
+    </section>
+  );
+}
+
+function Card({ item, index }) {
+  return (
+    <Link to={item.to} className="t2-card group block animate-fadeIn opacity-0" style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}>
+      <div className="relative overflow-hidden">
+        <Cover src={item.cover} alt={item.name} aspectRatio="4 / 3" className="w-full" />
+        {item.isVideo && <span className="card-play pointer-events-none" aria-hidden="true"><span>▶</span></span>}
+      </div>
+      <div className="t2-card-meta">
+        <h3>{item.name}</h3>
+        {item.meta && <p>{item.meta}</p>}
+      </div>
+    </Link>
+  );
+}
+
+function Collection({ items }) {
+  return <div className="t2-grid">{items.map((it, i) => <Card key={it.key} item={it} index={i} />)}</div>;
+}
+
+function Folders({ items }) {
+  return <div className="t2-grid">{items.map((it, i) => <Card key={it.key} item={it} index={i} />)}</div>;
+}
+
+function renderPage({ items, tile }) {
+  return <div className="t2-photos">{items.map((p, i) => tile(p, i, { className: 't2-photo' }))}</div>;
+}
+
+export const { Home, Event, Folder, Videos } = createThemePages({
+  n: 2, Login, Hero, Collection, Folders, renderPage, pageSize: 12,
+  collectionEyebrow: 'Explore the collection', skeletonAspect: '4 / 3',
+});
+export { Login };

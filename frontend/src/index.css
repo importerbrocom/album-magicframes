@@ -527,3 +527,34 @@
   .mf-fx { display: none; }
   [data-theme='akhila'] .mf-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* =========================================================================
+   Theme 1 – White (layout_theme = theme1w)
+   Same pages and structure as Theme 1; only the colours change. The class is
+   added to <html> by ThemeScope, so nothing else on the site is affected.
+   ========================================================================= */
+html.t1w[data-theme='akhila'] {
+  --bg: #ffffff; --surface: #ffffff; --text: #1b1b1b; --muted: #4a4a4a;
+  --accent: #8a6420; --accent-contrast: #ffffff;
+  --card-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.3);
+}
+html.t1w[data-theme='akhila'] body { background: #fff; color: #1b1b1b; }
+html.t1w[data-theme='akhila'] header.sticky {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+html.t1w[data-theme='akhila'] .mf-content img[src*='logo'] { filter: brightness(0); }
+html.t1w[data-theme='akhila'] .themed-surface { background: #fff; border: 1px solid rgba(0, 0, 0, 0.1); }
+html.t1w[data-theme='akhila'] .border-black\/10,
+html.t1w[data-theme='akhila'] .border-black\/15 { border-color: rgba(0, 0, 0, 0.15) !important; }
+html.t1w[data-theme='akhila'] .rounded-full.border { border-color: rgba(0, 0, 0, 0.25); }
+html.t1w[data-theme='akhila'] .skeleton {
+  background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.10) 37%, rgba(0,0,0,0.05) 63%);
+  background-size: 1000px 100%;
+}
+html.t1w[data-theme='akhila'] .video-tile { background: #f3f3f3; border-color: rgba(0, 0, 0, 0.1); }
+html.t1w[data-theme='akhila'] .group.relative > :first-child { outline-color: rgba(0, 0, 0, 0.08); }
+/* the hero and cards keep their photo overlays and white text */
+html.t1w[data-theme='akhila'] .hero-stage,
+html.t1w[data-theme='akhila'] .event-card { background: #17130d; }
+html.t1w[data-theme='akhila'] .hero-stage .hero-title { color: #fff; }

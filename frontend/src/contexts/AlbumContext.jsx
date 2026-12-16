@@ -69,7 +69,7 @@ export default function AlbumLayout() {
   }
 
   return (
-    <ThemeScope theme={album.theme}>
+    <ThemeScope theme={album.theme} layoutTheme={album.layout_theme}>
       <AlbumContext.Provider value={{ album, slug }}>
         <AmbientFx />
         <div className="mf-content">
