@@ -15,6 +15,7 @@ class EventResource extends JsonResource
             'slug' => $this->slug,
             // Admin overrides win over auto-detected cover / folder video.
             'cover_image_url' => $this->effectiveCover(),
+            'cover_focus' => $this->coverFocus(),
             'film_src' => $this->effectiveFilmSrc(),
             'photo_count' => $this->photo_count,
             'sort_order' => $this->sort_order,

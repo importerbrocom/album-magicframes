@@ -68,6 +68,8 @@ Route::prefix('admin')->group(function () {
         Route::get('albums/{album}/sections', [AlbumController::class, 'sections']);
         Route::match(['put', 'patch'], 'albums/{album}/sections/order', [AlbumController::class, 'updateSectionsOrder']);
         Route::match(['put', 'patch'], 'albums/{album}/sections/{event}', [AlbumController::class, 'updateSection']);
+        Route::post('albums/{album}/sections/{event}/cover', [AlbumController::class, 'uploadSectionCover']);
+        Route::delete('albums/{album}/sections/{event}/cover', [AlbumController::class, 'deleteSectionCover']);
         Route::get('albums/{album}/gallery-videos', [AlbumController::class, 'galleryVideos']);
         Route::match(['put', 'patch'], 'albums/{album}/gallery-videos', [AlbumController::class, 'updateGalleryPosters']);
         Route::match(['put', 'patch'], 'albums/{album}/gallery-videos/order', [AlbumController::class, 'updateGalleryOrder']);
@@ -108,6 +110,8 @@ Route::prefix('public')->group(function () {
         ->name('public.events.film')->middleware('throttle:300,1');
     Route::get('albums/{slug}/events/{event}/cover', [ImageController::class, 'sectionCover'])
         ->name('public.events.cover')->middleware('throttle:600,1');
+    Route::get('albums/{slug}/events/{event}/upload-cover', [ImageController::class, 'sectionUploadCover'])
+        ->name('public.events.uploadcover')->middleware('throttle:600,1');
     // Separate "Video Gallery" (a Drive folder of videos). List + per-item stream.
     Route::get('albums/{slug}/video-gallery', [FilmController::class, 'videoGallery'])
         ->name('public.albums.videogallery')->middleware('throttle:120,1');

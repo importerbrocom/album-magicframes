@@ -38,7 +38,7 @@ function Card({ item, index, shape }) {
   return (
     <Link to={item.to} className="t7-card group block animate-fadeIn opacity-0" style={{ animationDelay: `${Math.min(index, 10) * 80}ms` }}>
       <div className="relative overflow-hidden">
-        <Cover src={item.cover} alt={item.name} aspectRatio={shape} className="w-full" />
+        <Cover src={item.cover} alt={item.name} aspectRatio={shape} className="w-full" objectPosition={item.focus} />
         {item.isVideo && <span className="card-play pointer-events-none" aria-hidden="true"><span>▶</span></span>}
       </div>
       {item.meta && <p className="t7-card-meta">{item.meta}</p>}

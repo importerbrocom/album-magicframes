@@ -21,6 +21,7 @@ import GoogleReviewButton from '../components/GoogleReviewButton';
 import Logo from '../components/Logo';
 import FilmModal from '../components/FilmModal';
 import { parseFilm } from '../components/parseFilm';
+import { focusOf } from '../components/coverFocus';
 import { titleCase } from '../components/categoryIcon';
 import { galleryHeading, heroEyebrow, formatEventDate } from '../components/albumCopy';
 import './themes.css';
@@ -142,6 +143,7 @@ export function collectionItems(slug, album, events) {
       to: `/album/${slug}/event/${ev.slug}`,
       name: titleCase(ev.name),
       cover: ev.cover_image_url,
+      focus: focusOf(ev.cover_focus),
       meta: ev.photo_count ? `${ev.photo_count} Photos` : '',
     }),
   );
@@ -464,9 +466,9 @@ export function VideoGrid({ slug, tileClass = '' }) {
 }
 
 /** Cover image with a graceful dark fallback when an item has no cover. */
-export function Cover({ src, alt = '', className = '', aspectRatio, eager = false }) {
+export function Cover({ src, alt = '', className = '', aspectRatio, eager = false, objectPosition }) {
   if (!src) return <div className={`lt-cover-empty ${className}`} style={aspectRatio ? { aspectRatio } : undefined} aria-hidden="true" />;
-  return <LazyImage src={src} alt={alt} className={className} aspectRatio={aspectRatio} eager={eager} />;
+  return <LazyImage src={src} alt={alt} className={className} aspectRatio={aspectRatio} eager={eager} objectPosition={objectPosition} />;
 }
 
 /** Folder list as links, rendered by a theme-specific card. */

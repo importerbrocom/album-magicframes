@@ -381,8 +381,7 @@ class AlbumController extends Controller
     {
         $this->authorize('view', $album);
 
-        $events = $album->rootEvents()->orderBy('sort_order')->get()->map(fn ($e) => [
-            'id' => $e->id,
+        $events = $album->rootEvents()->orderBy('sort_order')->get()->map(fn ($e) => $this->sectionPayload($album, $e) + [
             'name' => $e->name,
             'slug' => $e->slug,
             'photo_count' => $e->photo_count,
@@ -431,19 +430,82 @@ class AlbumController extends Controller
         $data = $request->validate([
             'cover_override' => ['nullable', 'string', 'max:1000'],
             'film_url_override' => ['nullable', 'string', 'max:1000'],
+            'cover_focus_x' => ['nullable', 'integer', 'between:0,100'],
+            'cover_focus_y' => ['nullable', 'integer', 'between:0,100'],
         ]);
 
         $event->fill([
             'cover_override' => $data['cover_override'] ?: null,
             'film_url_override' => $data['film_url_override'] ?: null,
-        ])->save();
+        ]);
+        if (array_key_exists('cover_focus_x', $data) && $data['cover_focus_x'] !== null) {
+            $event->cover_focus_x = $data['cover_focus_x'];
+        }
+        if (array_key_exists('cover_focus_y', $data) && $data['cover_focus_y'] !== null) {
+            $event->cover_focus_y = $data['cover_focus_y'];
+        }
+        $event->save();
 
         Cache::forget("album.public.{$album->slug}");
 
-        return response()->json(['data' => [
+        return response()->json(['data' => $this->sectionPayload($album, $event)]);
+    }
+
+    /** Upload (or replace) a section's cover image and its focal point. */
+    public function uploadSectionCover(Request $request, Album $album, \App\Models\Event $event, \App\Services\EventCoverService $covers): JsonResponse
+    {
+        $this->authorize('update', $album);
+        abort_if($event->album_id !== $album->id, 404);
+
+        $data = $request->validate([
+            'cover' => ['required', 'file', 'image', 'mimes:jpeg,jpg,png,webp', 'max:10240'],
+            'cover_focus_x' => ['nullable', 'integer', 'between:0,100'],
+            'cover_focus_y' => ['nullable', 'integer', 'between:0,100'],
+        ]);
+
+        try {
+            $covers->store(
+                $event,
+                $request->file('cover'),
+                (int) ($data['cover_focus_x'] ?? 50),
+                (int) ($data['cover_focus_y'] ?? 50),
+            );
+        } catch (\RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        Cache::forget("album.public.{$album->slug}");
+
+        return response()->json(['data' => $this->sectionPayload($album, $event->fresh())]);
+    }
+
+    /** Remove a section's uploaded cover. The auto or URL cover is used again. */
+    public function deleteSectionCover(Album $album, \App\Models\Event $event, \App\Services\EventCoverService $covers): JsonResponse
+    {
+        $this->authorize('update', $album);
+        abort_if($event->album_id !== $album->id, 404);
+
+        $covers->delete($event);
+        Cache::forget("album.public.{$album->slug}");
+
+        return response()->json(['data' => $this->sectionPayload($album, $event->fresh())]);
+    }
+
+    /** Cover fields shared by the sections list and the section update responses. */
+    private function sectionPayload(Album $album, \App\Models\Event $event): array
+    {
+        return [
             'id' => $event->id,
             'cover_override' => $event->cover_override,
             'film_url_override' => $event->film_url_override,
-        ]]);
+            'cover_upload_url' => $event->cover_upload_path
+                ? route('public.events.uploadcover', [
+                    'slug' => $album->slug,
+                    'event' => $event->slug,
+                    'v' => substr(md5($event->cover_upload_path), 0, 10),
+                ], false)
+                : null,
+            'cover_focus' => $event->coverFocus(),
+        ];
     }
 }
