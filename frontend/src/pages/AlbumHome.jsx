@@ -65,8 +65,8 @@ function ClassicAlbumHome() {
 
       </section>
 
-      <main className="mx-auto max-w-6xl px-4 pt-10">
-        <div className="mf-reveal mb-7 text-center">
+      <main className="w-full pt-10">
+        <div className="mf-reveal mb-7 px-4 text-center">
           <p className="text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>
             Explore the collection
           </p>
@@ -80,7 +80,7 @@ function ClassicAlbumHome() {
         </div>
 
         {syncing && (
-          <div className="themed-surface mb-6 p-5 text-center">
+          <div className="themed-surface mx-4 mb-6 p-5 text-center">
             <p className="font-heading text-lg">Your album is being prepared…</p>
             <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>{album.sync_message}</p>
           </div>
@@ -112,7 +112,7 @@ function ClassicAlbumHome() {
         {/* ---- Engagement: comments, enquiry, Google review ----
             Default-on: show unless the album explicitly disables the feature
             (older album rows may return null/undefined for these flags). */}
-        <div className="mt-12 space-y-6">
+        <div className="mt-12 space-y-6 px-4 sm:px-6">
           {album.allow_comments !== false && <CommentBox slug={slug} />}
 
           {album.allow_enquiries !== false && <EnquiryForm slug={slug} />}

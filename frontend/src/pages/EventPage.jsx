@@ -43,7 +43,7 @@ function ClassicEventPage() {
     <div className="min-h-screen pb-16">
       <AlbumHeader slug={slug} album={album} back={`/album/${slug}`} />
 
-      <main className="mx-auto max-w-6xl px-4 pt-6">
+      <main className="w-full pt-6">
         {!data ? (
           <>
             <div className="skeleton mb-6 h-8 w-48 rounded" />
@@ -51,7 +51,7 @@ function ClassicEventPage() {
           </>
         ) : (
           <>
-            <div className="mf-reveal mb-6 text-center">
+            <div className="mf-reveal mb-6 px-4 text-center">
               {album?.category && (
                 <p className="mb-1 text-[0.65rem] uppercase tracking-[0.35em]" style={{ color: 'var(--accent)' }}>
                   {album.category}
