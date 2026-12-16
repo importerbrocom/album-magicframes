@@ -13,13 +13,15 @@ import {
   heroEyebrow, formatEventDate, filmOf,
 } from './kit';
 
-// The album teaser as a muted, looping background behind the text. Only
-// uploaded or Drive video files qualify; YouTube/Vimeo players can't sit
-// behind text, so those albums keep the plain white panel.
+// Background behind the text: the album teaser as a muted, looping video when
+// it is an uploaded or Drive video file. YouTube/Vimeo players can't sit behind
+// text, so those albums use the album cover image instead.
 function teaserBackground(album) {
   const { filmSrc } = filmOf(album);
   const film = parseFilm(filmSrc);
-  return film?.kind === 'video' ? film.src : null;
+  if (film?.kind === 'video') return { type: 'video', src: film.src };
+  if (album.cover_image_url) return { type: 'image', src: album.cover_image_url };
+  return null;
 }
 
 function Copy({ album, children }) {
@@ -29,15 +31,19 @@ function Copy({ album, children }) {
     <div className={`t2-copy ${bg ? 'has-bg' : ''}`}>
       {bg && (
         <div className="t2-copy-bg" aria-hidden="true">
-          <video
-            src={bg}
-            autoPlay
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            ref={(v) => { if (v) v.muted = true; }}
-          />
+          {bg.type === 'video' ? (
+            <video
+              src={bg.src}
+              autoPlay
+              loop
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              ref={(v) => { if (v) v.muted = true; }}
+            />
+          ) : (
+            <img src={bg.src} alt="" />
+          )}
           <span className="t2-copy-shade" />
         </div>
       )}
