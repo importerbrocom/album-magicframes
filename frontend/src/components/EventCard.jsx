@@ -9,7 +9,7 @@ export default function EventCard({ slug, event, index = 0, wide = false }) {
       className={`event-card group themed-surface relative block overflow-hidden opacity-0 animate-fadeUp ${wide ? 'is-wide' : ''}`}
       style={{ animationDelay: `${index * 70}ms` }}
     >
-      <div className="relative h-full bg-black/20">
+      <div className="relative h-full" style={{ background: "var(--surface, #efebe6)" }}>
         <LazyImage
           src={event.cover_image_url}
           alt={event.name}
