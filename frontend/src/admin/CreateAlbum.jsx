@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { adminService } from '../services/adminService';
 import { usePageMeta } from '../hooks/usePageMeta';
 import SharePanel from './SharePanel';
-import { AMBIENT_EFFECTS, AMBIENT_SPEEDS } from '../components/ambientEffects';
 import LayoutThemePicker from './LayoutThemePicker';
 
 /** Date 1 year from today as YYYY-MM-DD (default album expiry). */
@@ -40,9 +39,6 @@ export default function CreateAlbum() {
     video_gallery_url: '',
     theme: 'akhila', // fixed theme — no picker
     layout_theme: 'theme1', // album viewing theme (Theme 1 = current design)
-    ambient_effect: 'auto',
-    ambient_speed: 'normal',
-    ambient_count: '',
     allow_download: true,
     allow_share: true,
     video_links: [],
@@ -75,7 +71,6 @@ export default function CreateAlbum() {
       if (!payload.film_url) delete payload.film_url;
       if (!payload.video_gallery_url) delete payload.video_gallery_url;
       if (!payload.event_date) delete payload.event_date;
-      if (payload.ambient_count === '') delete payload.ambient_count;
       payload.video_links = (payload.video_links || []).filter((r) => r.youtube_url?.trim());
       if (payload.video_links.length === 0) delete payload.video_links;
       const res = await adminService.createAlbum(payload);
@@ -202,26 +197,6 @@ export default function CreateAlbum() {
             How the client sees this album. Theme 1 is the current design.
           </p>
         </Field>
-
-        <Field label="Ambient Effect">
-          <select value={form.ambient_effect} onChange={set('ambient_effect')} className="inp">
-            {AMBIENT_EFFECTS.map((e) => <option key={e.key} value={e.key}>{e.label}</option>)}
-          </select>
-          <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-            Floating decorative motion (petals, snow, balloons, confetti…).
-          </p>
-        </Field>
-
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Effect Speed">
-            <select value={form.ambient_speed} onChange={set('ambient_speed')} className="inp">
-              {AMBIENT_SPEEDS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-            </select>
-          </Field>
-          <Field label="Particle Count" error={err('ambient_count')}>
-            <input type="number" min="0" max="60" value={form.ambient_count} onChange={set('ambient_count')} placeholder="Auto" className="inp" />
-          </Field>
-        </div>
 
         <Field label="Expiry Date">
           <input type="date" value={form.expires_at} onChange={set('expires_at')} className="inp" />
