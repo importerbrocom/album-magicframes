@@ -5,9 +5,10 @@
  */
 import SocialLinks from '../components/SocialLinks';
 import Logo from '../components/Logo';
+import HeroFilm from '../components/HeroFilm';
 import {
   createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, scrollToId, useParallax,
-  heroEyebrow, formatEventDate,
+  heroEyebrow, formatEventDate, filmOf,
 } from './kit';
 
 function Bokeh() {
@@ -18,13 +19,20 @@ function Bokeh() {
   );
 }
 
-function Stage({ album, children, tall = true }) {
+function Stage({ album, children, tall = true, video = false }) {
   const ref = useParallax();
   const date = formatEventDate(album.event_date);
+  const { filmSrc, hasFilm } = filmOf(album);
+  // Album home: the header film autoplays (same player as Theme 1). Login keeps the photo.
+  const useVideo = video && hasFilm;
   return (
     <section ref={ref} className={`t5-stage ${tall ? 'is-tall' : ''}`}>
       <div className="t5-stage-img">
-        <Cover src={album.cover_image_url} className="h-full w-full" eager />
+        {useVideo ? (
+          <HeroFilm url={filmSrc} poster={album.cover_image_url} />
+        ) : (
+          <Cover src={album.cover_image_url} className="h-full w-full" eager />
+        )}
       </div>
       <div className="t5-stage-shade" />
       <Bokeh />
@@ -56,7 +64,7 @@ function Login({ landing, login }) {
 
 function Hero({ album }) {
   return (
-    <Stage album={album}>
+    <Stage album={album} video>
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <FilmButton album={album} label="Watch Video" />
         <button type="button" className="lt-btn" onClick={() => scrollToId('collection')}>
