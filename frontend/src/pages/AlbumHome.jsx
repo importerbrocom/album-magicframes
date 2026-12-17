@@ -12,7 +12,7 @@ import Logo from '../components/Logo';
 import HeroFilm from '../components/HeroFilm';
 import { parseFilm } from '../components/parseFilm';
 import { heroEyebrow, galleryHeading, formatEventDate } from '../components/albumCopy';
-import VideosCard from '../components/VideosCard';
+import FilmsList from '../components/FilmsList';
 import ThemedPage from '../themes/ThemedPage';
 
 /**
@@ -102,8 +102,13 @@ function ClassicAlbumHome() {
         )}
         {/* The Films: separate from the gallery, opens the Films page. */}
         {album.has_video_gallery && (
-          <section className="mt-12">
-            <VideosCard slug={slug} album={album} index={0} wide />
+          <section className="mx-auto mt-16 w-full max-w-6xl px-4 text-center sm:px-6" aria-labelledby="films-heading">
+            <p className="lt-eyebrow">Watch</p>
+            <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
+            <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
+            <div className="mt-8 text-left">
+              <FilmsList slug={slug} />
+            </div>
           </section>
         )}
 
