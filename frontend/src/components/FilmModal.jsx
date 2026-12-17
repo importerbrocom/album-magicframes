@@ -24,7 +24,7 @@ export default function FilmModal({ url, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 p-4 animate-fadeIn sm:p-10"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 animate-fadeIn"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -42,7 +42,8 @@ export default function FilmModal({ url, onClose }) {
       </button>
 
       <div
-        className="aspect-video w-full max-w-5xl overflow-hidden bg-black shadow-2xl"
+        className="overflow-hidden bg-black shadow-2xl"
+        style={{ width: 'min(100vw, 177.78vh)', height: 'min(100vh, 56.25vw)' }}
         onClick={(e) => e.stopPropagation()}
       >
         {film.kind === 'video' ? (
