@@ -66,7 +66,6 @@ function Copy({ album, children }) {
           ) : (
             <img src={bg.src} alt="" />
           )}
-          <span className="t2-copy-shade" />
         </div>
       )}
       <p className="lt-eyebrow">{heroEyebrow(album)}</p>
@@ -82,8 +81,9 @@ function Copy({ album, children }) {
 
 // `media` is the right-hand panel; the login page passes none and shows text only.
 function Split({ album, children, media }) {
+  const hasBg = !!teaserBackground(album);
   return (
-    <div className={`t2-split ${media ? '' : 'is-text'}`}>
+    <div className={`t2-split ${media ? '' : 'is-text'} ${hasBg ? 'has-bg' : ''}`}>
       <Copy album={album}>{children}</Copy>
       {media}
     </div>
