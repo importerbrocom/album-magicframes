@@ -67,7 +67,7 @@ export default function SectionsPanel({ albumId }) {
     <div className="themed-surface p-5">
       <h3 className="font-heading mb-1 text-xl">Sections</h3>
       <p className="mb-4 text-xs" style={{ color: 'var(--muted)' }}>
-        Reorder with ▲ ▼ (saves automatically). Upload a cover image for each section: JPG, PNG or WebP, up to 10 MB, at least {MIN_EDGE} px on the longest side. It is cropped automatically to fit each card. Leave the URL blank to use the automatic cover.
+        Reorder with ▲ ▼ (saves automatically). Upload a cover image for each section: JPG, PNG or WebP, up to 10 MB. Recommended size: 2400 × 1600 px (landscape) or 1600 × 2400 px (portrait). Minimum: {MIN_EDGE} px on the longest side. It is cropped automatically to fit each card. Leave the URL blank to use the automatic cover.
       </p>
       {sections.length === 0 ? (
         <p className="text-sm" style={{ color: 'var(--muted)' }}>No sections yet — run Sync Now first.</p>
