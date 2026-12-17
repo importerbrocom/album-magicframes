@@ -35,7 +35,7 @@ export default function FilmModal({ url, onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Close film"
-        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-2xl text-white"
+        className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full text-2xl text-white"
         style={{ border: '1px solid var(--accent)', background: 'rgba(17,17,17,0.55)' }}
       >
         ×
