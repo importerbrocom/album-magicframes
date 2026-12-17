@@ -91,15 +91,12 @@ function ClassicAlbumHome() {
         ) : events.length === 0 ? (
           <EmptyState icon="📸" title="No photos available yet." message="Your album is being prepared. Please check back soon." />
         ) : (
-          <div className="mf-reveal gallery-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
+          // Two cards per row on larger screens, all the same size. A lone last card is centred.
+          <div className="mf-reveal gallery-grid flex flex-wrap justify-center gap-3">
             {events.map((ev, i) => (
-              <EventCard
-                key={ev.id}
-                slug={slug}
-                event={ev}
-                index={i}
-                wide={i === 0}
-              />
+              <div key={ev.id} className="w-full sm:w-[calc(50%-0.375rem)]">
+                <EventCard slug={slug} event={ev} index={i} />
+              </div>
             ))}
           </div>
         )}
