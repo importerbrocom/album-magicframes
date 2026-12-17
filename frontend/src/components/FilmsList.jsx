@@ -47,7 +47,6 @@ export default function FilmsList({ slug }) {
               <video src={`${v.src}#t=0.5`} className="h-full w-full object-cover" muted playsInline preload="metadata" />
             )}
             <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 to-black/10" />
-            <span className="video-tile-play pointer-events-none">▶</span>
             <span className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-center gap-2 p-3 text-left text-sm text-white">
               <span aria-hidden="true" className="shrink-0 text-xs">▶</span>
               <span className="truncate">{v.name}</span>
