@@ -41,24 +41,29 @@ export default function FilmModal({ url, onClose }) {
         ×
       </button>
 
+      {/* Covers the whole screen: scaled to the larger of width or height, so no side bars. */}
       <div
-        className="overflow-hidden bg-black shadow-2xl"
-        style={{ width: 'min(100vw, 177.78vh)', height: 'min(100vh, 56.25vw)' }}
+        className="absolute inset-0 overflow-hidden bg-black"
         onClick={(e) => e.stopPropagation()}
       >
-        {film.kind === 'video' ? (
-          <video src={film.src} controls autoPlay playsInline className="h-full w-full">
-            <track kind="captions" />
-          </video>
-        ) : (
-          <iframe
-            src={film.src}
-            title="Album film"
-            className="h-full w-full"
-            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-            allowFullScreen
-          />
-        )}
+        <div
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          style={{ width: 'max(100vw, 177.78vh)', height: 'max(100vh, 56.25vw)' }}
+        >
+          {film.kind === 'video' ? (
+            <video src={film.src} controls autoPlay playsInline className="h-full w-full object-cover">
+              <track kind="captions" />
+            </video>
+          ) : (
+            <iframe
+              src={film.src}
+              title="Album film"
+              className="h-full w-full"
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+              allowFullScreen
+            />
+          )}
+        </div>
       </div>
     </div>
   );
