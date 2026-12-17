@@ -9,8 +9,6 @@ import { HeroSkeleton } from '../components/LoadingSkeleton';
 import FilmModal from '../components/FilmModal';
 import { parseFilm } from '../components/parseFilm';
 import { heroEyebrow, formatEventDate } from '../components/albumCopy';
-import ThemedPage from '../themes/ThemedPage';
-import { themedPage } from '../themes';
 
 /**
  * Public album cover + password screen. Copy is driven by the album's own
@@ -81,23 +79,7 @@ export default function AlbumLogin() {
     );
   }
 
-  const login = { password, setPassword, error, submitting, onSubmit: submit };
-
-  // Themes 2–7 have their own cover layout; Theme 1 keeps the original below.
-  if (themedPage(landing.layout_theme, 'Login')) {
-    return (
-      <ThemeScope theme={landing.theme} layoutTheme={landing.layout_theme}>
-        <ThemedPage
-          layoutTheme={landing.layout_theme}
-          page="Login"
-          fallback={() => null}
-          landing={landing}
-          login={login}
-        />
-      </ThemeScope>
-    );
-  }
-
+  // Every theme uses the Theme 1 password page; the album pages after login keep their theme layout.
   return (
     <ThemeScope theme={landing.theme} layoutTheme={landing.layout_theme}>
       <div className="relative min-h-screen">
