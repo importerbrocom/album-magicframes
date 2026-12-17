@@ -41,7 +41,7 @@ export default function SectionsPanel({ albumId }) {
     <div className="themed-surface p-5">
       <h3 className="font-heading mb-1 text-xl">Sections</h3>
       <p className="mb-4 text-xs" style={{ color: 'var(--muted)' }}>
-        Reorder with ▲ ▼ (saves automatically). Upload a cover image for each section and click the preview to set the focal point, so faces stay inside the crop. Leave the URL and video fields blank to use the automatic cover and video.
+        Reorder with ▲ ▼ (saves automatically). Upload a cover image for each section and click the preview to set the focal point, so faces stay inside the crop. Leave the URL field blank to use the automatic cover.
       </p>
       {sections.length === 0 ? (
         <p className="text-sm" style={{ color: 'var(--muted)' }}>No sections yet — run Sync Now first.</p>
@@ -66,7 +66,6 @@ export default function SectionsPanel({ albumId }) {
 
 function SectionRow({ albumId, section, index, count, onMove, onChange }) {
   const [cover, setCover] = useState(section.cover_override || '');
-  const [film, setFilm] = useState(section.film_url_override || '');
   const [focus, setFocus] = useState(section.cover_focus || DEFAULT_FOCUS);
   const [state, setState] = useState('idle'); // idle | saving | saved | error
   const [uploading, setUploading] = useState(false);
@@ -76,7 +75,6 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
   const savedFocus = section.cover_focus || DEFAULT_FOCUS;
   const dirty =
     cover !== (section.cover_override || '') ||
-    film !== (section.film_url_override || '') ||
     focus.x !== savedFocus.x ||
     focus.y !== savedFocus.y;
 
@@ -93,7 +91,6 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
     try {
       const updated = await adminService.updateSection(albumId, section.id, {
         cover_override: cover,
-        film_url_override: film,
         cover_focus_x: focus.x,
         cover_focus_y: focus.y,
       });
@@ -150,7 +147,6 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
           <p className="truncate font-medium"><span style={{ color: 'var(--muted)' }}>{index + 1}.</span> {section.name}</p>
           <p className="text-xs" style={{ color: 'var(--muted)' }}>
             {section.photo_count} photos
-            {section.film_drive_id ? ' · video auto-detected' : ''}
             {section.cover_upload_url ? ' · uploaded cover' : ''}
           </p>
         </div>
@@ -216,12 +212,6 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
             value={cover}
             onChange={(e) => setCover(e.target.value)}
             placeholder="Cover image URL (optional override)"
-            className="w-full rounded-lg border border-black/15 px-3 py-2 text-sm focus:outline-none"
-          />
-          <input
-            value={film}
-            onChange={(e) => setFilm(e.target.value)}
-            placeholder="Video URL — YouTube / Vimeo / Drive / .mp4"
             className="w-full rounded-lg border border-black/15 px-3 py-2 text-sm focus:outline-none"
           />
         </div>
