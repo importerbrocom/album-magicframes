@@ -20,6 +20,14 @@ class EventCoverService
 
     public const MAX_EDGE = 1800;
 
+    /** Smallest accepted longest edge, in pixels. */
+    public const MIN_EDGE = 1200;
+
+    /** Automatic crop focus (percent): centre across, 30% down, so faces near the top stay in frame. */
+    public const AUTO_FOCUS_X = 50;
+
+    public const AUTO_FOCUS_Y = 30;
+
     public const JPEG_QUALITY = 85;
 
     public function store(Event $event, UploadedFile $file, int $focusX, int $focusY): void

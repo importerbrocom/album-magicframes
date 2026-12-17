@@ -457,18 +457,28 @@ class AlbumController extends Controller
         $this->authorize('update', $album);
         abort_if($event->album_id !== $album->id, 404);
 
-        $data = $request->validate([
-            'cover' => ['required', 'file', 'image', 'mimes:jpeg,jpg,png,webp', 'max:10240'],
-            'cover_focus_x' => ['nullable', 'integer', 'between:0,100'],
-            'cover_focus_y' => ['nullable', 'integer', 'between:0,100'],
+        $request->validate([
+            'cover' => ['required', 'file', 'mimes:jpeg,jpg,png,webp', 'max:10240'],
+        ], [
+            'cover.mimes' => 'Upload a JPG, PNG or WebP image.',
+            'cover.max' => 'The image must be 10 MB or smaller.',
         ]);
 
+        $file = $request->file('cover');
+        $size = @getimagesize($file->getRealPath());
+        if (! $size || max($size[0], $size[1]) < \App\Services\EventCoverService::MIN_EDGE) {
+            return response()->json([
+                'message' => 'The image is too small. Use an image at least '.\App\Services\EventCoverService::MIN_EDGE.' px on its longest side.',
+            ], 422);
+        }
+
         try {
+            // Covers are cropped automatically; the focus sits near the top third, where faces usually are.
             $covers->store(
                 $event,
-                $request->file('cover'),
-                (int) ($data['cover_focus_x'] ?? 50),
-                (int) ($data['cover_focus_y'] ?? 50),
+                $file,
+                \App\Services\EventCoverService::AUTO_FOCUS_X,
+                \App\Services\EventCoverService::AUTO_FOCUS_Y,
             );
         } catch (\RuntimeException $e) {
             return response()->json(['message' => $e->getMessage()], 422);
