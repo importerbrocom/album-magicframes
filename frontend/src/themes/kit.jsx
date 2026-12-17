@@ -22,6 +22,7 @@ import Logo from '../components/Logo';
 import FilmModal from '../components/FilmModal';
 import { parseFilm } from '../components/parseFilm';
 import { focusOf } from '../components/coverFocus';
+import FilmsList from '../components/FilmsList';
 import { titleCase } from '../components/categoryIcon';
 import { galleryHeading, heroEyebrow, formatEventDate } from '../components/albumCopy';
 import './themes.css';
@@ -425,10 +426,8 @@ export function FilmsSection({ slug, album }) {
       <p className="lt-eyebrow">Watch</p>
       <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
       <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
-      <div className="mt-8">
-        <Link to={`/album/${slug}/videos`} className="lt-btn">
-          Watch The Films <span aria-hidden="true">→</span>
-        </Link>
+      <div className="mt-8 text-left">
+        <FilmsList slug={slug} />
       </div>
     </section>
   );
