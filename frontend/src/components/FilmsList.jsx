@@ -2,6 +2,18 @@ import { useEffect, useState } from 'react';
 import { albumService } from '../services/albumService';
 import FilmModal from './FilmModal';
 
+/** YouTube logo mark (red rounded rectangle with a white play triangle). */
+function YouTubeIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 17" className={className} aria-hidden="true" focusable="false">
+      <rect width="24" height="17" rx="4" fill="#FF0000" />
+      <path d="M9.5 4.5v8l6.5-4z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+const isYouTube = (v) => v.kind === 'youtube' || (typeof v.src === 'string' && /youtube\.com|youtu\.be/.test(v.src));
+
 /** Highest-resolution YouTube thumbnail (1280x720); the API only supplies the 480x360 one. */
 function hdPoster(v) {
   const m = typeof v.src === 'string' && v.src.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([\w-]{11})/);
@@ -47,8 +59,17 @@ export default function FilmsList({ slug }) {
               <video src={`${v.src}#t=0.5`} className="h-full w-full object-cover" muted playsInline preload="metadata" />
             )}
             <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 to-black/10" />
-            <span className="video-tile-play pointer-events-none">▶</span>
-            <span className="pointer-events-none absolute bottom-0 left-0 right-0 p-3 text-sm text-white">{v.name}</span>
+            {isYouTube(v) ? (
+              <span className="video-tile-play pointer-events-none flex items-center justify-center">
+                <YouTubeIcon className="h-5 w-auto" />
+              </span>
+            ) : (
+              <span className="video-tile-play pointer-events-none">▶</span>
+            )}
+            <span className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-center gap-2 p-3 text-left text-sm text-white">
+              {isYouTube(v) && <YouTubeIcon className="h-3.5 w-auto shrink-0" />}
+              <span className="truncate">{v.name}</span>
+            </span>
           </button>
         ))}
       </div>
