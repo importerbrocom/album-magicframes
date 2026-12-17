@@ -1,14 +1,40 @@
 import { useEffect, useRef, useState } from 'react';
 import { adminService } from '../services/adminService';
-import { focusOf } from '../components/coverFocus';
 
-const DEFAULT_FOCUS = { x: 50, y: 50 };
 const ACCEPT = 'image/jpeg,image/png,image/webp';
+const MAX_BYTES = 10 * 1024 * 1024;
+const MIN_EDGE = 1200;
+// Automatic crop focus, matching the server: centre across, 30% down.
+const AUTO_OBJECT_POSITION = '50% 30%';
+
+/** Checks type, size and dimensions before upload. Returns an error message or null. */
+function checkCoverFile(file) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    return 'Upload a JPG, PNG or WebP image.';
+  }
+  if (file.size > MAX_BYTES) {
+    return 'The image must be 10 MB or smaller.';
+  }
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const longest = Math.max(img.naturalWidth, img.naturalHeight);
+      resolve(longest < MIN_EDGE ? `The image is too small. Use one at least ${MIN_EDGE} px on its longest side.` : null);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve('That file could not be read as an image.');
+    };
+    img.src = url;
+  });
+}
 
 /**
- * Admin panel for each section (event): upload a cover image, pick the focal
- * point so faces stay in the crop, and optionally override the cover URL or
- * video. Overrides win over the auto-detected cover photo / Drive-folder video.
+ * Admin panel for each section (event): upload a cover image and optionally
+ * override the cover URL. Covers are cropped automatically to each card.
+ * Overrides win over the auto-detected cover photo.
  */
 export default function SectionsPanel({ albumId }) {
   const [sections, setSections] = useState(null);
@@ -41,7 +67,7 @@ export default function SectionsPanel({ albumId }) {
     <div className="themed-surface p-5">
       <h3 className="font-heading mb-1 text-xl">Sections</h3>
       <p className="mb-4 text-xs" style={{ color: 'var(--muted)' }}>
-        Reorder with ▲ ▼ (saves automatically). Upload a cover image for each section and click the preview to set the focal point, so faces stay inside the crop. Leave the URL field blank to use the automatic cover.
+        Reorder with ▲ ▼ (saves automatically). Upload a cover image for each section: JPG, PNG or WebP, up to 10 MB, at least {MIN_EDGE} px on the longest side. It is cropped automatically to fit each card. Leave the URL blank to use the automatic cover.
       </p>
       {sections.length === 0 ? (
         <p className="text-sm" style={{ color: 'var(--muted)' }}>No sections yet — run Sync Now first.</p>
@@ -66,33 +92,18 @@ export default function SectionsPanel({ albumId }) {
 
 function SectionRow({ albumId, section, index, count, onMove, onChange }) {
   const [cover, setCover] = useState(section.cover_override || '');
-  const [focus, setFocus] = useState(section.cover_focus || DEFAULT_FOCUS);
   const [state, setState] = useState('idle'); // idle | saving | saved | error
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
   const fileInput = useRef(null);
 
-  const savedFocus = section.cover_focus || DEFAULT_FOCUS;
-  const dirty =
-    cover !== (section.cover_override || '') ||
-    focus.x !== savedFocus.x ||
-    focus.y !== savedFocus.y;
-
-  // Click or drag on the preview to set the focal point (where the crop centres).
-  const setFocusFromPointer = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.round(Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100)));
-    const y = Math.round(Math.min(100, Math.max(0, ((e.clientY - rect.top) / rect.height) * 100)));
-    setFocus({ x, y });
-  };
+  const dirty = cover !== (section.cover_override || '');
 
   const save = async () => {
     setState('saving');
     try {
       const updated = await adminService.updateSection(albumId, section.id, {
         cover_override: cover,
-        cover_focus_x: focus.x,
-        cover_focus_y: focus.y,
       });
       onChange({ ...updated, id: section.id });
       setState('saved');
@@ -104,14 +115,20 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
 
   const upload = async (file) => {
     if (!file) return;
-    setUploading(true);
     setMessage('');
+    const problem = await checkCoverFile(file);
+    if (problem) {
+      setMessage(problem);
+      if (fileInput.current) fileInput.current.value = '';
+      return;
+    }
+    setUploading(true);
     try {
-      const updated = await adminService.uploadSectionCover(albumId, section.id, file, focus);
+      const updated = await adminService.uploadSectionCover(albumId, section.id, file);
       onChange({ ...updated, id: section.id });
       setMessage('Cover uploaded.');
     } catch (err) {
-      setMessage(err?.response?.data?.message || 'Upload failed. Use a JPG, PNG or WebP under 10 MB.');
+      setMessage(err?.response?.data?.message || 'Upload failed. Please try again.');
     } finally {
       setUploading(false);
       if (fileInput.current) fileInput.current.value = '';
@@ -124,7 +141,6 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
     try {
       const updated = await adminService.deleteSectionCover(albumId, section.id);
       onChange({ ...updated, id: section.id });
-      setFocus(DEFAULT_FOCUS);
       setMessage('Uploaded cover removed.');
     } catch {
       setMessage('Could not remove the cover.');
@@ -153,30 +169,17 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
       </div>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        {/* Preview in the same 16:7 crop the event card uses. Click to set the focal point. */}
+        {/* Preview in the same 16:7 crop the event card uses. */}
         <div>
-          <div
-            role="presentation"
-            onClick={setFocusFromPointer}
-            onPointerMove={(e) => e.buttons === 1 && setFocusFromPointer(e)}
-            className="relative w-full cursor-crosshair select-none overflow-hidden rounded-md bg-black/10"
-            style={{ aspectRatio: '16 / 7' }}
-          >
+          <div className="relative w-full overflow-hidden rounded-md bg-black/10" style={{ aspectRatio: '16 / 7' }}>
             {shown ? (
-              <img src={shown} alt="" draggable={false} className="h-full w-full object-cover" style={{ objectPosition: focusOf(focus) }} />
+              <img src={shown} alt="" draggable={false} className="h-full w-full object-cover" style={{ objectPosition: AUTO_OBJECT_POSITION }} />
             ) : (
               <span className="flex h-full items-center justify-center text-xs" style={{ color: 'var(--muted)' }}>No cover yet</span>
             )}
-            {shown && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
-                style={{ left: `${focus.x}%`, top: `${focus.y}%` }}
-              />
-            )}
           </div>
           <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>
-            Focal point {focus.x}% × {focus.y}%. Click the preview to move it.
+            Cropped automatically to fit the card.
           </p>
         </div>
 
@@ -194,7 +197,7 @@ function SectionRow({ albumId, section, index, count, onMove, onChange }) {
               htmlFor={`cover-upload-${section.id}`}
               className={`btn-accent !rounded-lg cursor-pointer text-xs ${uploading ? 'pointer-events-none opacity-40' : ''}`}
             >
-              {uploading ? 'Working…' : section.cover_upload_url ? 'Replace cover' : 'Upload cover'}
+              {uploading ? 'Uploading…' : section.cover_upload_url ? 'Replace cover' : 'Upload cover'}
             </label>
             {section.cover_upload_url && (
               <button
