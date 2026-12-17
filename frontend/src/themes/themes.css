@@ -502,6 +502,18 @@ html body.lt-body-2 { background: #fff; color: #1b1b1b; }
 /* Embedded teaser: scale the player to cover the panel, like object-fit: cover. */
 .t2-copy-bg { container-type: size; }
 .t2-copy-bg iframe { position: absolute; left: 50%; top: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); border: 0; pointer-events: none; }
+/* Teaser panel text: centred on the video, white with a soft shadow so it reads on any colour. */
+.t2-copy.has-bg { color: #fff; text-align: center; align-items: center; justify-content: center; }
+.t2-copy.has-bg .lt-eyebrow,
+.t2-copy.has-bg .t2-title,
+.t2-copy.has-bg .t2-sub,
+.t2-copy.has-bg .t2-tagline,
+.t2-copy.has-bg .t2-date,
+.t2-copy.has-bg .lt-film-btn span { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65); }
+.t2-copy.has-bg .t2-rule { background: #fff; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.t2-copy.has-bg .lt-btn { color: #fff; border-color: rgba(255, 255, 255, 0.9); background: rgba(0, 0, 0, 0.18); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+.t2-copy.has-bg .lt-btn:hover { background: #fff; color: #1b1b1b; text-shadow: none; }
+.t2-copy.has-bg .lt-film-ic { color: #fff; border-color: rgba(255, 255, 255, 0.9); background: rgba(0, 0, 0, 0.18); }
 /* Teaser panel: the grid row sets the height, so the text panel matches the slider. */
 .t2-split.has-bg { align-items: stretch; }
 .t2-split.has-bg > .t2-copy { align-self: stretch; }
