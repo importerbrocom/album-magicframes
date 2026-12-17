@@ -102,11 +102,11 @@ function ClassicAlbumHome() {
         )}
         {/* The Films: separate from the gallery, opens the Films page. */}
         {album.has_video_gallery && (
-          <section className="mx-auto mt-16 w-full max-w-6xl px-4 text-center sm:px-6" aria-labelledby="films-heading">
+          <section className="mt-16 w-full px-2 text-center sm:px-4" aria-labelledby="films-heading">
             <p className="lt-eyebrow">Watch</p>
             <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
             <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
-            <div className="mt-8 text-left">
+            <div className="mt-8">
               <FilmsList slug={slug} />
             </div>
           </section>
