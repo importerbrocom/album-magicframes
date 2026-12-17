@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { albumService } from '../services/albumService';
 import FilmModal from './FilmModal';
 
+/** Highest-resolution YouTube thumbnail (1280x720); the API only supplies the 480x360 one. */
+function hdPoster(v) {
+  const m = typeof v.src === 'string' && v.src.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([\w-]{11})/);
+  return m ? `https://img.youtube.com/vi/${m[1]}/maxresdefault.jpg` : v.poster;
+}
+
 /**
  * All of the album's films (uploaded Drive videos and YouTube links), shown in
  * place on the album home page. Tapping a tile opens the player.
@@ -16,8 +22,8 @@ export default function FilmsList({ slug }) {
 
   if (videos === null) {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, i) => <div key={i} className="skeleton aspect-video w-full" />)}
+      <div className="flex flex-wrap justify-center gap-3">
+        {Array.from({ length: 3 }).map((_, i) => <div key={i} className="skeleton aspect-video w-full sm:w-[calc(33.333%-0.5rem)]" />)}
       </div>
     );
   }
@@ -25,17 +31,18 @@ export default function FilmsList({ slug }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Three per row on larger screens; a short last row is centred. */}
+      <div className="flex flex-wrap justify-center gap-3">
         {videos.map((v) => (
           <button
             key={v.id}
             type="button"
             onClick={() => setOpenSrc(v.src)}
-            className="video-tile group relative block aspect-video w-full overflow-hidden text-left"
+            className="video-tile group relative block aspect-video w-full overflow-hidden text-left sm:w-[calc(33.333%-0.5rem)]"
             aria-label={`Play ${v.name}`}
           >
-            {v.poster ? (
-              <img src={v.poster} alt={v.name} loading="lazy" className="h-full w-full object-cover" />
+            {hdPoster(v) ? (
+              <img src={hdPoster(v)} alt={v.name} loading="lazy" decoding="async" className="h-full w-full object-cover" onError={(e) => { if (v.poster && e.currentTarget.src !== v.poster) e.currentTarget.src = v.poster; }} />
             ) : (
               <video src={`${v.src}#t=0.5`} className="h-full w-full object-cover" muted playsInline preload="metadata" />
             )}
