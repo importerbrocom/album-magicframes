@@ -32,7 +32,7 @@ export default function AlbumHeader({ slug, album, back }) {
         >
           <Logo className="h-10 w-auto shrink-0 sm:h-16 lg:h-20" transparent />
           <span
-            className="truncate text-sm leading-none tracking-wide sm:text-xl lg:text-2xl"
+            className="shrink-0 whitespace-nowrap text-xs leading-none tracking-wide sm:text-xl lg:text-2xl"
             style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 100, color: 'var(--accent)' }}
           >
             magicframes.co.in

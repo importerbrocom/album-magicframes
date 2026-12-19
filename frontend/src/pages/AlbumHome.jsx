@@ -13,6 +13,7 @@ import HeroFilm from '../components/HeroFilm';
 import { parseFilm } from '../components/parseFilm';
 import { heroEyebrow, galleryHeading, formatEventDate } from '../components/albumCopy';
 import FilmsList from '../components/FilmsList';
+import TeaserActions from '../components/TeaserActions';
 import ThemedPage from '../themes/ThemedPage';
 
 /**
@@ -61,6 +62,12 @@ function ClassicAlbumHome() {
           <span className="hero-rule" aria-hidden="true" />
           {album.tagline && <p className="mt-3 text-sm italic opacity-80">“{album.tagline}”</p>}
           {eventDate && <p className="mt-2 text-[0.7rem] uppercase tracking-[0.3em] opacity-70">{eventDate}</p>}
+          <div className="pointer-events-auto mt-8">
+            <TeaserActions
+              onView={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
+              onWatch={album.has_video_gallery ? () => document.getElementById('films')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) : undefined}
+            />
+          </div>
         </div>
 
       </section>
@@ -102,7 +109,7 @@ function ClassicAlbumHome() {
         )}
         {/* The Films: separate from the gallery, opens the Films page. */}
         {album.has_video_gallery && (
-          <section className="mt-16 w-full px-2 text-center sm:px-4" aria-labelledby="films-heading">
+          <section id="films" className="mt-16 w-full px-2 text-center sm:px-4" aria-labelledby="films-heading">
             <p className="lt-eyebrow">Watch</p>
             <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
             <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
