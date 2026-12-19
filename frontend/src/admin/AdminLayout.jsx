@@ -9,6 +9,7 @@ const NAV = [
   { to: '/admin/albums/create', label: 'Create', icon: '＋' },
   { to: '/admin/staff', label: 'Staff', icon: '👥', adminOnly: true },
   { to: '/admin/profile', label: 'Profile', icon: '◉' },
+  { to: '/admin/legal', label: 'Legal', icon: '§', adminOnly: true },
   { to: '/admin/settings', label: 'Settings', icon: '⚙' },
 ];
 

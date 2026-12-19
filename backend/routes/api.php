@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\LegalPageController as AdminLegalPageController;
+use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\PublicAlbum\AlbumAccessController;
 use App\Http\Controllers\PublicAlbum\AnalyticsController;
@@ -38,6 +40,12 @@ Route::prefix('admin')->group(function () {
         Route::middleware('admin.only')->group(function () {
             Route::get('settings', [SettingsController::class, 'index']);
             Route::match(['put', 'patch'], 'settings', [SettingsController::class, 'update']);
+        });
+
+        // Privacy Policy and Terms of Service text (admin only).
+        Route::middleware('admin.only')->group(function () {
+            Route::get('legal-pages', [AdminLegalPageController::class, 'index']);
+            Route::put('legal-pages/{page}', [AdminLegalPageController::class, 'update']);
         });
 
         // Staff management — admin only.
@@ -84,6 +92,9 @@ Route::prefix('admin')->group(function () {
 | album-scoped access token enforced by the EnsureAlbumAccess middleware.
 */
 Route::prefix('public')->group(function () {
+    // Public Privacy Policy and Terms of Service text.
+    Route::get('legal/{page}', [LegalPageController::class, 'show'])->middleware('throttle:120,1');
+
     Route::get('albums/{slug}/landing', [AlbumAccessController::class, 'landing'])
         ->middleware('throttle:60,1');
 
