@@ -12,7 +12,7 @@ import Logo from '../components/Logo';
 import HeroFilm from '../components/HeroFilm';
 import { parseFilm } from '../components/parseFilm';
 import { heroEyebrow, galleryHeading, formatEventDate } from '../components/albumCopy';
-import FilmsList from '../components/FilmsList';
+import Theme1FilmsGrid from '../components/Theme1FilmsGrid';
 import ThemedPage from '../themes/ThemedPage';
 
 /**
@@ -54,13 +54,29 @@ function ClassicAlbumHome() {
 
         {/* Centered title block — pointer-events off so the video + control bar
             underneath stay interactive (the title is just an overlay). */}
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-          <p className="mb-3 text-[0.65rem] uppercase tracking-[0.4em] opacity-85">{heroEyebrow(album)}</p>
-          <h1 className="hero-title animate-fadeUp text-5xl sm:text-6xl md:text-7xl">{album.client_name}</h1>
-          {album.title && <p className="font-heading mt-2 text-lg uppercase tracking-[0.3em] opacity-90 sm:text-xl">{album.title}</p>}
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-end px-6 pb-16 text-white sm:px-12 sm:pb-20 md:px-16">
+          {heroEyebrow(album) && (
+            <span className="mb-4 inline-flex w-fit items-center rounded-full border border-white/40 bg-black/20 px-4 py-1 text-xs tracking-wide text-white/90 backdrop-blur">
+              {heroEyebrow(album)}
+            </span>
+          )}
+          <h1 className="hero-title animate-fadeUp text-left text-5xl italic sm:text-6xl md:text-7xl">{album.client_name}</h1>
           <span className="hero-rule" aria-hidden="true" />
-          {album.tagline && <p className="mt-3 text-sm italic opacity-80">“{album.tagline}”</p>}
-          {eventDate && <p className="mt-2 text-[0.7rem] uppercase tracking-[0.3em] opacity-70">{eventDate}</p>}
+          {album.title && <p className="mt-3 text-sm tracking-[0.25em] opacity-90 sm:text-base">{album.title}</p>}
+          {album.tagline && <p className="mt-3 max-w-md text-sm opacity-85">{album.tagline}</p>}
+          {eventDate && <p className="mt-2 text-xs uppercase tracking-[0.3em] opacity-70">{eventDate}</p>}
+          {album.has_video_gallery && (
+            <div className="pointer-events-auto mt-8 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => document.getElementById('films')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="inline-flex items-center gap-3 rounded-full bg-white/90 px-6 py-3 text-sm font-medium text-black transition hover:bg-white"
+              >
+                <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-black text-[0.6rem] text-white">▶</span>
+                Watch Now
+              </button>
+            </div>
+          )}
         </div>
 
       </section>
@@ -102,12 +118,12 @@ function ClassicAlbumHome() {
         )}
         {/* The Films: separate from the gallery, opens the Films page. */}
         {album.has_video_gallery && (
-          <section className="mt-16 w-full px-2 text-center sm:px-4" aria-labelledby="films-heading">
+          <section id="films" className="mt-16 w-full px-2 text-center sm:px-4" aria-labelledby="films-heading">
             <p className="lt-eyebrow">Watch</p>
             <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
             <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
             <div className="mt-8">
-              <FilmsList slug={slug} />
+              <Theme1FilmsGrid slug={slug} />
             </div>
           </section>
         )}
