@@ -7,6 +7,7 @@ import SocialLinks from '../components/SocialLinks';
 import SharedGallery from '../components/Gallery';
 import { Slider } from './ShowcaseLogin';
 import Logo from '../components/Logo';
+import TeaserActions from '../components/TeaserActions';
 import { parseFilm } from '../components/parseFilm';
 import {
   createThemePages, Cover, FilmButton, Link, LoginShell, PasswordForm, scrollToId,
@@ -112,11 +113,11 @@ function Hero({ album, events }) {
   return (
     <section className="t2-hero">
       <Split album={album} media={<div className="t2-frame"><Slider slides={slides} /></div>}>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <button type="button" className="lt-btn" onClick={() => scrollToId('collection')}>
-            View Album <span aria-hidden="true">→</span>
-          </button>
-          <FilmButton album={album} />
+        <div className="mt-8">
+          <TeaserActions
+            onView={() => scrollToId('collection')}
+            onWatch={album.has_video_gallery || filmOf(album).hasFilm ? () => (document.getElementById('films') ? scrollToId('films') : null) : undefined}
+          />
         </div>
       </Split>
     </section>

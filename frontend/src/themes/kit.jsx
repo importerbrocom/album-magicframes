@@ -229,7 +229,15 @@ export function FilmButton({ album, label = 'Watch the Film', className = '' }) 
   if (!hasFilm) return null;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={`lt-film-btn ${className}`}>
+      <button
+        type="button"
+        onClick={() => {
+          const films = document.getElementById('films');
+          if (films) films.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          else setOpen(true);
+        }}
+        className={`lt-film-btn ${className}`}
+      >
         <span className="lt-film-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z" /></svg></span>
         <span>{label}</span>
       </button>
@@ -422,7 +430,7 @@ export function PagedPhotos({ slug, album, filters, pageSize, render, vertical =
 export function FilmsSection({ slug, album }) {
   if (!album?.has_video_gallery) return null;
   return (
-    <section className="lt-films mt-16 w-full px-2 text-center sm:px-4" aria-labelledby="films-heading">
+    <section id="films" className="lt-films mt-16 w-full px-2 text-center sm:px-4" aria-labelledby="films-heading">
       <p className="lt-eyebrow">Watch</p>
       <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
       <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
