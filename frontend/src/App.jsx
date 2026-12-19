@@ -24,6 +24,8 @@ const Profile = lazy(() => import('./admin/Profile'));
 const Staff = lazy(() => import('./admin/Staff'));
 const ForcePasswordChange = lazy(() => import('./admin/ForcePasswordChange'));
 const Landing = lazy(() => import('./pages/Landing'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const LegalPages = lazy(() => import('./admin/LegalPages'));
 
 function Loader() {
   return (
@@ -40,6 +42,10 @@ export default function App() {
         <Suspense fallback={<Loader />}>
           <Routes>
             <Route path="/" element={<Landing />} />
+
+            {/* Public legal pages (text edited in the admin panel) */}
+            <Route path="/privacy" element={<LegalPage page="privacy" />} />
+            <Route path="/terms" element={<LegalPage page="terms" />} />
 
             {/* Public album */}
             <Route path="/album/:slug/login" element={<AlbumLogin />} />
@@ -83,6 +89,14 @@ export default function App() {
                 element={
                   <RequireAuth adminOnly>
                     <Staff />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="legal"
+                element={
+                  <RequireAuth adminOnly>
+                    <LegalPages />
                   </RequireAuth>
                 }
               />
