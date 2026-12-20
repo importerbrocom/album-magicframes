@@ -3,17 +3,17 @@ import { albumService } from '../services/albumService';
 import FilmModal from './FilmModal';
 
 /** Highest-resolution YouTube thumbnail (1280x720), falling back to the API poster. */
-function posterFor(v, fallbackPoster) {
+function posterFor(v) {
   const m = typeof v.src === 'string' && v.src.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([\w-]{11})/);
   if (m) return `https://img.youtube.com/vi/${m[1]}/maxresdefault.jpg`;
-  return v.poster || fallbackPoster || null;
+  return v.poster || null;
 }
 
 /**
  * Theme 1 films grid: numbered cards with a gradient, title and play button.
  * Videos without a thumbnail show the album cover, so every tile is visible.
  */
-export default function Theme1FilmsGrid({ slug, fallbackPoster }) {
+export default function Theme1FilmsGrid({ slug }) {
   const [videos, setVideos] = useState(null);
   const [openSrc, setOpenSrc] = useState(null);
 
@@ -34,7 +34,7 @@ export default function Theme1FilmsGrid({ slug, fallbackPoster }) {
     <>
       <div className="flex flex-wrap justify-center gap-4">
         {videos.map((v, i) => {
-          const poster = posterFor(v, fallbackPoster);
+          const poster = posterFor(v);
           return (
             <button
               key={v.id}
@@ -50,9 +50,6 @@ export default function Theme1FilmsGrid({ slug, fallbackPoster }) {
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  onError={(e) => {
-                    if (fallbackPoster && e.currentTarget.src !== fallbackPoster) e.currentTarget.src = fallbackPoster;
-                  }}
                 />
               ) : null}
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10" />
