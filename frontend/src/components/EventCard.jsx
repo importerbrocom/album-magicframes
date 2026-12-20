@@ -32,9 +32,6 @@ export default function EventCard({ slug, event, index = 0 }) {
           <span className="block text-xs text-white/75">{event.photo_count} photos</span>
         ) : null}
       </span>
-      <span className="pointer-events-none absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-black/30 text-sm text-white backdrop-blur transition group-hover:bg-white group-hover:text-black">
-        ▶
-      </span>
     </Link>
   );
 }
