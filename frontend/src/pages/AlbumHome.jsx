@@ -114,7 +114,7 @@ function ClassicAlbumHome() {
             <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
             <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
             <div className="mt-8">
-              <Theme1FilmsGrid slug={slug} fallbackPoster={album.cover_image_url} />
+              <Theme1FilmsGrid slug={slug} />
             </div>
           </section>
         )}
