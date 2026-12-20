@@ -13,7 +13,19 @@ import { parseFilm } from './parseFilm';
  * YouTube / Vimeo are cross-origin iframes we can't scrub, so they use their
  * own native controls with autoplay.
  */
-export default function HeroFilm({ url, poster }) {
+/** Silent looping background embed for YouTube/Vimeo (no controls or branding). */
+function backgroundEmbed(src) {
+  const yt = src.match(/youtube-nocookie\.com\/embed\/([\w-]{11})/);
+  if (yt) {
+    const id = yt[1];
+    return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
+  }
+  const vm = src.match(/player\.vimeo\.com\/video\/(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}?background=1&autoplay=1&muted=1&loop=1`;
+  return null;
+}
+
+export default function HeroFilm({ url, poster, background = false }) {
   const film = parseFilm(url);
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(true);
@@ -46,7 +58,7 @@ export default function HeroFilm({ url, poster }) {
 
   // --- YouTube / Vimeo: native controls + autoplay (can't custom-scrub) ---
   if (film.kind === 'iframe') {
-    const src = withAutoplay(film.src);
+    const src = (background && backgroundEmbed(film.src)) || withAutoplay(film.src);
     return (
       <div className="absolute inset-0 overflow-hidden">
         <iframe

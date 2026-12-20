@@ -12,7 +12,7 @@ import Logo from '../components/Logo';
 import HeroFilm from '../components/HeroFilm';
 import { parseFilm } from '../components/parseFilm';
 import { heroEyebrow, galleryHeading, formatEventDate } from '../components/albumCopy';
-import FilmsList from '../components/FilmsList';
+import Theme1FilmsGrid from '../components/Theme1FilmsGrid';
 import TeaserActions from '../components/TeaserActions';
 import ThemedPage from '../themes/ThemedPage';
 
@@ -42,7 +42,7 @@ function ClassicAlbumHome() {
           image is shown. The play button / scrubber open the full film with sound. */}
       <section className="hero-stage relative w-full overflow-hidden">
         {hasFilm ? (
-          <HeroFilm url={filmSrc} poster={album.cover_image_url} />
+          <HeroFilm url={filmSrc} poster={album.cover_image_url} background />
         ) : (
           album.cover_image_url && (
             <img src={album.cover_image_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -114,7 +114,7 @@ function ClassicAlbumHome() {
             <h2 id="films-heading" className="font-heading mt-2 text-4xl sm:text-5xl">The Films</h2>
             <p className="mt-3 text-xs uppercase tracking-[0.3em]" style={{ color: 'var(--muted)' }}>Films · Clips · Moments</p>
             <div className="mt-8">
-              <FilmsList slug={slug} />
+              <Theme1FilmsGrid slug={slug} fallbackPoster={album.cover_image_url} />
             </div>
           </section>
         )}

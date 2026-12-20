@@ -1,35 +1,40 @@
 import { Link } from 'react-router-dom';
 import LazyImage from './LazyImage';
-import categoryIcon, { sectionCaption, titleCase } from './categoryIcon';
+import { titleCase } from './categoryIcon';
 import { focusOf } from './coverFocus';
 
-export default function EventCard({ slug, event, index = 0, wide = false }) {
+/**
+ * Event tile in the episode-card style: number, title, photo count and a play
+ * circle over a dark gradient. Used on the Theme 1 album home.
+ */
+export default function EventCard({ slug, event, index = 0 }) {
   return (
     <Link
       to={`/album/${slug}/event/${event.slug}`}
-      className={`event-card group themed-surface relative block overflow-hidden opacity-0 animate-fadeUp ${wide ? 'is-wide' : ''}`}
+      className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-[#14110d] opacity-0 animate-fadeUp"
       style={{ animationDelay: `${index * 70}ms` }}
     >
-      <div className="relative h-full" style={{ background: "var(--surface, #efebe6)" }}>
+      {event.cover_image_url && (
         <LazyImage
           src={event.cover_image_url}
           alt={event.name}
-          aspectRatio={wide ? '24 / 7' : '16 / 7'}
           objectPosition={focusOf(event.cover_focus)}
-          className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105"
         />
-        {/* Left-weighted cinematic shade (reference style) */}
-        <div className="card-shade pointer-events-none absolute inset-0" />
-        <div className="card-copy absolute inset-y-0 left-0 flex flex-col justify-center p-6 text-white">
-          <span className="card-cat-icon" aria-hidden="true">{categoryIcon(event.name)}</span>
-          <h3 className="card-title font-heading leading-none">{titleCase(event.name)}</h3>
-          <p className="card-caption">{sectionCaption(event.name)}</p>
-          <span className="card-view"><span>VIEW</span> <b>›</b></span>
-        </div>
-
-        {/* Gold corner arrow affordance */}
-        <span className="card-arrow" aria-hidden="true">↗</span>
-      </div>
+      )}
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10" />
+      <span className="pointer-events-none absolute left-5 top-4 text-xs tracking-[0.2em] text-white/80">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <span className="pointer-events-none absolute bottom-4 left-5 right-16">
+        <span className="block truncate font-heading text-xl text-white sm:text-2xl">{titleCase(event.name)}</span>
+        {event.photo_count ? (
+          <span className="block text-xs text-white/75">{event.photo_count} photos</span>
+        ) : null}
+      </span>
+      <span className="pointer-events-none absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-black/30 text-sm text-white backdrop-blur transition group-hover:bg-white group-hover:text-black">
+        ▶
+      </span>
     </Link>
   );
 }
