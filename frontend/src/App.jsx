@@ -26,6 +26,7 @@ const ForcePasswordChange = lazy(() => import('./admin/ForcePasswordChange'));
 const Landing = lazy(() => import('./pages/Landing'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const LegalPages = lazy(() => import('./admin/LegalPages'));
+const Enquiries = lazy(() => import('./admin/Enquiries'));
 
 function Loader() {
   return (
@@ -89,6 +90,14 @@ export default function App() {
                 element={
                   <RequireAuth adminOnly>
                     <Staff />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="enquiries"
+                element={
+                  <RequireAuth adminOnly>
+                    <Enquiries />
                   </RequireAuth>
                 }
               />

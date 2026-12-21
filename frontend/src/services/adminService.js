@@ -71,6 +71,8 @@ export const adminService = {
   deleteEnquiry: (id, enquiryId) =>
     api.delete(`/admin/albums/${id}/enquiries/${enquiryId}`).then((r) => r.data),
   comments: (id) => api.get(`/admin/albums/${id}/comments`).then((r) => r.data),
+  enquiries: (params) => api.get('/admin/enquiries', { params }).then((r) => r.data),
+  retryEnquiryCrm: (id) => api.post(`/admin/enquiries/${id}/retry-crm`).then((r) => r.data),
   legalPages: () => api.get('/admin/legal-pages').then((r) => r.data.data),
   updateLegalPage: (page, payload) =>
     api.put(`/admin/legal-pages/${page}`, payload).then((r) => r.data.data),
