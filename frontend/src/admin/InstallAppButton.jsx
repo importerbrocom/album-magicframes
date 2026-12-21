@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
  * iPhone and iPad have no prompt, so the button explains "Add to Home Screen".
  * Hidden once the app is already installed (running standalone).
  */
-export default function InstallAppButton() {
+export default function InstallAppButton({ className = 'mt-4' }) {
   const [prompt, setPrompt] = useState(null);
   const [installed, setInstalled] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
@@ -55,11 +55,11 @@ export default function InstallAppButton() {
   };
 
   return (
-    <div className="mt-4">
+    <div className={className}>
       <button
         type="button"
         onClick={install}
-        className="flex w-full items-center gap-3 rounded-lg border border-black/15 px-3 py-2 text-sm hover:bg-black/5"
+        className="flex items-center gap-3 rounded-lg border border-black/15 px-3 py-2 text-sm hover:bg-black/5"
       >
         <span aria-hidden="true">⤓</span>
         Install app

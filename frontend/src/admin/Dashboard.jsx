@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { adminService } from '../services/adminService';
 import { usePageMeta } from '../hooks/usePageMeta';
+import InstallAppButton from './InstallAppButton';
 
 const Stat = ({ label, value }) => (
   <div className="themed-surface p-5">
@@ -24,7 +25,10 @@ export default function Dashboard() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="font-heading text-3xl font-semibold">Dashboard</h1>
-        <Link to="/admin/albums/create" className="btn-accent !rounded-lg text-sm">+ New Album</Link>
+        <div className="flex flex-col items-end">
+          <InstallAppButton className="mb-3" />
+          <Link to="/admin/albums/create" className="btn-accent !rounded-lg text-sm">+ New Album</Link>
+        </div>
       </div>
 
       <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
