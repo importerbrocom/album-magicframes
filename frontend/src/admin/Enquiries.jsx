@@ -18,16 +18,22 @@ export default function Enquiries() {
   const [page, setPage] = useState(1);
   const [busy, setBusy] = useState(null);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     setRows(null);
     adminService
       .enquiries({ status: status || undefined, q: q || undefined, page })
       .then((r) => {
-        setRows(r.data);
-        setMeta(r.meta);
+        const valid = r && Array.isArray(r.data) && r.meta;
+        setRows(valid ? r.data : []);
+        setMeta(valid ? r.meta : { current_page: 1, last_page: 1, total: 0 });
+        setError(valid ? '' : 'The enquiries list is not available yet. Deploy the latest backend to the server.');
       })
-      .catch(() => setRows([]));
+      .catch(() => {
+        setRows([]);
+        setError('The enquiries list could not be loaded. Check that the latest backend is deployed.');
+      });
   }, [status, q, page]);
 
   const retry = async (id) => {
@@ -48,7 +54,7 @@ export default function Enquiries() {
       <div>
         <h1 className="font-heading text-3xl">Enquiries</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
-          Every enquiry from every album, with the album name, when it was sent, and whether it reached the CRM ({meta.total} total).
+          Every enquiry from every album, with the album name, when it was sent, and whether it reached the CRM ({meta?.total ?? 0} total).
         </p>
       </div>
 
@@ -71,6 +77,7 @@ export default function Enquiries() {
         </select>
       </div>
 
+      {error && <p className="text-sm text-red-600">{error}</p>}
       {message && <p className="text-sm" style={{ color: 'var(--muted)' }}>{message}</p>}
 
       <div className="themed-surface overflow-x-auto">
