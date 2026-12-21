@@ -58,7 +58,8 @@ return [
     // External CRN (CRM) lead-intake integration for album enquiries.
     // Points at the Leads API on https://magic.nokkoo.in (POST /api/leads).
     'crn' => [
-        'endpoint' => env('CRN_ENDPOINT'),            // e.g. https://magic.nokkoo.in/api/leads
+        'endpoint' => env('CRN_ENDPOINT'),            // e.g. https://crm.magicframes.co.in/integrations/website/leads
+        'mode' => env('CRN_MODE', 'leads'),           // 'leads' (generic) or 'website' (CRM website contact-form endpoint)
         'method' => env('CRN_METHOD', 'POST'),
         'as_form' => env('CRN_AS_FORM', false),       // send form-encoded instead of JSON
         'source' => env('CRN_SOURCE', 'website'),     // must match the Leads source enum

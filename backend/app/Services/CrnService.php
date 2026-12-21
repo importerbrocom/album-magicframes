@@ -74,14 +74,28 @@ class CrnService
         }
         $notes = implode("\n\n", $noteParts) ?: null;
 
-        $payload = [
-            $map['name'] => $enquiry->name,
-            $map['phone'] => $enquiry->phone,
-            $map['email'] => $enquiry->email,
-            $map['notes'] => $notes,
-            $map['source'] => $source,
-            $map['event_type'] => $eventType,
-        ];
+        if (config('services.crn.mode') === 'website') {
+            // The CRM's website contact-form endpoint (/integrations/website/leads):
+            // it needs the enquiry id, the message and the album the enquiry came from.
+            $payload = [
+                'enquiry_id' => $enquiry->id,
+                'name' => $enquiry->name,
+                'phone' => $enquiry->phone,
+                'email' => $enquiry->email,
+                'message' => $enquiry->message,
+                'source_page' => $enquiry->album_slug ? 'album:'.$enquiry->album_slug : 'album',
+                'submitted_at' => optional($enquiry->created_at)->toIso8601String(),
+            ];
+        } else {
+            $payload = [
+                $map['name'] => $enquiry->name,
+                $map['phone'] => $enquiry->phone,
+                $map['email'] => $enquiry->email,
+                $map['notes'] => $notes,
+                $map['source'] => $source,
+                $map['event_type'] => $eventType,
+            ];
+        }
 
         $headers = ['Accept' => 'application/json'];
         if ($token = config('services.crn.token')) {
