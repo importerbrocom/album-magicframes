@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
 use App\Http\Controllers\Admin\LegalPageController as AdminLegalPageController;
 use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\Admin\StaffController;
@@ -40,6 +41,12 @@ Route::prefix('admin')->group(function () {
         Route::middleware('admin.only')->group(function () {
             Route::get('settings', [SettingsController::class, 'index']);
             Route::match(['put', 'patch'], 'settings', [SettingsController::class, 'update']);
+        });
+
+        // All enquiries across albums, with CRM status and retry (admin only).
+        Route::middleware('admin.only')->group(function () {
+            Route::get('enquiries', [AdminEnquiryController::class, 'index']);
+            Route::post('enquiries/{enquiry}/retry-crm', [AdminEnquiryController::class, 'retryCrm']);
         });
 
         // Privacy Policy and Terms of Service text (admin only).
