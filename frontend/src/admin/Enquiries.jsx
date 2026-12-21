@@ -36,6 +36,21 @@ export default function Enquiries() {
       });
   }, [status, q, page]);
 
+  const remove = async (r) => {
+    if (!window.confirm(`Delete the enquiry from ${r.name}? This cannot be undone. The CRM lead is not changed.`)) return;
+    setBusy(r.id);
+    setMessage('');
+    try {
+      await adminService.deleteEnquiry(r.id);
+      setRows((list) => (list || []).filter((x) => x.id !== r.id));
+      setMeta((m) => ({ ...m, total: Math.max(0, (m?.total ?? 1) - 1) }));
+    } catch {
+      setMessage('Could not delete the enquiry. Please try again.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const retry = async (id) => {
     setBusy(id);
     setMessage('');
@@ -123,6 +138,14 @@ export default function Enquiries() {
                     <span className={`rounded-full px-2 py-0.5 text-[11px] ${STATUS_CLASS[r.crn_status] || STATUS_CLASS.pending}`}>
                       {STATUS_LABEL[r.crn_status] || r.crn_status}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => remove(r)}
+                      disabled={busy === r.id}
+                      className="mt-2 block text-xs text-red-600 underline disabled:opacity-50"
+                    >
+                      Delete
+                    </button>
                     {r.crn_status !== 'sent' && (
                       <button
                         type="button"
