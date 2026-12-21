@@ -47,6 +47,7 @@ Route::prefix('admin')->group(function () {
         Route::middleware('admin.only')->group(function () {
             Route::get('enquiries', [AdminEnquiryController::class, 'index']);
             Route::post('enquiries/{enquiry}/retry-crm', [AdminEnquiryController::class, 'retryCrm']);
+            Route::delete('enquiries/{enquiry}', [AdminEnquiryController::class, 'destroy']);
         });
 
         // Privacy Policy and Terms of Service text (admin only).

@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import Logo from '../components/Logo';
+import InstallAppButton from './InstallAppButton';
 
 // Nav items. `adminOnly` entries are hidden from staff accounts.
 const NAV = [
@@ -63,6 +64,7 @@ export default function AdminLayout() {
             ))}
           </nav>
           <div className="mt-auto border-t border-black/10 pt-4">
+            <InstallAppButton />
             <p className="truncate text-sm font-medium">{user?.name}</p>
             <p className="truncate text-xs" style={{ color: 'var(--muted)' }}>{user?.email}</p>
             <button onClick={doLogout} className="mt-3 text-sm text-red-600">Logout</button>

@@ -64,6 +64,14 @@ class EnquiryController extends Controller
         ]);
     }
 
+    /** Delete one enquiry. Only the studio's copy is removed; the CRM lead is not touched. */
+    public function destroy(Enquiry $enquiry): JsonResponse
+    {
+        $enquiry->delete();
+
+        return response()->json(['message' => 'Enquiry deleted.']);
+    }
+
     /** Send a failed or pending enquiry to the CRM again. */
     public function retryCrm(Enquiry $enquiry): JsonResponse
     {
