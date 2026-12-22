@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DatabaseBackupController;
 use App\Http\Controllers\Admin\GoogleAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -54,6 +55,9 @@ Route::prefix('admin')->group(function () {
             Route::post('enquiries/{enquiry}/retry-crm', [AdminEnquiryController::class, 'retryCrm']);
             Route::delete('enquiries/{enquiry}', [AdminEnquiryController::class, 'destroy']);
         });
+
+        // Full SQL database export (admin only).
+        Route::middleware('admin.only')->get('database-backup', [DatabaseBackupController::class, 'download']);
 
         // Privacy Policy and Terms of Service text (admin only).
         Route::middleware('admin.only')->group(function () {

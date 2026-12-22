@@ -46,6 +46,31 @@ export const adminService = {
   // --- Studio settings (global social links, admin only) ---
   settings: () => api.get('/admin/settings').then((r) => r.data),
   updateSettings: (payload) => api.put('/admin/settings', payload).then((r) => r.data),
+  // Downloads the SQL database export. Errors come back as blobs, so read the JSON message from them.
+  downloadDatabaseBackup: async () => {
+    try {
+      const r = await api.get('/admin/database-backup', { responseType: 'blob' });
+      const disposition = r.headers['content-disposition'] || '';
+      const named = disposition.match(/filename="?([^";]+)"?/);
+      const filename = named?.[1] || `magicframes-backup-${new Date().toISOString().slice(0, 10)}.sql`;
+      const url = URL.createObjectURL(r.data);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      let message = 'Backup failed.';
+      try {
+        message = JSON.parse(await err.response.data.text()).message || message;
+      } catch {
+        /* keep the generic message */
+      }
+      throw new Error(message);
+    }
+  },
 
   // --- Staff management (admin only) ---
   staff: (params = {}) => api.get('/admin/staff', { params }).then((r) => r.data.data),
