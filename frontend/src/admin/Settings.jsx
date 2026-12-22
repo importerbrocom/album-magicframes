@@ -35,6 +35,8 @@ export default function Settings() {
         </div>
       </div>
 
+      {user?.is_admin && <DatabaseBackupCard />}
+
       {user?.is_admin && <SocialLinksSettings />}
     </div>
   );
@@ -104,5 +106,42 @@ function SocialLinksSettings() {
         {saving ? 'Saving…' : 'Save social links'}
       </button>
     </form>
+  );
+}
+
+function DatabaseBackupCard() {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);
+
+  const download = async () => {
+    setBusy(true);
+    setMsg(null);
+    try {
+      await adminService.downloadDatabaseBackup();
+      setMsg({ ok: true, text: 'Backup downloaded. Store it somewhere safe: it contains user password hashes.' });
+    } catch (err) {
+      setMsg({ ok: false, text: err.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="themed-surface p-6">
+      <div className="mb-3 text-3xl" aria-hidden="true">💾</div>
+      <h2 className="font-heading mb-1 text-xl">Database Backup</h2>
+      <p className="mb-4 text-sm" style={{ color: 'var(--muted)' }}>Export a backup of your database.</p>
+      <button
+        type="button"
+        onClick={download}
+        disabled={busy}
+        className="rounded-lg border border-black/15 px-4 py-2 text-sm disabled:opacity-50"
+      >
+        {busy ? 'Preparing backup…' : 'Download backup (.sql)'}
+      </button>
+      {msg && (
+        <p className={`mt-3 text-sm ${msg.ok ? 'text-green-700' : 'text-red-600'}`}>{msg.text}</p>
+      )}
+    </div>
   );
 }
