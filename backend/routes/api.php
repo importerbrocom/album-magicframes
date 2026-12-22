@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AlbumController;
+use App\Http\Controllers\Admin\AlbumCoverController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DatabaseBackupController;
 use App\Http\Controllers\Admin\GoogleAuthController;
@@ -93,6 +94,11 @@ Route::prefix('admin')->group(function () {
         Route::get('albums/{album}/sections', [AlbumController::class, 'sections']);
         Route::match(['put', 'patch'], 'albums/{album}/sections/order', [AlbumController::class, 'updateSectionsOrder']);
         Route::match(['put', 'patch'], 'albums/{album}/sections/{event}', [AlbumController::class, 'updateSection']);
+        // Album cover: upload a file, import from a link, or remove it.
+        Route::post('albums/{album}/cover', [AlbumCoverController::class, 'upload']);
+        Route::post('albums/{album}/cover/import', [AlbumCoverController::class, 'import']);
+        Route::delete('albums/{album}/cover', [AlbumCoverController::class, 'remove']);
+
         Route::post('albums/{album}/sections/{event}/cover', [AlbumController::class, 'uploadSectionCover']);
         Route::delete('albums/{album}/sections/{event}/cover', [AlbumController::class, 'deleteSectionCover']);
         Route::get('albums/{album}/gallery-videos', [AlbumController::class, 'galleryVideos']);
@@ -136,6 +142,9 @@ Route::prefix('public')->group(function () {
         ->name('public.albums.film')->middleware('throttle:300,1');
     Route::get('albums/{slug}/events/{event}/film', [FilmController::class, 'eventFilm'])
         ->name('public.events.film')->middleware('throttle:300,1');
+    Route::get('albums/{slug}/cover', [ImageController::class, 'albumCover'])
+        ->name('public.albums.cover')->middleware('throttle:600,1');
+
     Route::get('albums/{slug}/events/{event}/cover', [ImageController::class, 'sectionCover'])
         ->name('public.events.cover')->middleware('throttle:600,1');
     Route::get('albums/{slug}/events/{event}/upload-cover', [ImageController::class, 'sectionUploadCover'])

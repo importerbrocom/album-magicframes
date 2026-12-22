@@ -87,6 +87,16 @@ export const adminService = {
   album: (id) => api.get(`/admin/albums/${id}`).then((r) => r.data.data),
   createAlbum: (payload) => api.post('/admin/albums', payload).then((r) => r.data),
   updateAlbum: (id, payload) => api.put(`/admin/albums/${id}`, payload).then((r) => r.data.data),
+  // Album cover: upload a file, import from a Drive or https link, or remove it. Each returns the updated album.
+  uploadAlbumCover: (id, file) => {
+    const form = new FormData();
+    form.append('cover', file);
+    return api
+      .post(`/admin/albums/${id}/cover`, form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((r) => r.data.data);
+  },
+  importAlbumCover: (id, url) => api.post(`/admin/albums/${id}/cover/import`, { url }).then((r) => r.data.data),
+  removeAlbumCover: (id) => api.delete(`/admin/albums/${id}/cover`).then((r) => r.data.data),
   deleteAlbum: (id) => api.delete(`/admin/albums/${id}`).then((r) => r.data),
   sync: (id) => api.post(`/admin/albums/${id}/sync`).then((r) => r.data),
   syncStatus: (id) => api.get(`/admin/albums/${id}/sync-status`).then((r) => r.data),

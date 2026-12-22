@@ -286,6 +286,39 @@ class Album extends Model
         return $this->cover_image_url;
     }
 
+    /**
+     * The cover image shown for this album, in this order:
+     *   1. an uploaded (or imported) cover file,
+     *   2. a linked image URL,
+     *   3. the first available gallery photo, so an album never has an empty tile.
+     *
+     * @return array{url: ?string, source: ?string} source is upload | link | gallery | null
+     */
+    public function coverImage(): array
+    {
+        if ($this->cover_upload_path) {
+            return [
+                'url' => route('public.albums.cover', ['slug' => $this->slug, 'v' => $this->updated_at?->timestamp], false),
+                'source' => 'upload',
+            ];
+        }
+
+        if ($this->cover_image_url) {
+            return ['url' => $this->cover_image_url, 'source' => 'link'];
+        }
+
+        $photoId = $this->photos()->where('is_available', true)->orderBy('id')->value('id');
+
+        if ($photoId) {
+            return [
+                'url' => route('public.photos.preview', ['slug' => $this->slug, 'id' => $photoId], false),
+                'source' => 'gallery',
+            ];
+        }
+
+        return ['url' => null, 'source' => null];
+    }
+
     public function isExpired(): bool
     {
         return $this->expires_at !== null && $this->expires_at->isPast();

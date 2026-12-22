@@ -155,6 +155,21 @@ class ImageController extends Controller
         return $this->imageResponse($body, $contentType, 60 * 60 * 24 * 3);
     }
 
+    /** The uploaded album cover (JPEG on the private disk). 404 when no file was uploaded. */
+    public function albumCover(string $slug): Response
+    {
+        $album = Album::where('slug', $slug)->first();
+        abort_if(! $album || ! $album->isAccessible() || ! $album->cover_upload_path, 404);
+
+        try {
+            $body = \Illuminate\Support\Facades\Storage::disk(\App\Services\AlbumCoverService::DISK)->get($album->cover_upload_path);
+        } catch (\Throwable) {
+            abort(404);
+        }
+
+        return $this->imageResponse($body, 'image/jpeg', 86400);
+    }
+
     private function serve(GoogleDriveService $drive, string $slug, int $id, int $size, string $kind, int $ttl): Response
     {
         $album = Album::where('slug', $slug)->first();
