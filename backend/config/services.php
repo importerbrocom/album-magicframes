@@ -47,6 +47,15 @@ return [
         'demo_mode' => env('DRIVE_DEMO_MODE', false),
     ],
 
+    // "Continue with Google" for the admin/staff login. Uses only the
+    // openid/email/profile scopes. The Google account email must match an
+    // existing active user; no accounts are created automatically.
+    'google_login' => [
+        'client_id' => env('GOOGLE_LOGIN_CLIENT_ID', env('GOOGLE_CLIENT_ID')),
+        'client_secret' => env('GOOGLE_LOGIN_CLIENT_SECRET', env('GOOGLE_CLIENT_SECRET')),
+        'redirect_uri' => env('GOOGLE_LOGIN_REDIRECT_URI'),
+    ],
+
     'album' => [
         'public_base_url' => env('ALBUM_PUBLIC_BASE_URL', env('FRONTEND_URL', 'http://localhost:5173')),
         'token_secret' => env('ALBUM_TOKEN_SECRET'),

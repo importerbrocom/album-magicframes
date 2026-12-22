@@ -1,11 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import Logo from '../components/Logo';
+import api from '../services/api';
+import { adminService } from '../services/adminService';
+
+const GOOGLE_ERRORS = {
+  cancelled: 'Google sign-in was cancelled.',
+  not_authorized: 'This Google account does not have admin access. Ask an administrator to add your email.',
+  unverified: 'Your Google email address is not verified.',
+  suspended: 'This account has been suspended. Please contact your administrator.',
+  invalid_state: 'Google sign-in expired. Please try again.',
+  google_error: 'Google sign-in failed. Please try again.',
+};
 
 export default function AdminLogin() {
-  const { login } = useAuth();
+  const { login, setUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState('');
@@ -16,6 +27,45 @@ export default function AdminLogin() {
   const [submitting, setSubmitting] = useState(false);
 
   usePageMeta({ title: 'Sign in | Magic Frames' });
+
+  const goToDashboard = () =>
+    navigate(location.state?.from?.pathname || '/admin/dashboard', { replace: true });
+
+  // Runs after the Google callback. The server sends the Sanctum token in the
+  // URL fragment (#token=...), and failures in ?google_error=...
+  useEffect(() => {
+    const reason = new URLSearchParams(location.search).get('google_error');
+    if (reason) {
+      setError(GOOGLE_ERRORS[reason] || GOOGLE_ERRORS.google_error);
+      window.history.replaceState(null, '', location.pathname);
+    }
+
+    const token = new URLSearchParams(location.hash.slice(1)).get('token');
+    if (!token) return;
+
+    // Remove the token from the address bar and history right away.
+    window.history.replaceState(null, '', location.pathname);
+    localStorage.setItem('mf_admin_token', token);
+    setSubmitting(true);
+    adminService
+      .me()
+      .then((user) => {
+        localStorage.setItem('mf_admin_user', JSON.stringify(user));
+        setUser(user);
+        goToDashboard();
+      })
+      .catch(() => {
+        localStorage.removeItem('mf_admin_token');
+        setError(GOOGLE_ERRORS.google_error);
+      })
+      .finally(() => setSubmitting(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const startGoogleLogin = () => {
+    // Full-page redirect: the backend sends the browser to Google and back.
+    window.location.href = `${api.defaults.baseURL}/admin/auth/google/redirect`;
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -114,7 +164,8 @@ export default function AdminLogin() {
 
           <button
             type="button"
-            onClick={() => setError('Google sign-in is not configured yet.')}
+            onClick={startGoogleLogin}
+            disabled={submitting}
             className="flex w-full items-center justify-center gap-2 rounded-md border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
             <GoogleG /> Continue with Google

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\GoogleAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
@@ -26,6 +27,10 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('admin')->group(function () {
     // Public auth endpoint, rate limited to resist brute force.
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+
+    // "Continue with Google" sign-in (browser redirects, see GoogleAuthController).
+    Route::get('auth/google/redirect', [GoogleAuthController::class, 'redirect'])->middleware('throttle:20,1');
+    Route::get('auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:20,1');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('me', [AuthController::class, 'me']);
