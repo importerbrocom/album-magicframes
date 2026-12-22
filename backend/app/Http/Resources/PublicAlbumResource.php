@@ -21,7 +21,7 @@ class PublicAlbumResource extends JsonResource
             'event_date' => $this->event_date?->toDateString(),
             'description' => $this->description,
             'tagline' => $this->tagline,
-            'cover_image_url' => $this->cover_image_url,
+            'cover_image_url' => $this->coverImage()['url'],
             'film_url' => $this->film_url,
             'film_src' => $this->filmSrc(),
             'has_video_gallery' => $this->hasVideoGallery(),

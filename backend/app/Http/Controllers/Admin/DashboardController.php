@@ -27,7 +27,7 @@ class DashboardController extends Controller
                 'sync_status' => $a->sync_status,
                 'photo_count' => $a->photo_count,
                 'event_count' => $a->event_count,
-                'cover_image_url' => $a->cover_image_url,
+                'cover_image_url' => $a->coverImage()['url'],
                 'last_synced_at' => $a->last_synced_at,
             ]);
 

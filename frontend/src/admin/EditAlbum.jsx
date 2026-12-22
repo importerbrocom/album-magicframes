@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import AlbumCoverPanel from './AlbumCoverPanel';
 import { useNavigate, useParams } from 'react-router-dom';
 import { adminService } from '../services/adminService';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -8,6 +9,7 @@ export default function EditAlbum() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [form, setForm] = useState(null);
+  const [albumInfo, setAlbumInfo] = useState(null);
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState({});
   const [currentPassword, setCurrentPassword] = useState(null);
@@ -28,6 +30,7 @@ export default function EditAlbum() {
 
   useEffect(() => {
     adminService.album(id).then((a) => {
+      setAlbumInfo(a);
       setCurrentPassword(a.current_password || null);
       setForm({
         client_name: a.client_name || '',
@@ -37,7 +40,6 @@ export default function EditAlbum() {
         password: '',
         description: a.description || '',
         tagline: a.tagline || '',
-        cover_image_url: a.cover_image_url || '',
         film_url: a.film_url || '',
         video_gallery_url: a.video_gallery_url || '',
         theme: 'akhila', // fixed theme — no picker
@@ -165,9 +167,10 @@ export default function EditAlbum() {
           </div>
         </div>
 
+        {albumInfo && <AlbumCoverPanel album={albumInfo} onChange={setAlbumInfo} />}
+
         {[
           ['tagline', 'Tagline'],
-          ['cover_image_url', 'Cover Image URL'],
           ['google_review_url', 'Google Review Link (optional)'],
         ].map(([k, label]) => (
           <div key={k}>

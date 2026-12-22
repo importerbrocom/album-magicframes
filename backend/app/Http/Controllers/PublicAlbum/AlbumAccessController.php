@@ -48,7 +48,7 @@ class AlbumAccessController extends Controller
             'event_date' => $album->event_date?->toDateString(),
             'tagline' => $album->tagline,
             'description' => $album->description,
-            'cover_image_url' => $album->cover_image_url,
+            'cover_image_url' => $album->coverImage()['url'],
             'film_url' => $album->film_url,
             'film_src' => $album->filmSrc(),
             'theme' => $album->theme,

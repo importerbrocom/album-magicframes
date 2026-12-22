@@ -428,10 +428,13 @@ class SyncAlbumFromGoogleDrive implements ShouldQueue
             || str_contains($current, 'drive.google.com/open')
             || str_contains($current, '/view');
 
-        if ($looksBad || $album->drive_auth_mode !== 'demo') {
-            $album->cover_image_url = $this->coverUrl($album, $coverPhoto, 'preview');
-            $album->cover_photo_id = $coverPhoto?->id;
+        // A sync never writes a gallery URL here. Albums without a cover fall back
+        // to a gallery photo when read (Album::coverImage), so an uploaded or linked
+        // cover is kept across syncs.
+        if ($looksBad) {
+            $album->cover_image_url = null;
         }
+        $album->cover_photo_id = $coverPhoto?->id;
 
         $album->save();
     }

@@ -67,7 +67,7 @@ class EventCoverService
     }
 
     /** Decode, orient, scale and re-encode the image as JPEG bytes. */
-    private function normalise(string $path): string
+    public function normalise(string $path): string
     {
         $raw = file_get_contents($path);
         $img = $raw === false ? false : @imagecreatefromstring($raw);

@@ -34,7 +34,6 @@ export default function CreateAlbum() {
     password: '',
     description: '',
     tagline: '',
-    cover_image_url: '',
     film_url: '',
     video_gallery_url: '',
     theme: 'akhila', // fixed theme — no picker
@@ -187,9 +186,9 @@ export default function CreateAlbum() {
         <Field label="Description" error={err('description')}>
           <textarea value={form.description} onChange={set('description')} rows={2} className="inp" />
         </Field>
-        <Field label="Cover Image URL (optional)" error={err('cover_image_url')}>
-          <input value={form.cover_image_url} onChange={set('cover_image_url')} placeholder="https://…" className="inp" />
-        </Field>
+        <p className="text-sm" style={{ color: 'var(--muted)' }}>
+          The album cover (upload, Drive link or image link) is added from Edit Album after you save.
+        </p>
 
         <Field label="Album Viewing Theme" error={err('layout_theme')}>
           <LayoutThemePicker value={form.layout_theme} onChange={(v) => setForm((f) => ({ ...f, layout_theme: v }))} />
