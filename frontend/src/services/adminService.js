@@ -46,6 +46,15 @@ export const adminService = {
   // --- Studio settings (global social links, admin only) ---
   settings: () => api.get('/admin/settings').then((r) => r.data),
   updateSettings: (payload) => api.put('/admin/settings', payload).then((r) => r.data),
+  // Replaces database contents with an uploaded SQL backup. The server requires confirm === 'RESTORE'.
+  restoreDatabaseBackup: (file) => {
+    const form = new FormData();
+    form.append('backup', file);
+    form.append('confirm', 'RESTORE');
+    return api
+      .post('/admin/database-backup/restore', form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((r) => r.data);
+  },
   // Downloads the SQL database export. Errors come back as blobs, so read the JSON message from them.
   downloadDatabaseBackup: async () => {
     try {
