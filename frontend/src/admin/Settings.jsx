@@ -112,12 +112,16 @@ function SocialLinksSettings() {
 function DatabaseBackupCard() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
+  const [file, setFile] = useState(null);
+  const [downloaded, setDownloaded] = useState(false);
+  const [confirmText, setConfirmText] = useState('');
 
   const download = async () => {
     setBusy(true);
     setMsg(null);
     try {
       await adminService.downloadDatabaseBackup();
+      setDownloaded(true);
       setMsg({ ok: true, text: 'Backup downloaded. Store it somewhere safe: it contains user password hashes.' });
     } catch (err) {
       setMsg({ ok: false, text: err.message });
@@ -125,6 +129,25 @@ function DatabaseBackupCard() {
       setBusy(false);
     }
   };
+
+  const restore = async () => {
+    if (!file || !downloaded || confirmText !== 'RESTORE') return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await adminService.restoreDatabaseBackup(file);
+      setMsg({ ok: true, text: r.message || 'Backup imported.' });
+      setFile(null);
+      setConfirmText('');
+      setDownloaded(false);
+    } catch (err) {
+      setMsg({ ok: false, text: err.response?.data?.message || 'Import failed.' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const canRestore = !!file && downloaded && confirmText === 'RESTORE' && !busy;
 
   return (
     <div className="themed-surface p-6">
@@ -137,8 +160,44 @@ function DatabaseBackupCard() {
         disabled={busy}
         className="rounded-lg border border-black/15 px-4 py-2 text-sm disabled:opacity-50"
       >
-        {busy ? 'Preparing backup…' : 'Download backup (.sql)'}
+        {busy && !file ? 'Preparing backup…' : 'Download backup (.sql)'}
       </button>
+
+      <div className="mt-6 space-y-3 border-t border-black/10 pt-5">
+        <h3 className="font-medium">Import a backup</h3>
+        <p className="text-xs" style={{ color: 'var(--muted)' }}>
+          This replaces the current data with the contents of the file. Tables missing from the file are left as they are.
+          Download a current backup first. Files must be .sql up to 200 MB.
+        </p>
+        <input
+          type="file"
+          accept=".sql,application/sql,text/plain"
+          onChange={(e) => setFile(e.target.files?.[0] || null)}
+          disabled={busy}
+          className="text-sm"
+        />
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={downloaded} onChange={(e) => setDownloaded(e.target.checked)} />
+          I have downloaded a current backup
+        </label>
+        <label className="block text-sm">
+          Type <strong>RESTORE</strong> to confirm
+          <input
+            value={confirmText}
+            onChange={(e) => setConfirmText(e.target.value)}
+            className="mt-1 w-full max-w-xs rounded-lg border border-black/15 bg-white/60 px-3 py-2 text-sm outline-none focus:border-black/40"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={restore}
+          disabled={!canRestore}
+          className="rounded-lg bg-red-600 px-4 py-2 text-sm text-white disabled:opacity-40"
+        >
+          {busy && file ? 'Importing…' : 'Import backup and replace data'}
+        </button>
+      </div>
+
       {msg && (
         <p className={`mt-3 text-sm ${msg.ok ? 'text-green-700' : 'text-red-600'}`}>{msg.text}</p>
       )}

@@ -59,6 +59,7 @@ Route::prefix('admin')->group(function () {
 
         // Full SQL database export (admin only).
         Route::middleware('admin.only')->get('database-backup', [DatabaseBackupController::class, 'download']);
+        Route::middleware('admin.only')->post('database-backup/restore', [DatabaseBackupController::class, 'restore']);
 
         // Privacy Policy and Terms of Service text (admin only).
         Route::middleware('admin.only')->group(function () {

@@ -75,6 +75,42 @@ class DatabaseBackupService
         }
     }
 
+    /**
+     * Run a SQL backup file against the current database. This replaces the data
+     * the file has tables for. The file may only contain table and row statements:
+     * anything that switches database, creates or changes users, grants rights or
+     * reads or writes server files is rejected before any statement runs.
+     *
+     * @throws \RuntimeException when the file is not an acceptable backup.
+     */
+    public function restoreFrom(string $path): void
+    {
+        $connection = DB::connection();
+
+        if ($connection->getDriverName() !== 'mysql') {
+            throw new \RuntimeException('Database restore is only available on MySQL.');
+        }
+
+        $sql = file_get_contents($path);
+
+        if ($sql === false || trim($sql) === '') {
+            throw new \RuntimeException('The backup file is empty.');
+        }
+
+        if (! preg_match('/\b(INSERT\s+INTO|CREATE\s+TABLE)\b/i', $sql)) {
+            throw new \RuntimeException('This file does not look like a database backup.');
+        }
+
+        // Statements that leave this database or touch accounts, rights or server files.
+        $forbidden = '/^\s*(USE|CREATE\s+DATABASE|DROP\s+DATABASE|ALTER\s+DATABASE|CREATE\s+USER|DROP\s+USER|ALTER\s+USER|RENAME\s+USER|GRANT|REVOKE|SET\s+PASSWORD|SOURCE|SYSTEM|LOAD\s+DATA|SELECT\s+.*\bINTO\s+(OUTFILE|DUMPFILE)|INSTALL\s+PLUGIN|UNINSTALL\s+PLUGIN|CREATE\s+TRIGGER|CREATE\s+DEFINER|CREATE\s+EVENT)\b/im';
+
+        if (preg_match($forbidden, $sql, $m)) {
+            throw new \RuntimeException('The file contains a statement that is not allowed in a backup ('.trim($m[1]).').');
+        }
+
+        $connection->unprepared($sql);
+    }
+
     /** @return list<string> */
     private function tableNames(): array
     {
