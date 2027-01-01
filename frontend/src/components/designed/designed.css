@@ -1,0 +1,92 @@
+/* Scoped styles for designed albums. Every rule starts with .mf-designed so the
+   existing site CSS and themes are not affected. */
+.mf-designed { background: var(--dz-bg); color: var(--dz-text); min-height: 100%; font-family: var(--dz-body-font); }
+.mf-designed__cover { position: relative; min-height: 70vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.mf-designed__cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mf-designed__cover-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.25), rgba(0,0,0,.55)); }
+.mf-designed__cover-text { position: relative; text-align: var(--dz-align); padding: 2rem 1.5rem; max-width: 42rem; }
+.mf-designed__names { font-family: var(--dz-names-font); font-size: var(--dz-names-size); color: var(--dz-names); line-height: 1.1; margin: 0; }
+.mf-designed__title { font-family: var(--dz-body-font); font-size: var(--dz-body-size); margin: .75rem 0 0; color: var(--dz-text); letter-spacing: .04em; }
+.mf-designed__rule { display: block; width: 4rem; height: 1px; background: var(--dz-accent); margin: 1rem auto; }
+.mf-designed--modern .mf-designed__title { text-transform: uppercase; font-size: calc(var(--dz-body-size) * .8); letter-spacing: .25em; }
+.mf-designed--classic .mf-designed__rule { height: 2px; }
+
+/* Side by side: photo on one half, text on the other. Stacks on mobile. */
+.mf-designed--side .mf-designed__cover { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
+.mf-designed--side .mf-designed__cover-img { position: relative; grid-column: 1; height: 100%; min-height: 60vh; }
+.mf-designed--side .mf-designed__cover-shade { display: none; }
+.mf-designed--side .mf-designed__cover-text { grid-column: 2; }
+@media (max-width: 767px) {
+  .mf-designed--side .mf-designed__cover { grid-template-columns: 1fr; }
+  .mf-designed--side .mf-designed__cover-img { min-height: 50vh; }
+}
+
+/* Centred: text over a framed photo. */
+.mf-designed--centered .mf-designed__cover-img { inset: 12%; width: 76%; height: 76%; border-radius: var(--dz-radius); }
+
+.mf-designed__gallery { padding: 3rem 1rem; }
+.mf-designed__heading { font-family: var(--dz-names-font); font-size: calc(var(--dz-names-size) * .6); text-align: center; color: var(--dz-names); margin: 0 0 2rem; }
+
+.mf-designed__grid { display: grid; gap: var(--dz-gap); grid-template-columns: repeat(var(--dz-cols-m), minmax(0, 1fr)); }
+@media (min-width: 768px) {
+  .mf-designed__grid { grid-template-columns: repeat(var(--dz-cols-d), minmax(0, 1fr)); }
+}
+.mf-designed__tile { display: block; position: relative; overflow: hidden; border-radius: var(--dz-radius); color: inherit; text-decoration: none; }
+.mf-designed__tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mf-designed__tile-label { position: absolute; left: 0; right: 0; bottom: 0; padding: .6rem .8rem; background: linear-gradient(transparent, rgba(0,0,0,.7)); color: #fff; font-size: .9rem; }
+
+/* Masonry keeps each photo's own proportions. */
+.mf-designed__grid--masonry { display: block; column-count: var(--dz-cols-m); column-gap: var(--dz-gap); }
+@media (min-width: 768px) { .mf-designed__grid--masonry { column-count: var(--dz-cols-d); } }
+.mf-designed__grid--masonry .mf-designed__tile { break-inside: avoid; margin-bottom: var(--dz-gap); display: block; }
+.mf-designed__grid--masonry .mf-designed__tile img { height: auto; }
+
+/* Clean: uniform squares. */
+.mf-designed__grid--clean .mf-designed__tile { aspect-ratio: 1 / 1; }
+
+/* Large: bigger tiles, at most two per row. */
+.mf-designed__grid--large { grid-template-columns: repeat(var(--dz-large-m), minmax(0, 1fr)); }
+@media (min-width: 768px) { .mf-designed__grid--large { grid-template-columns: repeat(var(--dz-large-d), minmax(0, 1fr)); } }
+.mf-designed__grid--large .mf-designed__tile { aspect-ratio: 4 / 3; }
+
+/* Customise: the chosen spacing and radius on 3:2 tiles. */
+.mf-designed__grid--custom .mf-designed__tile { aspect-ratio: 3 / 2; }
+
+/* Preview frame: mobile preview renders the mobile column count. */
+.mf-designed--preview-mobile { max-width: 390px; margin: 0 auto; }
+.mf-designed--preview-mobile .mf-designed__grid { grid-template-columns: repeat(var(--dz-cols-m), minmax(0, 1fr)); }
+.mf-designed--preview-mobile .mf-designed__grid--masonry { column-count: var(--dz-cols-m); }
+.mf-designed--preview-mobile .mf-designed__grid--large { grid-template-columns: repeat(var(--dz-large-m), minmax(0, 1fr)); }
+.mf-designed--preview-mobile .mf-designed__cover { min-height: 60vh; }
+.mf-designed--preview-mobile.mf-designed--side .mf-designed__cover { grid-template-columns: 1fr; }
+
+/* ---- Frames (applied to each photo tile) ---- */
+.mf-designed__tile--frame-classic { border: 6px solid var(--dz-frame); }
+.mf-designed__tile--frame-elegant { border: 2px solid var(--dz-frame); box-shadow: 0 0 0 6px var(--dz-bg), 0 0 0 7px var(--dz-frame); }
+.mf-designed__tile--frame-minimal { outline: 1px solid var(--dz-frame); outline-offset: 6px; }
+.mf-designed__tile--frame-decorative { outline: 2px dashed var(--dz-frame); outline-offset: 8px; box-shadow: 0 10px 20px rgba(0,0,0,.3); }
+
+/* ---- Watermark (visual overlay on the page only; downloads are unchanged) ---- */
+.mf-designed__wm { position: absolute; padding: .2rem .5rem; color: #fff; font-size: .75rem; letter-spacing: .08em; text-shadow: 0 1px 3px rgba(0,0,0,.6); pointer-events: none; }
+.mf-designed__wm--bottom-right { right: .5rem; bottom: .5rem; }
+.mf-designed__wm--bottom-left { left: .5rem; bottom: .5rem; }
+.mf-designed__wm--center { left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-size: 1rem; }
+
+/* ---- Highlights ---- */
+.mf-designed__highlights { padding: 2rem 1rem 0; }
+.mf-designed__highlights .mf-designed__grid { max-width: 72rem; margin: 0 auto; }
+
+/* ---- Love Story ---- */
+.mf-designed__love { display: grid; gap: 2rem; align-items: center; max-width: 64rem; margin: 0 auto; padding: 3rem 1.5rem; }
+.mf-designed__love-photo { width: 100%; border-radius: var(--dz-radius); object-fit: cover; aspect-ratio: 4 / 5; }
+.mf-designed__love-title { font-family: var(--dz-names-font); font-size: calc(var(--dz-names-size) * .6); color: var(--dz-love-color); margin: 0 0 1rem; }
+.mf-designed__love-text { font-family: var(--dz-body-font); font-size: var(--dz-body-size); color: var(--dz-love-color); line-height: 1.6; white-space: pre-line; margin: 0; }
+@media (min-width: 768px) { .mf-designed__love { grid-template-columns: 1fr 1fr; } }
+
+/* ---- Cover actions ---- */
+.mf-designed__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.5rem; }
+.mf-designed__btn { border: 1px solid var(--dz-accent); color: var(--dz-text); background: transparent; padding: .55rem 1.1rem; border-radius: var(--dz-radius); font: inherit; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+.mf-designed__btn--solid { background: var(--dz-accent); color: var(--dz-bg); }
+
+/* Mobile preview frame */
+.mf-designed--preview-mobile .mf-designed__love { grid-template-columns: 1fr; }

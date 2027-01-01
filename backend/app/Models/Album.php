@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Album extends Model
 {
@@ -284,6 +285,66 @@ class Album extends Model
         }
 
         return $this->cover_image_url;
+    }
+
+    public function design(): HasOne
+    {
+        return $this->hasOne(AlbumDesign::class);
+    }
+
+    /**
+     * Published design for guests, or null. Null means the album keeps its
+     * current theme: no design row, nothing published, or the "default" template.
+     * Photo ids in the design are resolved to image URLs here.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function publishedDesign(): ?array
+    {
+        $published = $this->design?->published;
+
+        if (! is_array($published) || ($published['template'] ?? 'default') === 'default') {
+            return null;
+        }
+
+        // Designs published before a section existed lack its keys. Fill them from the defaults.
+        $published = array_replace_recursive(\App\Support\DesignSettings::defaults(), $published);
+
+        $highlightIds = array_map('intval', $published['highlights']['photo_ids'] ?? []);
+        $loveId = $published['love_story']['photo_id'] ?? null;
+        $ids = array_values(array_unique(array_filter([...$highlightIds, $loveId !== null ? (int) $loveId : null])));
+
+        $photos = $ids === []
+            ? collect()
+            : $this->photos()->where('is_available', true)->whereIn('id', $ids)->get()->keyBy('id');
+
+        $published['highlights'] = [
+            'items' => collect($highlightIds)
+                ->map(fn ($id) => $photos->get($id))
+                ->filter()
+                ->map(fn (Photo $p) => [
+                    'id' => $p->id,
+                    'thumb' => $this->photoUrl($p, 'thumb'),
+                    'preview' => $this->photoUrl($p, 'preview'),
+                ])
+                ->values()
+                ->all(),
+        ];
+
+        $lovePhoto = $loveId !== null ? $photos->get((int) $loveId) : null;
+        $published['love_story']['photo_url'] = $lovePhoto ? $this->photoUrl($lovePhoto, 'preview') : null;
+
+        return $published;
+    }
+
+    /** Image URL for a photo: stored public URLs for demo albums, the image proxy otherwise. */
+    public function photoUrl(Photo $photo, string $kind): string
+    {
+        if ($this->drive_auth_mode === 'demo') {
+            return (string) ($kind === 'thumb' ? $photo->thumbnail_url : $photo->preview_url);
+        }
+
+        return route("public.photos.{$kind}", ['slug' => $this->slug, 'id' => $photo->id], false);
     }
 
     /**

@@ -19,6 +19,7 @@ const CreateAlbum = lazy(() => import('./admin/CreateAlbum'));
 const AlbumDetail = lazy(() => import('./admin/AlbumDetail'));
 const EditAlbum = lazy(() => import('./admin/EditAlbum'));
 const Analytics = lazy(() => import('./admin/Analytics'));
+const AlbumDesigner = lazy(() => import('./admin/designer/AlbumDesigner'));
 const Settings = lazy(() => import('./admin/Settings'));
 const Profile = lazy(() => import('./admin/Profile'));
 const Staff = lazy(() => import('./admin/Staff'));
@@ -82,6 +83,7 @@ export default function App() {
               <Route path="albums/:id" element={<AlbumDetail />} />
               <Route path="albums/:id/edit" element={<EditAlbum />} />
               <Route path="albums/:id/analytics" element={<Analytics />} />
+              <Route path="albums/:id/design" element={<AlbumDesigner />} />
 
               <Route path="profile" element={<Profile />} />
               {/* Staff management — admin only */}

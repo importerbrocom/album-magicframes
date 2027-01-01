@@ -134,6 +134,7 @@ export default function AlbumDetail() {
               <a href={album.public_url} target="_blank" rel="noreferrer" className="btn-accent !rounded-lg text-sm">View Album</a>
               <button onClick={triggerSync} disabled={isSyncing} className="rounded-lg border border-black/15 px-4 py-2 text-sm disabled:opacity-50">Sync Now</button>
               <Link to={`/admin/albums/${id}/edit`} className="rounded-lg border border-black/15 px-4 py-2 text-sm">Edit</Link>
+              <Link to={`/admin/albums/${id}/design`} className="rounded-lg border border-black/15 px-4 py-2 text-sm">Customize Design</Link>
               <button onClick={toggleStatus} className="rounded-lg border border-black/15 px-4 py-2 text-sm">
                 {album.status === 'active' ? 'Disable' : 'Enable'}
               </button>
