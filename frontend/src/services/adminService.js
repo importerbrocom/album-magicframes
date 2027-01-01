@@ -98,6 +98,7 @@ export const adminService = {
   updateAlbum: (id, payload) => api.put(`/admin/albums/${id}`, payload).then((r) => r.data.data),
   // Album design (admin only). Returns { draft, published, has_previous, published_at }.
   getAlbumDesign: (id) => api.get(`/admin/albums/${id}/design`).then((r) => r.data.data),
+  designPhotos: (id) => api.get(`/admin/albums/${id}/design/photos`).then((r) => r.data.data),
   saveAlbumDesign: (id, draft) => api.put(`/admin/albums/${id}/design`, draft).then((r) => r.data.data),
   publishAlbumDesign: (id) => api.post(`/admin/albums/${id}/design/publish`).then((r) => r.data.data),
   restoreAlbumDesign: (id) => api.post(`/admin/albums/${id}/design/restore`).then((r) => r.data.data),

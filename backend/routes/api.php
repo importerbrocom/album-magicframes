@@ -102,6 +102,7 @@ Route::prefix('admin')->group(function () {
             Route::put('albums/{album}/design', [AlbumDesignController::class, 'saveDraft']);
             Route::post('albums/{album}/design/publish', [AlbumDesignController::class, 'publish']);
             Route::post('albums/{album}/design/restore', [AlbumDesignController::class, 'restore']);
+            Route::get('albums/{album}/design/photos', [AlbumDesignController::class, 'photos']);
         });
 
         // Album cover: upload a file, import from a link, or remove it.

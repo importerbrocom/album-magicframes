@@ -4,27 +4,32 @@ import { adminService } from '../../services/adminService';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import DesignedCover from '../../components/designed/DesignedCover';
 import DesignedGrid from '../../components/designed/DesignedGrid';
+import DesignedLoveStory from '../../components/designed/DesignedLoveStory';
 import {
   TEMPLATES,
   PALETTES,
   FONTS,
   COVER_LAYOUTS,
   GRID_MODES,
+  FRAME_STYLES,
+  WATERMARK_POSITIONS,
+  LOVE_INTROS,
+  MAX_HIGHLIGHTS,
   designVars,
   loadDesignFonts,
 } from '../../components/designed/designOptions';
+import PhotoPicker from './PhotoPicker';
 import '../../components/designed/designed.css';
 
-// Sections not built yet are listed so the layout is complete, but they stay disabled.
 const SECTIONS = [
-  { id: 'template', label: 'Template & Colour', ready: true },
-  { id: 'cover', label: 'Cover', ready: true },
-  { id: 'typography', label: 'Typography', ready: true },
-  { id: 'grid', label: 'Grid', ready: true },
-  { id: 'highlights', label: 'Highlights', ready: false },
-  { id: 'frames', label: 'Frames', ready: false },
-  { id: 'watermark', label: 'Watermark', ready: false },
-  { id: 'lovestory', label: 'Love Story', ready: false },
+  { id: 'template', label: 'Template & Colour' },
+  { id: 'cover', label: 'Cover' },
+  { id: 'typography', label: 'Typography' },
+  { id: 'grid', label: 'Grid' },
+  { id: 'highlights', label: 'Highlights' },
+  { id: 'frames', label: 'Frames' },
+  { id: 'watermark', label: 'Watermark' },
+  { id: 'lovestory', label: 'Love Story' },
 ];
 
 const FIELD = 'w-full rounded-lg border border-black/15 bg-white/60 px-3 py-2 text-sm outline-none focus:border-black/40';
@@ -35,10 +40,24 @@ function errorText(err) {
   return err.response?.data?.message || 'Something went wrong. Please try again.';
 }
 
+function Choice({ active, onClick, title, blurb }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-lg border p-3 text-left text-sm ${active ? 'border-black bg-black/5' : 'border-black/15'}`}
+    >
+      <span className="block font-medium">{title}</span>
+      {blurb && <span className="text-xs" style={{ color: 'var(--muted)' }}>{blurb}</span>}
+    </button>
+  );
+}
+
 export default function AlbumDesigner() {
   const { id } = useParams();
   const [album, setAlbum] = useState(null);
   const [sections, setSections] = useState([]);
+  const [photos, setPhotos] = useState(null);
   const [draft, setDraft] = useState(null);
   const [savedJson, setSavedJson] = useState('');
   const [published, setPublished] = useState(null);
@@ -59,10 +78,16 @@ export default function AlbumDesigner() {
   };
 
   useEffect(() => {
-    Promise.all([adminService.album(id), adminService.getAlbumDesign(id), adminService.sections(id).catch(() => [])])
-      .then(([a, d, s]) => {
+    Promise.all([
+      adminService.album(id),
+      adminService.getAlbumDesign(id),
+      adminService.sections(id).catch(() => []),
+      adminService.designPhotos(id).catch(() => []),
+    ])
+      .then(([a, d, s, p]) => {
         setAlbum(a);
         setSections(Array.isArray(s) ? s : []);
+        setPhotos(Array.isArray(p) ? p : []);
         applyServer(d);
       })
       .catch(() => setLoadError('Could not load the album design.'));
@@ -105,6 +130,19 @@ export default function AlbumDesigner() {
 
   const setColor = (key, value) =>
     setDraft((d) => ({ ...d, palette: 'custom', colors: { ...d.colors, [key]: value } }));
+
+  const pickIntro = (introId) =>
+    setDraft((d) => {
+      const intro = LOVE_INTROS.find((i) => i.id === introId);
+      return {
+        ...d,
+        love_story: {
+          ...d.love_story,
+          intro: introId,
+          text: introId === 'custom' ? d.love_story.text : intro.text,
+        },
+      };
+    });
 
   const save = async () => {
     setBusy(true);
@@ -150,11 +188,18 @@ export default function AlbumDesigner() {
     }
   };
 
-  // Preview tiles use the album's own event covers. Falls back to the album cover.
-  const previewItems = (sections.length ? sections : [{ id: 'cover', name: 'Cover', cover_image_url: album.cover_image_url }])
+  // Preview uses the album's own photos: highlights from the selection, the Love
+  // Story photo from its picker, and the gallery from event covers.
+  const photoById = Object.fromEntries((photos || []).map((p) => [p.id, p]));
+  const highlightItems = draft.highlights.photo_ids
+    .map((pid) => photoById[pid])
+    .filter(Boolean)
+    .map((p) => ({ key: `h${p.id}`, image: p.thumb }));
+  const galleryItems = (sections.length ? sections : [{ id: 'cover', name: 'Cover', cover_image_url: album.cover_image_url }])
     .filter((s) => s.cover_image_url)
     .slice(0, 6)
     .map((s) => ({ key: String(s.id), label: s.name, image: s.cover_image_url }));
+  const loveUrl = photoById[draft.love_story.photo_id]?.thumb ?? null;
 
   const previewClass = `mf-designed mf-designed--${draft.template}${device === 'mobile' ? ' mf-designed--preview-mobile' : ''}`;
 
@@ -211,14 +256,12 @@ export default function AlbumDesigner() {
             <button
               key={s.id}
               type="button"
-              disabled={!s.ready}
               onClick={() => setSection(s.id)}
-              className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm ${
+              className={`flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm ${
                 section === s.id ? 'bg-black text-white' : 'hover:bg-black/5'
-              } disabled:opacity-40`}
+              }`}
             >
               {s.label}
-              {!s.ready && <span className="text-[10px] uppercase tracking-wide">Next</span>}
             </button>
           ))}
         </nav>
@@ -230,15 +273,7 @@ export default function AlbumDesigner() {
                 <h2 className="font-heading mb-2 text-xl">Template</h2>
                 <div className="grid grid-cols-2 gap-2">
                   {TEMPLATES.map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => set('template', t.id)}
-                      className={`rounded-lg border p-3 text-left text-sm ${draft.template === t.id ? 'border-black bg-black/5' : 'border-black/15'}`}
-                    >
-                      <span className="block font-medium">{t.name}</span>
-                      <span className="text-xs" style={{ color: 'var(--muted)' }}>{t.blurb}</span>
-                    </button>
+                    <Choice key={t.id} active={draft.template === t.id} onClick={() => set('template', t.id)} title={t.name} blurb={t.blurb} />
                   ))}
                 </div>
               </div>
@@ -346,34 +381,134 @@ export default function AlbumDesigner() {
                 <h2 className="font-heading mb-2 text-xl">Gallery layout</h2>
                 <div className="grid grid-cols-2 gap-2">
                   {GRID_MODES.map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => set('grid.mode', m.id)}
-                      className={`rounded-lg border p-3 text-left text-sm ${draft.grid.mode === m.id ? 'border-black bg-black/5' : 'border-black/15'}`}
-                    >
-                      <span className="block font-medium">{m.name}</span>
-                      <span className="text-xs" style={{ color: 'var(--muted)' }}>{m.blurb}</span>
-                    </button>
+                    <Choice key={m.id} active={draft.grid.mode === m.id} onClick={() => set('grid.mode', m.id)} title={m.name} blurb={m.blurb} />
                   ))}
                 </div>
               </div>
               {[
-                ['grid.gap', 'Spacing', 0, 32],
-                ['grid.radius', 'Corner radius', 0, 32],
-                ['grid.columns_desktop', 'Columns on desktop', 1, 4],
-                ['grid.columns_mobile', 'Columns on mobile', 1, 2],
-              ].map(([path, label, min, max]) => (
-                <label key={path} className="block text-sm">
-                  {label}: {draft.grid[path.split('.')[1]]}
-                  <input type="range" min={min} max={max} value={draft.grid[path.split('.')[1]]} onChange={(e) => set(path, Number(e.target.value))} className="w-full" />
+                ['gap', 'Spacing', 0, 32],
+                ['radius', 'Corner radius', 0, 32],
+                ['columns_desktop', 'Columns on desktop', 1, 4],
+                ['columns_mobile', 'Columns on mobile', 1, 2],
+              ].map(([key, label, min, max]) => (
+                <label key={key} className="block text-sm">
+                  {label}: {draft.grid[key]}
+                  <input type="range" min={min} max={max} value={draft.grid[key]} onChange={(e) => set(`grid.${key}`, Number(e.target.value))} className="w-full" />
                 </label>
               ))}
             </>
           )}
 
-          {!SECTIONS.find((s) => s.id === section)?.ready && (
-            <p className="text-sm" style={{ color: 'var(--muted)' }}>This section is coming in the next phase.</p>
+          {section === 'highlights' && (
+            <>
+              <h2 className="font-heading text-xl">Highlights</h2>
+              <p className="text-xs" style={{ color: 'var(--muted)' }}>
+                Photos shown above the gallery. Choose up to {MAX_HIGHLIGHTS}.
+              </p>
+              <PhotoPicker
+                photos={photos}
+                selected={draft.highlights.photo_ids}
+                max={MAX_HIGHLIGHTS}
+                onChange={(ids) => set('highlights.photo_ids', ids)}
+              />
+            </>
+          )}
+
+          {section === 'frames' && (
+            <>
+              <div>
+                <h2 className="font-heading mb-2 text-xl">Frame style</h2>
+                <div className="grid grid-cols-2 gap-2">
+                  {FRAME_STYLES.map((f) => (
+                    <Choice key={f.id} active={draft.frames.style === f.id} onClick={() => set('frames.style', f.id)} title={f.name} blurb={f.blurb} />
+                  ))}
+                </div>
+              </div>
+              <label className="flex items-center justify-between text-sm">
+                Frame colour
+                <input type="color" value={draft.frames.color} onChange={(e) => set('frames.color', e.target.value)} className="h-9 w-14 cursor-pointer rounded border border-black/15" />
+              </label>
+            </>
+          )}
+
+          {section === 'watermark' && (
+            <>
+              <h2 className="font-heading text-xl">Watermark</h2>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={draft.watermark.enabled} onChange={(e) => set('watermark.enabled', e.target.checked)} />
+                Show a watermark on guest photos
+              </label>
+              <label className="block text-sm">
+                Watermark text (up to 40 characters)
+                <input value={draft.watermark.text} maxLength={40} onChange={(e) => set('watermark.text', e.target.value)} className={`${FIELD} mt-1`} />
+              </label>
+              <label className="block text-sm">
+                Position
+                <select value={draft.watermark.position} onChange={(e) => set('watermark.position', e.target.value)} className={`${FIELD} mt-1`}>
+                  {WATERMARK_POSITIONS.map((p) => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm">
+                Opacity: {draft.watermark.opacity}%
+                <input type="range" min="10" max="60" value={draft.watermark.opacity} onChange={(e) => set('watermark.opacity', Number(e.target.value))} className="w-full" />
+              </label>
+              <p className="text-xs" style={{ color: 'var(--muted)' }}>
+                The watermark appears on the guest page only. Downloads keep the original photo.
+              </p>
+            </>
+          )}
+
+          {section === 'lovestory' && (
+            <>
+              <h2 className="font-heading text-xl">Love Story</h2>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={draft.love_story.enabled} onChange={(e) => set('love_story.enabled', e.target.checked)} />
+                Show the Love Story section on the guest page
+              </label>
+              <label className="block text-sm">
+                Introduction
+                <select value={draft.love_story.intro} onChange={(e) => pickIntro(e.target.value)} className={`${FIELD} mt-1`}>
+                  {LOVE_INTROS.map((i) => (
+                    <option key={i.id} value={i.id}>{i.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm">
+                Title
+                <input value={draft.love_story.title} maxLength={80} onChange={(e) => set('love_story.title', e.target.value)} className={`${FIELD} mt-1`} />
+              </label>
+              <label className="block text-sm">
+                Story text (up to 1200 characters)
+                <textarea value={draft.love_story.text} maxLength={1200} rows={5} onChange={(e) => set('love_story.text', e.target.value)} className={`${FIELD} mt-1`} />
+              </label>
+              <div>
+                <p className="mb-2 text-sm">Story photo</p>
+                <PhotoPicker
+                  photos={photos}
+                  selected={draft.love_story.photo_id ? [draft.love_story.photo_id] : []}
+                  single
+                  onChange={(ids) => set('love_story.photo_id', ids[0] ?? null)}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  Text alignment
+                  <div className="mt-1 inline-flex rounded-lg border border-black/15 p-0.5">
+                    {['left', 'center', 'right'].map((a) => (
+                      <button key={a} type="button" onClick={() => set('love_story.align', a)} className={`rounded-md px-3 py-1 capitalize ${draft.love_story.align === a ? 'bg-black text-white' : ''}`}>
+                        {a}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <label className="flex items-center justify-between gap-2">
+                  Text colour
+                  <input type="color" value={draft.love_story.color} onChange={(e) => set('love_story.color', e.target.value)} className="h-9 w-14 cursor-pointer rounded border border-black/15" />
+                </label>
+              </div>
+            </>
           )}
         </div>
 
@@ -384,14 +519,20 @@ export default function AlbumDesigner() {
           <div className="overflow-hidden rounded-xl border border-black/10">
             <div className={previewClass} style={designVars(draft)}>
               <DesignedCover design={draft} album={album} />
+              {highlightItems.length > 0 && (
+                <section className="mf-designed__highlights">
+                  <DesignedGrid grid={{ ...draft.grid, mode: 'clean' }} items={highlightItems} frame={draft.frames.style} watermark={draft.watermark} preview />
+                </section>
+              )}
+              <DesignedLoveStory love={draft.love_story} photoUrl={loveUrl} />
               <section className="mf-designed__gallery">
                 <h2 className="mf-designed__heading">The Gallery</h2>
-                <DesignedGrid grid={draft.grid} items={previewItems} preview />
+                <DesignedGrid grid={draft.grid} items={galleryItems} frame={draft.frames.style} watermark={draft.watermark} preview />
               </section>
             </div>
           </div>
           <p className="text-xs" style={{ color: 'var(--muted)' }}>
-            The preview omits links, the film, and share buttons. Guests see those on the live page.
+            The preview omits links, the film, share, comments and the enquiry form. Guests see those on the live page.
           </p>
         </div>
       </div>

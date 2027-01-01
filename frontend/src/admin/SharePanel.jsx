@@ -47,6 +47,13 @@ export default function SharePanel({ album, share, password }) {
             alt="Album QR code"
             className="h-40 w-40 rounded-xl border border-black/10 bg-white p-2"
           />
+          <a
+            href={albumService.qrUrl(album.slug)}
+            download={`${album.slug}-qr.png`}
+            className="mt-3 inline-block rounded-lg border border-black/15 px-3 py-1.5 text-sm"
+          >
+            Download QR code
+          </a>
         </div>
       )}
     </div>

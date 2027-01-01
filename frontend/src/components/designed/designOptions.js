@@ -40,6 +40,29 @@ export const GRID_MODES = [
   { id: 'custom', name: 'Customise', blurb: 'Set spacing and corner radius yourself.' },
 ];
 
+export const FRAME_STYLES = [
+  { id: 'none', name: 'No frame', blurb: 'Photos sit directly on the page.' },
+  { id: 'classic', name: 'Classic', blurb: 'A solid border in your frame colour.' },
+  { id: 'elegant', name: 'Elegant', blurb: 'A fine border with a gap and an inner line.' },
+  { id: 'minimal', name: 'Minimal', blurb: 'A thin line set just outside the photo.' },
+  { id: 'decorative', name: 'Decorative', blurb: 'A dashed line with a soft shadow.' },
+];
+
+export const WATERMARK_POSITIONS = [
+  { id: 'bottom-right', name: 'Bottom right' },
+  { id: 'bottom-left', name: 'Bottom left' },
+  { id: 'center', name: 'Centre' },
+];
+
+export const LOVE_INTROS = [
+  { id: 'first-meeting', name: 'The first meeting', text: 'We met by chance, and somehow it became our whole story.' },
+  { id: 'journey', name: 'The journey', text: 'Every road we walked together led us to this day.' },
+  { id: 'forever', name: 'Forever', text: 'Two hearts, one story, and a lifetime of moments still to come.' },
+  { id: 'custom', name: 'Write my own', text: '' },
+];
+
+export const MAX_HIGHLIGHTS = 12;
+
 const loaded = { id: null };
 
 /** Loads only the Google Fonts the design uses, once per font set. */
@@ -82,5 +105,7 @@ export function designVars(design) {
     // Large mode shows at most two tiles per row.
     '--dz-large-d': Math.min(g.columns_desktop, 2),
     '--dz-large-m': Math.min(g.columns_mobile, 2),
+    '--dz-frame': design.frames.color,
+    '--dz-love-color': design.love_story.color,
   };
 }

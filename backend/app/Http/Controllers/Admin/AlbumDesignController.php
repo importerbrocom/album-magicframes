@@ -27,7 +27,7 @@ class AlbumDesignController extends Controller
     {
         $this->authorize('update', $album);
 
-        $settings = DesignSettings::validate($request->all());
+        $settings = DesignSettings::validate($request->all(), $album);
 
         $row = AlbumDesign::firstOrNew(['album_id' => $album->id]);
         $row->draft = $settings;
@@ -69,13 +69,32 @@ class AlbumDesignController extends Controller
         return response()->json(['data' => $this->payload($album)]);
     }
 
+    /** Photos available for highlights and the Love Story picker (up to 300). */
+    public function photos(Album $album): JsonResponse
+    {
+        $this->authorize('update', $album);
+
+        $photos = $album->photos()
+            ->where('is_available', true)
+            ->orderBy('id')
+            ->limit(300)
+            ->get(['id', 'thumbnail_url', 'preview_url'])
+            ->map(fn ($p) => [
+                'id' => $p->id,
+                'thumb' => $album->photoUrl($p, 'thumb'),
+            ]);
+
+        return response()->json(['data' => $photos->values()]);
+    }
+
     /** @return array<string, mixed> */
     private function payload(Album $album): array
     {
         $row = AlbumDesign::where('album_id', $album->id)->first();
 
         return [
-            'draft' => $row?->draft ?? DesignSettings::defaults(),
+            // Drafts saved before a section existed get that section's defaults.
+            'draft' => array_replace_recursive(DesignSettings::defaults(), $row?->draft ?? []),
             'published' => $row?->published,
             'has_previous' => ! empty($row?->previous),
             'published_at' => $row?->published_at?->toIso8601String(),
