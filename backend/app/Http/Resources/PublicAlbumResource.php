@@ -22,6 +22,7 @@ class PublicAlbumResource extends JsonResource
             'description' => $this->description,
             'tagline' => $this->tagline,
             'cover_image_url' => $this->coverImage()['url'],
+            'design' => $this->publishedDesign(),
             'film_url' => $this->film_url,
             'film_src' => $this->filmSrc(),
             'has_video_gallery' => $this->hasVideoGallery(),

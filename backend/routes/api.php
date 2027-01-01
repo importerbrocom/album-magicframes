@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AlbumController;
 use App\Http\Controllers\Admin\AlbumCoverController;
+use App\Http\Controllers\Admin\AlbumDesignController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DatabaseBackupController;
 use App\Http\Controllers\Admin\GoogleAuthController;
@@ -95,6 +96,14 @@ Route::prefix('admin')->group(function () {
         Route::get('albums/{album}/sections', [AlbumController::class, 'sections']);
         Route::match(['put', 'patch'], 'albums/{album}/sections/order', [AlbumController::class, 'updateSectionsOrder']);
         Route::match(['put', 'patch'], 'albums/{album}/sections/{event}', [AlbumController::class, 'updateSection']);
+        // Album design (admin only): draft, publish, restore. Guests never call these.
+        Route::middleware('admin.only')->group(function () {
+            Route::get('albums/{album}/design', [AlbumDesignController::class, 'show']);
+            Route::put('albums/{album}/design', [AlbumDesignController::class, 'saveDraft']);
+            Route::post('albums/{album}/design/publish', [AlbumDesignController::class, 'publish']);
+            Route::post('albums/{album}/design/restore', [AlbumDesignController::class, 'restore']);
+        });
+
         // Album cover: upload a file, import from a link, or remove it.
         Route::post('albums/{album}/cover', [AlbumCoverController::class, 'upload']);
         Route::post('albums/{album}/cover/import', [AlbumCoverController::class, 'import']);

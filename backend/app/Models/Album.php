@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Album extends Model
 {
@@ -284,6 +285,28 @@ class Album extends Model
         }
 
         return $this->cover_image_url;
+    }
+
+    public function design(): HasOne
+    {
+        return $this->hasOne(AlbumDesign::class);
+    }
+
+    /**
+     * Published design for guests, or null. Null means the album keeps its
+     * current theme: no design row, nothing published, or the "default" template.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function publishedDesign(): ?array
+    {
+        $published = $this->design?->published;
+
+        if (! is_array($published) || ($published['template'] ?? 'default') === 'default') {
+            return null;
+        }
+
+        return $published;
     }
 
     /**

@@ -15,6 +15,7 @@ import { heroEyebrow, galleryHeading, formatEventDate } from '../components/albu
 import Theme1FilmsGrid from '../components/Theme1FilmsGrid';
 import TeaserActions from '../components/TeaserActions';
 import ThemedPage from '../themes/ThemedPage';
+import DesignedAlbumHome from '../components/designed/DesignedAlbumHome';
 
 /**
  * Album home: cinematic hero + gallery section cards. All copy is driven by the
@@ -144,5 +145,7 @@ function ClassicAlbumHome() {
 /** Theme 1 renders the original page above; Themes 2–6 render their own layout. */
 export default function AlbumHome() {
   const { album, slug } = useAlbum();
+  // Albums with a published admin design get the designed page. Others are unchanged.
+  if (album.design) return <DesignedAlbumHome album={album} slug={slug} />;
   return <ThemedPage layoutTheme={album.layout_theme} page="Home" fallback={ClassicAlbumHome} album={album} slug={slug} />;
 }

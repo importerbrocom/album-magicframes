@@ -96,6 +96,11 @@ export const adminService = {
   album: (id) => api.get(`/admin/albums/${id}`).then((r) => r.data.data),
   createAlbum: (payload) => api.post('/admin/albums', payload).then((r) => r.data),
   updateAlbum: (id, payload) => api.put(`/admin/albums/${id}`, payload).then((r) => r.data.data),
+  // Album design (admin only). Returns { draft, published, has_previous, published_at }.
+  getAlbumDesign: (id) => api.get(`/admin/albums/${id}/design`).then((r) => r.data.data),
+  saveAlbumDesign: (id, draft) => api.put(`/admin/albums/${id}/design`, draft).then((r) => r.data.data),
+  publishAlbumDesign: (id) => api.post(`/admin/albums/${id}/design/publish`).then((r) => r.data.data),
+  restoreAlbumDesign: (id) => api.post(`/admin/albums/${id}/design/restore`).then((r) => r.data.data),
   // Album cover: upload a file, import from a Drive or https link, or remove it. Each returns the updated album.
   uploadAlbumCover: (id, file) => {
     const form = new FormData();
