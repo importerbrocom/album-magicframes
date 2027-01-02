@@ -126,6 +126,9 @@ Route::prefix('admin')->group(function () {
 | album-scoped access token enforced by the EnsureAlbumAccess middleware.
 */
 Route::prefix('public')->group(function () {
+    // Profile photos (staff and admin). Public because <img> tags send no token.
+    Route::get('avatars/{file}', [\App\Http\Controllers\AvatarController::class, 'show'])
+        ->where('file', '[A-Za-z0-9._-]+')->middleware('throttle:300,1');
     // Public Privacy Policy and Terms of Service text.
     Route::get('legal/{page}', [LegalPageController::class, 'show'])->middleware('throttle:120,1');
 

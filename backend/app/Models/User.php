@@ -80,10 +80,9 @@ class User extends Authenticatable
             return null;
         }
 
-        // Stored on the "public" disk (storage/app/public) and served via the
-        // storage symlink at /storage/... Use a relative URL so it works on
-        // the single-origin deployment regardless of APP_URL.
-        return '/storage/'.ltrim($this->avatar_path, '/');
+        // Stored on the "public" disk (storage/app/public). Served by the app
+        // itself (see AvatarController) so it does not depend on a storage symlink.
+        return '/api/public/avatars/'.basename($this->avatar_path);
     }
 
     /** Shape used in API responses for the current user and staff lists. */
